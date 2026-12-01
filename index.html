@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.53 | 2026-11-27 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.52 | 2026-11-27 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.53" />
+  <meta name="lcfc-build" content="7.52" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.53 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.52 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -552,6 +552,11 @@
       border-left: 12px solid #f97316 !important;
       box-shadow: inset 4px 0 14px rgb(249 115 22 / 0.2);
     }
+    #view-spectator .spec-card.spec-ec-monster-po {
+      border-left: 12px solid #ef4444 !important;
+      box-shadow: inset 4px 0 18px rgb(239 68 68 / 0.28);
+      background: linear-gradient(105deg, rgb(239 68 68 / 0.22) 0%, rgb(239 68 68 / 0.08) 42%, transparent 72%);
+    }
 
     /* Home event-type pills use the same palette as the event card bands */
     .event-type-pill { display:inline-flex; align-items:center; padding:2px 7px; border-radius:999px; font-size:10px; line-height:1.35; font-weight:800; letter-spacing:.015em; border:1px solid transparent; white-space:nowrap; }
@@ -560,25 +565,34 @@
     .event-pill-dyp { color:#a16207; background:rgba(234,179,8,.17); border-color:rgba(234,179,8,.38); }
     .event-pill-monster { color:#c2410c; background:rgba(249,115,22,.14); border-color:rgba(249,115,22,.35); }
 
-    /* TV playoff cards: shared red background, event-specific color band remains visible. */
-    #view-spectator .spec-card.spec-card-playoff {
+    /* Monster playoff: full red card (ranking stays orange band only) */
+    #view-spectator .spec-card.spec-ec-monster-po {
       border: 1px solid #dc2626 !important;
+      border-left: 5px solid #ef4444 !important;
+      border-left-style: solid !important;
       background: linear-gradient(160deg, rgb(127 29 29 / 0.55) 0%, rgb(69 10 10 / 0.72) 100%) !important;
       box-shadow: 0 4px 20px -8px rgb(0 0 0 / 0.45);
     }
-    #view-spectator .spec-card.spec-card-playoff.spec-ec-singles { border-left: 12px solid #34d399 !important; }
-    #view-spectator .spec-card.spec-card-playoff.spec-ec-doubles { border-left: 12px solid #3b82f6 !important; }
-    #view-spectator .spec-card.spec-card-playoff.spec-ec-dyp { border-left: 12px solid #eab308 !important; }
-    #view-spectator .spec-card.spec-card-playoff.spec-ec-monster { border-left: 12px solid #f97316 !important; }
-    #view-spectator .spec-card-live.spec-card-playoff { border-color: #f87171 !important; }
-    #view-spectator .spec-card-deck.spec-card-playoff { opacity: .95; }
-    html[data-mode="light"] #view-spectator .spec-card.spec-card-playoff {
-      background: linear-gradient(160deg, #7f1d1d 0%, #450a0a 100%) !important;
-      border-color: #fca5a5 !important;
+    #view-spectator .spec-card-live.spec-ec-monster-po {
+      border-color: #f87171 !important;
+      border-left: 5px solid #f87171 !important;
+      box-shadow: 0 0 0 1px rgb(248 113 113 / 0.35), 0 8px 24px -12px rgb(0 0 0 / 0.5);
     }
-    #view-spectator .spec-card.spec-card-playoff .spec-event-title { color: #fecaca !important; }
-    #view-spectator .spec-card.spec-card-playoff .spec-phase-sub { color: #fecaca; }
-
+    #view-spectator .spec-card-deck.spec-ec-monster-po {
+      background: linear-gradient(160deg, rgb(127 29 29 / 0.35) 0%, rgb(69 10 10 / 0.5) 100%) !important;
+      opacity: 0.95;
+    }
+    html[data-mode="light"] #view-spectator .spec-card.spec-ec-monster-po {
+      background: linear-gradient(160deg, #fef2f2 0%, #fee2e2 100%) !important;
+      border-color: #fca5a5 !important;
+      border-left: 5px solid #ef4444 !important;
+    }
+    .event-band-monster-po {
+      border-left: 5px solid #ef4444 !important;
+      border-left-style: solid !important;
+      background: linear-gradient(160deg, #fef2f2 0%, #fee2e2 55%, #fecaca 100%) !important;
+      box-shadow: none;
+    }
     #view-spectator .spec-event-title {
       font-size: 0.82rem;
       font-weight: 800;
@@ -15449,7 +15463,7 @@ function flipRankingMatchCoin(roundNum, matchId) {
      */
     function matchPhaseColorClass(t, phase) {
       const base = ensureTournamentColorBand(t);
-      if (phase === 'playoff') return base;
+      if (phase === 'playoff') return 'spec-ec-monster-po';
       return base;
     }
 
