@@ -1,17 +1,18 @@
-# LCFC Manager v7.52
+# LCFC Manager v7.53
 
 Lake Champlain Foosball Club manager and TV-board app.
 
-## What's new in v7.52
+## What's new in v7.53
 
-### TV Board playoff cards
-- Playoff / bracket match cards use the **red** treatment for **all** event types (Singles, Doubles, DYP, Monster), matching Monster playoff cards.
-- Ranking-round cards still use each event's normal color band (green / blue / yellow / orange).
-
-## From v7.51
-
-Separate Singles and Doubles ranking points; Combined = Singles + Doubles. After upgrade, run **Recalculate from events** in operator mode.
+### TV Board playoff cards — event band + red background
+- Playoff match cards keep a **red background** (all event types).
+- The **left color band** shows the event type (independent of playoff styling):
+  - **Singles** — green
+  - **Doubles** — blue
+  - **DYP** — yellow
+  - **Monster** — orange
+- Ranking-round cards unchanged (event band only, no red wash).
 
 ## Version
 
-- **7.52** · December 1, 2026
+- **7.53** · December 2, 2026

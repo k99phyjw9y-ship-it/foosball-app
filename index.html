@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.52 | 2026-11-27 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.53 | 2026-11-27 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.52" />
+  <meta name="lcfc-build" content="7.53" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.52 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.53 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -552,10 +552,17 @@
       border-left: 12px solid #f97316 !important;
       box-shadow: inset 4px 0 14px rgb(249 115 22 / 0.2);
     }
+    /* Legacy monster-po: no longer overrides left band; playoff wash is .spec-card-playoff */
     #view-spectator .spec-card.spec-ec-monster-po {
-      border-left: 12px solid #ef4444 !important;
-      box-shadow: inset 4px 0 18px rgb(239 68 68 / 0.28);
-      background: linear-gradient(105deg, rgb(239 68 68 / 0.22) 0%, rgb(239 68 68 / 0.08) 42%, transparent 72%);
+      /* kept for older snapshots — band color comes from type class when present */
+    }
+    /* Playoff: red background wash; left border stays event-type (green/blue/yellow/orange) */
+    #view-spectator .spec-card.spec-card-playoff {
+      background: linear-gradient(105deg, rgb(239 68 68 / 0.26) 0%, rgb(239 68 68 / 0.12) 45%, rgb(239 68 68 / 0.05) 100%) !important;
+      box-shadow: inset 0 0 0 1px rgb(239 68 68 / 0.25), 0 4px 18px rgb(0 0 0 / 0.2);
+    }
+    html[data-mode="light"] #view-spectator .spec-card.spec-card-playoff {
+      background: linear-gradient(105deg, rgb(239 68 68 / 0.16) 0%, rgb(239 68 68 / 0.07) 50%, rgb(255 255 255 / 0.92) 100%) !important;
     }
 
     /* Home event-type pills use the same palette as the event card bands */
@@ -3641,10 +3648,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.52';
+    const APP_VERSION = '7.53';
     const APP_UPDATED = 'Nov 27, 2026';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16899;
+    const APP_LINES = 16904;
 
     let state = {
       players: [],
@@ -15457,14 +15464,12 @@ function flipRankingMatchCoin(roundNum, matchId) {
     }
 
     /**
-     * Band class for a match: all playoff/bracket cards use red (same as Monster playoff).
-     * Ranking rounds keep the event-type color band.
-     * phase: 'ranking' | 'playoff'
+     * Left color band for a match card: always the event type (singles/doubles/dyp/monster).
+     * Playoff red wash is applied separately via .spec-card-playoff — not by replacing the band.
+     * phase: 'ranking' | 'playoff' (phase does not change the left band color)
      */
     function matchPhaseColorClass(t, phase) {
-      const base = ensureTournamentColorBand(t);
-      if (phase === 'playoff') return 'spec-ec-monster-po';
-      return base;
+      return ensureTournamentColorBand(t);
     }
 
     function matchPhaseLabel(phase, roundInfo) {
