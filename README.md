@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Version** | **7.53** |
+| **Version** | **7.55** |
 | **Build** | December 2, 2026 |
 | **Stack** | One `index.html` (HTML + CSS + JavaScript), Tailwind CDN, Chart.js |
 | **Storage** | Browser `localStorage` (+ optional GitHub Pages `data/latest.json` for members) |
@@ -150,11 +150,16 @@ Bands (examples): Beginner → Rookie → Amateur → Expert → Pro → Master 
 
 ---
 
+## What's new in v7.55
+
+- Footer ITSF **Standard Matchplay Rules** link updated to [Rules 3.0 PDF](https://rules.tablesoccer.org/ITSF-Standard-Matchplay-Rules-3.0.pdf).
+- Footer **Summary of Rule Changes** → [rules.tablesoccer.org/changes](https://rules.tablesoccer.org/changes/).
+
 ## Version notes (recent)
 
 | Ver | Highlights |
 |-----|------------|
-| **7.53** | TV playoff: event-type left band + red background (independent) |
+| **7.55** | TV playoff: event-type left band + red background (independent) |
 | **7.52** | Playoff red treatment extended beyond Monster-only |
 | **7.51** | Separate Singles / Doubles ranking pools + Combined |
 | **7.50** | Unified match player attribution for stats |
@@ -192,4 +197,4 @@ For another club: use a **separate** origin, storage, and `data/latest.json` so 
 
 ---
 
-*LCFC Manager v7.53 · ~16.9k lines · single-file web app*
+*LCFC Manager v7.55 · ~16.9k lines · single-file web app*
