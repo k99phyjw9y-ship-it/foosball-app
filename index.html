@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.55 | 2026-11-27 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.56 | 2026-11-27 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.55" />
+  <meta name="lcfc-build" content="7.56" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.55 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.56 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -3648,10 +3648,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.55';
+    const APP_VERSION = '7.56';
     const APP_UPDATED = 'Nov 27, 2026';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16904;
+    const APP_LINES = 16902;
 
     let state = {
       players: [],
@@ -9874,9 +9874,7 @@ function flipRankingMatchCoin(roundNum, matchId) {
 
     /** Goals needed to win a game in this event (falls back to 5 for old/imported data). */
     function quickRaceTo() {
-      // Overtime is a per-match override, intentionally never persisted.
-      const ot = document.getElementById('score-overtime');
-      if (ot && ot.checked) return 8;
+      // Event race-to only. OT is win-by-2 after this target — it must NOT rewrite R to 8.
       const t = getCurrentTournament();
       const n = parseInt(t && t.raceTo, 10);
       return n >= 1 && n <= 30 ? n : 5;
@@ -10015,7 +10013,7 @@ function flipRankingMatchCoin(roundNum, matchId) {
           ok = true;
         } else if (ot) {
           if (a !== null && b !== null) {
-            msg = `OT: win by 2 after ${R} (e.g. ${R + 2}–${R}, 7–5)`;
+            msg = `OT: win by 2 after ${R} (e.g. ${R + 1}–${R - 1}, ${R + 2}–${R})`;
           } else {
             msg = `OT · win by 2 — tap both final scores (winner ≥ ${R}, lead by 2)`;
           }
@@ -10086,7 +10084,7 @@ function flipRankingMatchCoin(roundNum, matchId) {
       if (!quickResultValid(scoreA, scoreB, R, ot)) {
         toast(
           ot
-            ? `OT: winner must reach ${R}+ and win by 2 (e.g. ${R + 2}–${R}, 7–5)`
+            ? `OT: winner must reach ${R}+ and win by 2 (e.g. ${R + 1}–${R - 1}, ${R + 2}–${R})`
             : `Winner needs exactly ${R}; the other side 0–${R - 1} — enable OT for win-by-2`,
           'error'
         );
