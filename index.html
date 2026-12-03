@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.56 | 2026-11-27 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.57 | 2026-11-27 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.56" />
+  <meta name="lcfc-build" content="7.57" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.56 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.57 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -3648,10 +3648,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.56';
+    const APP_VERSION = '7.57';
     const APP_UPDATED = 'Nov 27, 2026';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16902;
+    const APP_LINES = 16929;
 
     let state = {
       players: [],
@@ -12889,30 +12889,54 @@ function flipRankingMatchCoin(roundNum, matchId) {
         const p = state.players.find(x => x.id === id);
         const s = career[id] || emptyPlayerStat();
         const pod = podium[id] || { playoffs: 0, first: 0, second: 0, third: 0 };
-        ensurePlayerRanking(p || {});
+        if (p) ensurePlayerRanking(p);
+        // eventCount is set in computeAllPlayerStats finalize (events Set is deleted)
+        const eventCount = Number(s.eventCount != null ? s.eventCount : (s.events && s.events.size)) || 0;
+        const assignedSkill = normalizeSkill(p?.skill);
+        const assignedLabel = (typeof SKILL_BAND_LABEL !== 'undefined' && SKILL_BAND_LABEL[assignedSkill]) || 'Amateur';
+        // Ranking band from combined club points (generated), not only roster skill field
+        const rankPts = typeof getPlayerRankingPoints === 'function'
+          ? getPlayerRankingPoints(id, 'combined')
+          : Math.round(Number(p?.rankingPoints) || (RANK_START_POINTS * 2));
+        const rankPtsS = typeof getPlayerRankingPoints === 'function'
+          ? getPlayerRankingPoints(id, 'singles')
+          : Math.round(Number(p?.rankingPointsSingles) || RANK_START_POINTS);
+        const rankPtsD = typeof getPlayerRankingPoints === 'function'
+          ? getPlayerRankingPoints(id, 'doubles')
+          : Math.round(Number(p?.rankingPointsDoubles) || RANK_START_POINTS);
+        const rankBand = typeof rankingBandFromPoints === 'function'
+          ? rankingBandFromPoints(rankPts)
+          : { skill: assignedSkill, label: assignedLabel };
         return {
           name: p?.name || '?',
-          skill: SKILL_BAND_LABEL[normalizeSkill(p?.skill)] || '—',
+          skillLabel: assignedLabel,
+          skillNum: assignedSkill,
+          bandLabel: rankBand.label || assignedLabel,
+          bandNum: rankBand.skill || assignedSkill,
           played: s.played || 0,
           wins: s.wins || 0,
           losses: s.losses || 0,
-          wr: winRate(s),
+          wr: typeof winRate === 'function' ? winRate(s) : (s.played ? Math.round(100 * s.wins / s.played) : 0),
           gd: s.gd || 0,
           pts: s.pts || 0,
-          events: s.events?.size || 0,
+          events: eventCount,
           playoffs: pod.playoffs || 0,
           first: pod.first || 0,
           second: pod.second || 0,
           third: pod.third || 0,
-          ranking: p?.rankingPoints ?? RANK_START_POINTS
+          ranking: rankPts,
+          rankingS: rankPtsS,
+          rankingD: rankPtsD
         };
       };
       const a = snap(idA);
       const b = snap(idB);
-      const row = (label, va, vb, higherBetter = true) => {
+      const row = (label, va, vb, higherBetter = true, sortA, sortB) => {
         let ca = 'text-slate-800', cb = 'text-slate-800';
-        if (typeof va === 'number' && typeof vb === 'number' && va !== vb) {
-          const aWins = higherBetter ? va > vb : va < vb;
+        const na = sortA != null ? sortA : va;
+        const nb = sortB != null ? sortB : vb;
+        if (typeof na === 'number' && typeof nb === 'number' && na !== nb) {
+          const aWins = higherBetter ? na > nb : na < nb;
           ca = aWins ? 'text-emerald-600 font-bold' : 'text-slate-500';
           cb = !aWins ? 'text-emerald-600 font-bold' : 'text-slate-500';
         }
@@ -12932,19 +12956,22 @@ function flipRankingMatchCoin(roundNum, matchId) {
             </tr>
           </thead>
           <tbody>
-            ${row('Skill', a.skill, b.skill, true)}
+            ${row('Skill (roster)', a.skillLabel, b.skillLabel, true, a.skillNum, b.skillNum)}
+            ${row('Rank band', a.bandLabel, b.bandLabel, true, a.bandNum, b.bandNum)}
             ${row('Events', a.events, b.events)}
             ${row('Played', a.played, b.played)}
             ${row('Wins', a.wins, b.wins)}
             ${row('Losses', a.losses, b.losses, false)}
-            ${row('WR%', a.wr + '%', b.wr + '%')}
-            ${row('GD', (a.gd > 0 ? '+' : '') + a.gd, (b.gd > 0 ? '+' : '') + b.gd)}
+            ${row('WR%', a.wr + '%', b.wr + '%', true, a.wr, b.wr)}
+            ${row('GD', (a.gd > 0 ? '+' : '') + a.gd, (b.gd > 0 ? '+' : '') + b.gd, true, a.gd, b.gd)}
             ${row('Pts', a.pts, b.pts)}
             ${row('Playoffs', a.playoffs, b.playoffs)}
             ${row('🥇', a.first, b.first)}
             ${row('🥈', a.second, b.second)}
             ${row('🥉', a.third, b.third)}
-            ${row('Club rank pts', a.ranking, b.ranking)}
+            ${row('Combined RP', a.ranking, b.ranking)}
+            ${row('Singles RP', a.rankingS, b.rankingS)}
+            ${row('Doubles RP', a.rankingD, b.rankingD)}
           </tbody>
         </table>`;
     }
