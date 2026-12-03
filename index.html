@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.57 | 2026-11-27 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.58 | 2026-11-27 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.57" />
+  <meta name="lcfc-build" content="7.58" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.57 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.58 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -3648,10 +3648,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.57';
+    const APP_VERSION = '7.58';
     const APP_UPDATED = 'Nov 27, 2026';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16929;
+    const APP_LINES = 16925;
 
     let state = {
       players: [],
@@ -12892,9 +12892,6 @@ function flipRankingMatchCoin(roundNum, matchId) {
         if (p) ensurePlayerRanking(p);
         // eventCount is set in computeAllPlayerStats finalize (events Set is deleted)
         const eventCount = Number(s.eventCount != null ? s.eventCount : (s.events && s.events.size)) || 0;
-        const assignedSkill = normalizeSkill(p?.skill);
-        const assignedLabel = (typeof SKILL_BAND_LABEL !== 'undefined' && SKILL_BAND_LABEL[assignedSkill]) || 'Amateur';
-        // Ranking band from combined club points (generated), not only roster skill field
         const rankPts = typeof getPlayerRankingPoints === 'function'
           ? getPlayerRankingPoints(id, 'combined')
           : Math.round(Number(p?.rankingPoints) || (RANK_START_POINTS * 2));
@@ -12904,15 +12901,15 @@ function flipRankingMatchCoin(roundNum, matchId) {
         const rankPtsD = typeof getPlayerRankingPoints === 'function'
           ? getPlayerRankingPoints(id, 'doubles')
           : Math.round(Number(p?.rankingPointsDoubles) || RANK_START_POINTS);
-        const rankBand = typeof rankingBandFromPoints === 'function'
-          ? rankingBandFromPoints(rankPts)
-          : { skill: assignedSkill, label: assignedLabel };
+        // Skill band from the stronger discipline (max of Singles / Doubles RP), not Combined
+        const strongerPts = Math.max(rankPtsS, rankPtsD);
+        const skillBand = typeof rankingBandFromPoints === 'function'
+          ? rankingBandFromPoints(strongerPts)
+          : { skill: 3, label: 'Amateur' };
         return {
           name: p?.name || '?',
-          skillLabel: assignedLabel,
-          skillNum: assignedSkill,
-          bandLabel: rankBand.label || assignedLabel,
-          bandNum: rankBand.skill || assignedSkill,
+          skillLabel: skillBand.label || 'Amateur',
+          skillNum: skillBand.skill || 3,
           played: s.played || 0,
           wins: s.wins || 0,
           losses: s.losses || 0,
@@ -12956,8 +12953,7 @@ function flipRankingMatchCoin(roundNum, matchId) {
             </tr>
           </thead>
           <tbody>
-            ${row('Skill (roster)', a.skillLabel, b.skillLabel, true, a.skillNum, b.skillNum)}
-            ${row('Rank band', a.bandLabel, b.bandLabel, true, a.bandNum, b.bandNum)}
+            ${row('Skill', a.skillLabel, b.skillLabel, true, a.skillNum, b.skillNum)}
             ${row('Events', a.events, b.events)}
             ${row('Played', a.played, b.played)}
             ${row('Wins', a.wins, b.wins)}
