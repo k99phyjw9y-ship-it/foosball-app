@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.59 (Dec 4, 2026)
+**Current version:** 7.60 (Dec 4, 2026)
 
 ## What it does
 
@@ -11,7 +11,7 @@ The whole app is a single static file: `index.html`.
 - **Players:** a club roster with a Singles and a Doubles ranking for each player.
 - **Club ranking:** points are applied from finished events. Singles events feed Singles points, and Doubles / DYP / Monster events feed Doubles points. Both start at 2,000.
 - **Bonus pool:** when playoffs are drawn, the pool is locked at 1% of the field's ranking points for the event's discipline (not the combined total). It is split among the top three finishers, 50/30/20 by default or 60/30/10 if you switch the split.
-- **Home page:** the current event list. Finished events older than 2 months move into a collapsed **Older events** folder, grouped by month/year. Events that aren't finished always stay on top.
+- **Home page:** current event list. **Recent** shows unfinished events plus finished events from the **current calendar month and the previous calendar month** only. Everything older finished goes into a collapsed **Older events** folder, grouped by month/year.
 - **Extras:** sandbox events, conflict lock for parallel events, spectator/TV view with match announcements, stats, and operator mode for editing.
 
 ## Running it
@@ -37,19 +37,19 @@ The page loads these from the internet, so it needs a connection:
 | What | Where |
 | --- | --- |
 | Build comment (version + date) | line 2 |
-| `lcfc-build` meta tag | line 9 |
-| Page `<title>` | line 13 |
-| Home version watermark fallback | `home-version-watermark` div (~line 2664) |
-| `APP_VERSION` | top of the main script (~line 3651) |
+| `lcfc-build` meta tag | head |
+| Page `<title>` | head |
+| Home version watermark fallback | `home-version-watermark` |
+| `APP_VERSION` | top of the main script |
 | `APP_UPDATED` | line after `APP_VERSION` |
-| `APP_LINES` (lines-of-code watermark) | ~line 3654 |
+| `APP_LINES` (lines-of-code watermark) | near `APP_VERSION` |
 
 Rules for `APP_LINES`:
 
-- Set it to the file's real line count (`wc -l index.html`), or run `./update_loc.sh index.html`.
-- Do it last, after all other edits. It must be an in-place edit that never changes the line count.
+- Set it to the file's real line count after all other edits.
 - The version also shows on the home page, in the browser tab title and in the page `data-lcfc-build` attribute. These are filled from `APP_VERSION` at load, so a stale value there means the deployed file or the browser cache is old.
 
 ## Changelog
 
+- **7.60** (Dec 4, 2026): Home **Recent** events limited to the **current and previous calendar month**; all older finished events stay under **Older events**.
 - **7.59** (Dec 4, 2026): Home page groups finished events older than 2 months into an "Older events" folder with month/year sub-folders.
