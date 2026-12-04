@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.58 | 2026-12-03 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.59 | 2026-12-04 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.58" />
+  <meta name="lcfc-build" content="7.59" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.58 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.59 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2661,7 +2661,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.58</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.59</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3648,10 +3648,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.58';
-    const APP_UPDATED = 'Dec 3, 2026';
+    const APP_VERSION = '7.59';
+    const APP_UPDATED = 'Dec 4, 2026';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16925;
+    const APP_LINES = 16985;
 
     let state = {
       players: [],
@@ -5815,7 +5815,7 @@
       const typeIcon = {singles:'👤', doubles:'👥', dyp:'🎲', monster:'👹'};
       const sorted = (state.tournaments || []).filter(t => t && t.id).slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       const expandedIds = getHomeExpandedEventIds();
-      list.innerHTML = sorted.map(t => {
+      const renderCard = (t) => {
         const pod = getTournamentPodiumLabels(t);
         const cells = [
           homePodiumCellHtml('1st', pod.first, 'text-amber-600/90'),
@@ -5882,7 +5882,50 @@
           ${finished ? `<div class="mt-3"><button type="button" onclick="event.stopPropagation(); openTournament('${escapeAttr(t.id)}')" class="btn-secondary text-xs px-3 py-1.5 rounded-lg">Open event</button></div>` : ''}
           ` : ''}
         </div>`;
-      }).join('');
+      };
+
+      // Finished events older than HOME_ARCHIVE_MONTHS go into a collapsed "Older events"
+      // folder, grouped by month/year. Unfinished events (or ones with no date) always stay visible.
+      const cutoff = new Date();
+      cutoff.setMonth(cutoff.getMonth() - HOME_ARCHIVE_MONTHS);
+      const cutoffMs = cutoff.getTime();
+      const isArchived = (t) => t.status === 'finished' && t.createdAt && t.createdAt < cutoffMs;
+      const recent = sorted.filter(t => !isArchived(t));
+      const archived = sorted.filter(isArchived);
+      let html = recent.map(renderCard).join('');
+      if (archived.length) {
+        const openFolders = getHomeOpenFolders();
+        const groups = new Map(); // 'YYYY-MM' -> { label, items }; insertion order = newest month first
+        archived.forEach(t => {
+          const d = new Date(t.createdAt);
+          const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+          if (!groups.has(key)) {
+            groups.set(key, { label: d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }), items: [] });
+          }
+          groups.get(key).items.push(t);
+        });
+        const folderBtn = (key, icon, label, count, isOpen) => `
+          <button type="button" onclick="toggleHomeFolder('${key}')" aria-expanded="${isOpen}" class="w-full flex items-center justify-between gap-3 surface-card rounded-2xl px-4 py-3 text-left">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="text-lg">${icon}</span>
+              <span class="font-semibold text-slate-800 truncate">${escapeHtml(label)}</span>
+              <span class="badge px-2 py-0.5 rounded-lg bg-slate-100 text-slate-500">${count}</span>
+            </span>
+            <svg class="w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>`;
+        const olderOpen = openFolders.has('older');
+        let inner = '';
+        if (olderOpen) {
+          inner = '<div class="mt-3 space-y-2.5 pl-3 border-l-2 border-slate-200">' + [...groups].map(([key, g]) => {
+            const fk = 'm:' + key;
+            const isOpen = openFolders.has(fk);
+            const cards = isOpen ? `<div class="mt-3 grid gap-3 sm:grid-cols-2">${g.items.map(renderCard).join('')}</div>` : '';
+            return `<div>${folderBtn(fk, '📁', g.label, g.items.length, isOpen)}${cards}</div>`;
+          }).join('') + '</div>';
+        }
+        html += `<div class="sm:col-span-2" data-home-folder="older">${folderBtn('older', '🗂️', 'Older events', archived.length, olderOpen)}${inner}</div>`;
+      }
+      list.innerHTML = html;
       requestAnimationFrame(() => {
         fitHomeChampionLabels();
         requestAnimationFrame(fitHomeChampionLabels);
@@ -5899,6 +5942,24 @@
     }
     function setHomeExpandedEventIds(set) {
       try { localStorage.setItem(HOME_EXPANDED_KEY, JSON.stringify([...set])); } catch (e) {}
+    }
+    // Older-events folders: which folders are open (device-local, like the card expand state)
+    const HOME_FOLDERS_KEY = 'lcfc_home_folders_v1';
+    const HOME_ARCHIVE_MONTHS = 2;
+    function getHomeOpenFolders() {
+      try {
+        const raw = localStorage.getItem(HOME_FOLDERS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (e) { return new Set(); }
+    }
+    function toggleHomeFolder(key) {
+      if (!key) return;
+      const set = getHomeOpenFolders();
+      if (set.has(key)) set.delete(key);
+      else set.add(key);
+      try { localStorage.setItem(HOME_FOLDERS_KEY, JSON.stringify([...set])); } catch (e) {}
+      renderHome();
     }
     function toggleHomeEventExpanded(id) {
       if (!id) return;

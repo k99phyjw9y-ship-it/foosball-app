@@ -1,200 +1,55 @@
 # LCFC Manager
 
-**Lake Champlain Foosball Club** — single-file tournament manager, stats hub, and TV spectator board.
+Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
+The whole app is a single static file: `index.html`.
 
-| | |
-|---|---|
-| **Version** | **7.57** |
-| **Build** | December 2, 2026 |
-| **Stack** | One `index.html` (HTML + CSS + JavaScript), Tailwind CDN, Chart.js |
-| **Storage** | Browser `localStorage` (+ optional GitHub Pages `data/latest.json` for members) |
+**Current version:** 7.59 (Dec 4, 2026)
 
-No build step. Open `index.html` locally or host it on GitHub Pages.
+## What it does
 
----
+- **Events:** Singles, Doubles, DYP and Monster DYP, with single or double elimination playoffs.
+- **Players:** a club roster with a Singles and a Doubles ranking for each player.
+- **Club ranking:** points are applied from finished events. Singles events feed Singles points, and Doubles / DYP / Monster events feed Doubles points. Both start at 2,000.
+- **Bonus pool:** when playoffs are drawn, the pool is locked at 1% of the field's ranking points for the event's discipline (not the combined total). It is split among the top three finishers, 50/30/20 by default or 60/30/10 if you switch the split.
+- **Home page:** the current event list. Finished events older than 2 months move into a collapsed **Older events** folder, grouped by month/year. Events that aren't finished always stay on top.
+- **Extras:** sandbox events, conflict lock for parallel events, spectator/TV view with match announcements, stats, and operator mode for editing.
 
-## Quick start
+## Running it
 
-1. Download `index.html`.
-2. Open it in Chrome / Safari / Edge (or deploy to GitHub Pages).
-3. **Export a backup** before replacing a live club file.
-4. Operator features (scoring, import/export, recalculate ranking) require **operator mode** (PIN).
+Open `index.html` in a browser, or host it as a static page (for example GitHub Pages). There is no build step.
 
-### GitHub Pages
+The page loads these from the internet, so it needs a connection:
 
-- Repo serves `index.html` at the site root (or project path).
-- Optional club snapshot: put exported JSON at `data/latest.json` so member visits can load published club data.
-- Operator laptop keeps working copy in `localStorage`; members can use the public URL read-only.
+- Tailwind CSS (CDN)
+- Chart.js 4.4.1 (jsDelivr)
+- Google Fonts (Inter, DM Sans)
 
----
+## Data
 
-## Event types
+- Everything is saved in the browser's `localStorage` (main key: `foosmanager_v1`). Other `lcfc_*` keys hold UI settings such as operator mode, bonus split, folder open/closed state and TV options.
+- Use **Export all** to download a full backup as JSON, and **Import** to load one.
+- **Member snapshot:** members can load shared data from `data/latest.json` next to the app. To publish it, export a full backup and upload it as `data/latest.json` (for example in the GitHub Pages repo). The **Reload** button on the home page fetches it.
 
-| Type | Color band (TV / UI) | Notes |
-|------|----------------------|--------|
-| **Singles** | Green | Individual bracket / ranking |
-| **Doubles / BYP** | Blue | Pre-set or pick-your-partner teams |
-| **DYP** | Yellow | Draw your partner |
-| **Monster DYP** | Orange | Ranking rounds → tiered double-elim playoffs |
+## Versioning
 
-**Sandbox** events: full play + TV board with sandbox watermark; **excluded** from official stats, awards, and ranking points.
+**Every change gets a version bump.** Update all of the following in `index.html`:
 
----
+| What | Where |
+| --- | --- |
+| Build comment (version + date) | line 2 |
+| `lcfc-build` meta tag | line 9 |
+| Page `<title>` | line 13 |
+| Home version watermark fallback | `home-version-watermark` div (~line 2664) |
+| `APP_VERSION` | top of the main script (~line 3651) |
+| `APP_UPDATED` | line after `APP_VERSION` |
+| `APP_LINES` (lines-of-code watermark) | ~line 3654 |
 
-## Core tournament features
+Rules for `APP_LINES`:
 
-### Setup
-- Create tournament: name, date (editable), type, format, tables (default **3**), race-to (default **5**), best-of series.
-- Edit tournament name and date after create.
-- Add players from roster (multi-select where available); mark **absent** without wiping career totals.
-- Export / import single tournaments or full club backup (operator mode).
+- Set it to the file's real line count (`wc -l index.html`), or run `./update_loc.sh index.html`.
+- Do it last, after all other edits. It must be an in-place edit that never changes the line count.
+- The version also shows on the home page, in the browser tab title and in the page `data-lcfc-build` attribute. These are filled from `APP_VERSION` at load, so a stale value there means the deployed file or the browser cache is old.
 
-### Ranking rounds (Monster / DYP)
-- Fair **partner rotation** (prefer new partners; hard avoid consecutive rematch when possible).
-- Fair **sit-outs** (no back-to-back sit when alternatives exist; sit ring when field changes).
-- High-Low partner draw option (skill strong-with-weak) with fair fallback.
-- Tables rotate; on-deck queue; match timers (start after draw / table free).
-- Odd field sit logic; with enough tables, keep multiples of 4 playing when possible.
+## Changelog
 
-### Playoffs / brackets
-- Double elimination trees across event types; byes auto-expanded for 6 / 10 / 14 fields so nobody sits out of the bracket unnecessarily.
-- **Monster playoffs**: tiered pairing (top half with bottom half, e.g. 1–6, 2–7…); always **best of 3** once playoffs start.
-- Bracket seed for team events used for ranking expected finish (not average of individual RPs alone).
-- Score entry, series (Bo3 / Bo5), OT win-by-2 (including scores like 5–7).
-- Coin toss / serve side (auto on draw); shown on match cards and TV.
-- Delete drawn matches; correct scores with downstream bracket cascade + ranking reapply.
-
-### Multi-event
-- Several events live at once; global table occupancy; conflict lock when the same player is needed in two places.
-- TV board can show **all active events** or one event.
-
----
-
-## Club ranking points
-
-- **Start:** 2,000 per discipline.
-- **Singles** events → **Singles** points only.
-- **Doubles / DYP / Monster** → **Doubles** points only.
-- **Combined** = Singles + Doubles (list, profile, Combined tab).
-- Points apply on **bracket / playoff** results (not ranking-round only play).
-- **Seed adjustment:** ±8 per place vs expected seed/finish.
-- **Bonus pool:** ~1% of field RP, locked at playoff create; podium split (toggle 50/30/20 vs 60/30/10 in operator mode).
-- Partners on a podium team share equal seed + bonus treatment.
-- **Club Ranking “Last week”** column = previous **ISO week** deltas only (not lifetime).
-- **Recalculate from events** (operator) rebuilds both disciplines from history.
-- Sandbox and import-copy events do not double-count ranking.
-
-Bands (examples): Beginner → Rookie → Amateur → Expert → Pro → Master (skill labels on roster).
-
----
-
-## Stats & Club DNA
-
-- Career / weekly / by-event-type leaderboards (points, GD tie-break where applicable).
-- Podiums, playoff counts, series goals summed **per game**.
-- **Teams:** partnership stats (unordered pair, minimum ≥5 matches).
-- **Club DNA:** players, matches, goals, champions (titles + unique champions), table load, upset rate, avg match length, avg goals/night, shutouts, geography (player state), etc.
-- **Crazy / awards** (examples): Win Machine, Hare, Tortoise, Blitzes, Table Ghost, Giant Killer, Serve Luck, partner duo awards.
-- Charts (ranking bars, form, etc.).
-- Player profile: ranking, sparkline, rivals, form, DNA / intelligence block, shareable summary.
-
----
-
-## TV Board
-
-- Full-screen spectator view; optional **Bar mode** + next-up ticker.
-- **All events** from home (clean live / on-deck) or single-event with room + standings.
-- Match cards: table #, on deck, serve, timer, seeds on playoffs, Live pill, win %.
-- **Playoff cards:** red background wash + **event-type left band** (green / blue / yellow / orange) — independent layers.
-- Ranking cards: event band only (no red wash).
-- Announcer (TV only): chime + speech; Arena style; sound on/off; manual mic on card.
-- Auto-refresh (~5s); pause-friendly while scoring.
-- Theme follows app theme.
-
----
-
-## Operator mode
-
-- PIN unlocks scoring, import/export, ranking recalculate, sensitive edits.
-- Same PIN toggles off.
-- Members without operator mode: read-only banner when viewing published club data.
-- Hide import/export when operator is off.
-
----
-
-## Themes & UI
-
-- Color themes: Pitch, Lake, Tornado, Fog, Sunset, Grape, Night, Midnight, Arena (+ auto).
-- Fonts: Inter (default), DM Sans, Plus Jakarta, IBM Plex.
-- Mobile-first; home finished events collapsible (name / type / podium, expand for detail).
-- Version + last backup / club file stamps on home (compact watermark).
-- Footer links: ITSF Rules of Table Soccer and related club docs.
-
----
-
-## Data model (high level)
-
-- **Players:** name, skill band, optional state, ranking points (singles/doubles/combined), deltas.
-- **Tournaments:** type, format, rounds, teams, playoffs, sit-outs, timers, coin toss, ranking deltas, bonus lock, sandbox flag.
-- **Persistence:** `localStorage` keys for state + change detection; export JSON backup anytime.
-
----
-
-## Safeguards
-
-- Sandbox excluded from official aggregation.
-- Import-as-copy neutralized for ranking double-apply.
-- Bracket score corrections cascade and reapply ranking.
-- Fair draw rules degrade gracefully when a perfect matching is impossible (escape hatch).
-- Auto-refresh skips while score modal or busy form controls are active.
-
----
-
-## What's new in v7.57
-
-- Footer ITSF **Standard Matchplay Rules** link updated to [Rules 3.0 PDF](https://rules.tablesoccer.org/ITSF-Standard-Matchplay-Rules-3.0.pdf).
-- Footer **Summary of Rule Changes** → [rules.tablesoccer.org/changes](https://rules.tablesoccer.org/changes/).
-
-## Version notes (recent)
-
-| Ver | Highlights |
-|-----|------------|
-| **7.57** | TV playoff: event-type left band + red background (independent) |
-| **7.52** | Playoff red treatment extended beyond Monster-only |
-| **7.51** | Separate Singles / Doubles ranking pools + Combined |
-| **7.50** | Unified match player attribution for stats |
-| **7.49** | Awards podium resolution via team IDs |
-| **7.45+** | Teams partnerships section |
-
-After **7.51+**, run **Recalculate from events** once so historical results split correctly by discipline.
-
----
-
-## Files
-
-| File | Role |
-|------|------|
-| `index.html` | Entire application |
-| `README.md` | This document |
-| `data/latest.json` | Optional published club snapshot (hosting) |
-
----
-
-## Club ops tips
-
-1. Export backup before every app file replace.
-2. Use operator mode only on the scoring machine.
-3. Cast TV board from a second tab/window; keep score entry on the operator tab.
-4. Mark absentees in Monster before playoff draw so sit/partner logic stays fair.
-5. Prefer one “source of truth” laptop for writes; members use the published URL.
-
----
-
-## License / use
-
-Built for **Lake Champlain Foosball Club** weekly play.  
-For another club: use a **separate** origin, storage, and `data/latest.json` so rankings never mix.
-
----
-
-*LCFC Manager v7.57 · ~16.9k lines · single-file web app*
+- **7.59** (Dec 4, 2026): Home page groups finished events older than 2 months into an "Older events" folder with month/year sub-folders.
