@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.60 | 2026-12-04 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.61 | 2026-12-04 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.60" />
+  <meta name="lcfc-build" content="7.61" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.60 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.61 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2661,7 +2661,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.60</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.61</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3648,10 +3648,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.60';
+    const APP_VERSION = '7.61';
     const APP_UPDATED = '2026-12-04';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 17003;
+    const APP_LINES = 17099;
 
     let state = {
       players: [],
@@ -8746,7 +8746,63 @@ function flipRankingMatchCoin(roundNum, matchId) {
      * Rank 1 pairs with rank (n/2+1), 2 with (n/2+2), … then those teams enter the bracket.
      * Example n=10: 1+6, 2+7, 3+8, 4+9, 5+10.
      */
-    function buildTieredPlayoffTeams(t, standings) {
+    
+    /**
+     * DYP playoffs: random (fair) partners from active standings field.
+     * Odd field → lowest standing sits. Team seeds by sum of ranking ranks (better ranks → lower seed #).
+     */
+    function buildRandomPlayoffTeams(t, standings) {
+      const absent = new Set(typeof ensureAbsentIds === 'function' ? ensureAbsentIds(t) : []);
+      const activeSet = new Set(typeof activePlayerIds === 'function' ? activePlayerIds(t) : []);
+      let ranked = (standings || []).filter(s => s && s.id && !absent.has(s.id) && (!activeSet.size || activeSet.has(s.id)));
+      if (!ranked.length) {
+        ranked = [...activeSet].filter(id => !absent.has(id)).map(id => {
+          const p = state.players.find(x => x.id === id);
+          return { id, name: p?.name || '?', pts: 0, gd: 0 };
+        });
+      }
+      let sitOut = null;
+      if (ranked.length % 2 === 1) {
+        sitOut = ranked[ranked.length - 1];
+        ranked = ranked.slice(0, -1);
+      }
+      if (ranked.length < 4) {
+        return { error: 'Need at least 4 active players (2 teams) for DYP playoffs', teams: [], sitOut };
+      }
+      const players = ranked.map(s => state.players.find(p => p.id === s.id)).filter(Boolean);
+      if (players.length < 4) {
+        return { error: 'Need at least 4 active players (2 teams) for DYP playoffs', teams: [], sitOut };
+      }
+      const pairs = typeof fairPairPlayers === 'function'
+        ? fairPairPlayers(t, players)
+        : (() => {
+            const sh = typeof shuffle === 'function' ? shuffle(players.slice()) : players.slice().sort(() => Math.random() - 0.5);
+            const out = [];
+            for (let i = 0; i + 1 < sh.length; i += 2) out.push([sh[i], sh[i + 1]]);
+            return out;
+          })();
+      if (!pairs || pairs.length < 2) {
+        return { error: 'Could not form playoff pairs', teams: [], sitOut };
+      }
+      const rankOf = new Map(ranked.map((s, i) => [s.id, i + 1]));
+      const teams = pairs.map(pair => {
+        const a = pair[0], b = pair[1];
+        const rankSum = (rankOf.get(a.id) || 99) + (rankOf.get(b.id) || 99);
+        return {
+          id: uid(),
+          playerIds: [a.id, b.id],
+          name: (a.name || '?') + ' + ' + (b.name || '?'),
+          rankSum,
+          seed: 0
+        };
+      });
+      teams.sort((x, y) => x.rankSum - y.rankSum || String(x.name).localeCompare(String(y.name)));
+      teams.forEach((team, i) => { team.seed = i + 1; });
+      const pairsLabel = teams.map(tm => '#' + tm.seed + ' ' + tm.name);
+      return { teams, sitOut, pairsLabel, fieldSize: ranked.length + (sitOut ? 1 : 0), randomDraw: true };
+    }
+
+function buildTieredPlayoffTeams(t, standings) {
       const absent = new Set(ensureAbsentIds(t));
       const byId = new Map(standings.map(s => [s.id, s]));
       // Free players only (absent + conflict lock), ordered by standings
@@ -8801,8 +8857,8 @@ function flipRankingMatchCoin(roundNum, matchId) {
         return;
       }
 
-      // Monster DYP (and DYP ranking → playoffs): tiered high/low partner draw
-      if (t.type === 'monster' || t.type === 'dyp') {
+      // Monster DYP playoffs: tiered partners from ranking standings (1 with n/2+1, etc.)
+      if (t.type === 'monster') {
         const built = buildTieredPlayoffTeams(t, standings);
         if (built.error) {
           toast(built.error, 'error');
@@ -8827,17 +8883,12 @@ function flipRankingMatchCoin(roundNum, matchId) {
           seed: team.seed
         }));
 
-        // Monster/DYP tiered playoffs are always double elimination
         const format = 'double-elim';
-        // Keep seed order (no shuffle): team 1 = ranks 1+(n/2+1), etc.
         t.playoffs = buildBracket(entities, format, { shuffleSeeds: false });
         t.playoffs.tieredDraw = true;
         t.playoffs.tieredPairs = built.pairsLabel;
         if (typeof lockBonusPoolSnapshot === 'function') lockBonusPoolSnapshot(t);
-        // Monster playoffs are always Best of 3 (ranking rounds keep event bestOf)
-        if (t.type === 'monster') {
-          t.playoffs.bestOf = 3;
-        }
+        t.playoffs.bestOf = 3;
         t.placements = t.playoffs.placements;
         t.status = 'active';
         try { assignBracketTables(t); } catch (e) { console.error(e); }
@@ -8848,8 +8899,53 @@ function flipRankingMatchCoin(roundNum, matchId) {
         const brSize = t.playoffs?.size || built.teams.length;
         const byes = Math.max(0, brSize - built.teams.length);
         const byeNote = byes ? ` · ${byes} bye${byes > 1 ? 's' : ''} (bracket of ${brSize})` : '';
-        const boNote = t.type === 'monster' ? ' · Best of 3' : '';
-        toast(`Tiered double-elim playoffs · ${built.teams.length} teams (${built.pairsLabel.join(', ')})${byeNote}${boNote}`, 'success');
+        toast(`Tiered double-elim playoffs · ${built.teams.length} teams (${built.pairsLabel.join(', ')})${byeNote} · Best of 3`, 'success');
+        return;
+      }
+
+      // DYP playoffs: random (fair) partners — not standings tiered
+      if (t.type === 'dyp') {
+        const built = buildRandomPlayoffTeams(t, standings);
+        if (built.error) {
+          toast(built.error, 'error');
+          return;
+        }
+        if (built.sitOut) {
+          toast(`${built.sitOut.name} sits out playoffs (odd field)`, 'info');
+        }
+
+        t.playoffTeams = built.teams;
+        t.teams = built.teams.map(team => ({
+          id: team.id,
+          playerIds: team.playerIds.slice(),
+          name: team.name
+        }));
+
+        const entities = built.teams.map(team => ({
+          id: team.id,
+          name: team.name,
+          type: 'team',
+          playerIds: team.playerIds.slice(),
+          seed: team.seed
+        }));
+
+        const format = 'double-elim';
+        t.playoffs = buildBracket(entities, format, { shuffleSeeds: false });
+        t.playoffs.tieredDraw = false;
+        t.playoffs.randomPartnerDraw = true;
+        t.playoffs.tieredPairs = built.pairsLabel;
+        if (typeof lockBonusPoolSnapshot === 'function') lockBonusPoolSnapshot(t);
+        t.placements = t.playoffs.placements;
+        t.status = 'active';
+        try { assignBracketTables(t); } catch (e) { console.error(e); }
+        try { armTimersForReadyBracketMatches(t); } catch (e) { console.error(e); }
+        saveState();
+        state.currentTab = 'bracket';
+        renderTournament();
+        const brSize = t.playoffs?.size || built.teams.length;
+        const byes = Math.max(0, brSize - built.teams.length);
+        const byeNote = byes ? ` · ${byes} bye${byes > 1 ? 's' : ''} (bracket of ${brSize})` : '';
+        toast(`Random-partner double-elim playoffs · ${built.teams.length} teams${byeNote}`, 'success');
         return;
       }
 
