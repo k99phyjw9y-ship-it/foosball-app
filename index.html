@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.62 | 2026-12-04 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.63 | 2026-12-07 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.62" />
+  <meta name="lcfc-build" content="7.63" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.62 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.63 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2661,7 +2661,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.62</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.63</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -2801,6 +2801,7 @@
         <button type="button" data-stats-tab="club-dna" onclick="setStatsTab('club-dna')" class="stats-tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition">Club DNA</button>
         <button type="button" data-stats-tab="teams" onclick="setStatsTab('teams')" class="stats-tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition">Teams</button>
         <button type="button" data-stats-tab="awards" onclick="setStatsTab('awards')" class="stats-tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition">Awards</button>
+        <button type="button" data-stats-tab="monster-form" onclick="setStatsTab('monster-form')" class="stats-tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition">Monster form</button>
       </div>
 
       <div id="stats-tab-week" class="stats-tab-panel space-y-4">
@@ -3158,6 +3159,18 @@
         </div>
       </div>
 
+      </div>
+
+      <div id="stats-tab-monster-form" class="stats-tab-panel space-y-4 hidden">
+        <div class="surface-card rounded-2xl overflow-hidden">
+          <div class="px-4 py-3.5 border-b border-slate-200">
+            <h3 class="text-sm font-semibold text-slate-800">Monster form · Weekly places</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Ranking-round place each Monster night (1 = top). Full club — darker green = better place. Blank = did not play that night.</p>
+          </div>
+          <div id="stats-monster-form-body" class="p-3 overflow-x-auto">
+            <p class="text-sm text-slate-500">Open this tab to load the grid.</p>
+          </div>
+        </div>
       </div>
 
       <p class="text-xs text-slate-500 leading-relaxed">
@@ -3648,10 +3661,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.62';
+    const APP_VERSION = '7.63';
     const APP_UPDATED = '2026-12-07';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 17095;
+    const APP_LINES = 17224;
 
     let state = {
       players: [],
@@ -14041,7 +14054,7 @@ function buildTieredPlayoffTeams(t, standings) {
 
         function setStatsTab(tab) {
       statsActiveTab = tab || 'week';
-      ['week', 'career', 'ranking', 'club-dna', 'teams', 'awards'].forEach(id => {
+      ['week', 'career', 'ranking', 'club-dna', 'teams', 'awards', 'monster-form'].forEach(id => {
         const panel = document.getElementById('stats-tab-' + id);
         if (panel) panel.classList.toggle('hidden', id !== statsActiveTab);
       });
@@ -14060,7 +14073,123 @@ function buildTieredPlayoffTeams(t, standings) {
       if (statsActiveTab === 'awards' && typeof renderStatsCharts === 'function') {
         try { requestAnimationFrame(() => renderStatsCharts()); } catch (e) {}
       }
+      if (statsActiveTab === 'monster-form' && typeof renderMonsterWeeklyPlaces === 'function') {
+        try { renderMonsterWeeklyPlaces(); } catch (e) { console.error('Monster form render failed', e); }
+      }
     }
+
+    /** Monster ranking-round place by event (full club grid). */
+    function computeMonsterWeeklyPlaces() {
+      const events = (state.tournaments || [])
+        .filter(t => t && t.type === 'monster' && !(typeof isSandboxTournament === 'function' && isSandboxTournament(t)))
+        .map(t => {
+          const ms = t.createdAt != null ? Number(t.createdAt) : (t.date ? Date.parse(t.date) : NaN);
+          return { t, ms: Number.isFinite(ms) ? ms : 0 };
+        })
+        .filter(x => (x.t.rounds || []).some(r => (r.matches || []).some(m => m.status === 'done')))
+        .sort((a, b) => a.ms - b.ms);
+
+      const weeks = [];
+      const placeByPlayer = new Map();
+
+      events.forEach(({ t, ms }) => {
+        let standings = [];
+        try { standings = typeof computeStandings === 'function' ? computeStandings(t) : []; } catch (e) { standings = []; }
+        standings = (standings || []).filter(s => (s.played || 0) > 0);
+        if (!standings.length) return;
+        standings = standings.slice().sort((a, b) => {
+          if ((b.pts || 0) !== (a.pts || 0)) return (b.pts || 0) - (a.pts || 0);
+          if ((b.gd || 0) !== (a.gd || 0)) return (b.gd || 0) - (a.gd || 0);
+          if ((b.wins || 0) !== (a.wins || 0)) return (b.wins || 0) - (a.wins || 0);
+          return String(a.name || '').localeCompare(String(b.name || ''));
+        });
+        const weekKey = typeof getISOWeekKey === 'function' ? getISOWeekKey(ms || Date.now()) : String(ms);
+        const label = (t.date || (ms ? new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : weekKey));
+        const eventKey = String(t.id);
+        weeks.push({ key: eventKey, weekKey, label: (t.name ? t.name + ' · ' : '') + label, tId: t.id, dateMs: ms });
+        standings.forEach((s, idx) => {
+          const rank = idx + 1;
+          if (!placeByPlayer.has(s.id)) {
+            const p = state.players.find(x => x.id === s.id);
+            placeByPlayer.set(s.id, { id: s.id, name: (p && p.name) || s.name || '?', places: {} });
+          }
+          placeByPlayer.get(s.id).places[eventKey] = rank;
+        });
+      });
+
+      const rows = Array.from(placeByPlayer.values()).map(r => {
+        const ranks = Object.values(r.places);
+        const avg = ranks.length ? ranks.reduce((a, b) => a + b, 0) / ranks.length : null;
+        return Object.assign({}, r, { nights: ranks.length, avgPlace: avg });
+      }).sort((a, b) => {
+        if (b.nights !== a.nights) return b.nights - a.nights;
+        if (a.avgPlace == null) return 1;
+        if (b.avgPlace == null) return -1;
+        return a.avgPlace - b.avgPlace;
+      });
+
+      return { weeks: weeks, rows: rows };
+    }
+
+    function monsterPlaceCellClass(rank, fieldSize) {
+      if (rank == null || rank <= 0) return 'bg-slate-50 text-slate-300';
+      const n = Math.max(fieldSize || 8, 4);
+      const t = Math.max(0, Math.min(1, (rank - 1) / Math.max(1, n - 1)));
+      if (t < 0.15) return 'bg-emerald-600 text-white font-bold';
+      if (t < 0.35) return 'bg-emerald-500/90 text-white font-semibold';
+      if (t < 0.55) return 'bg-emerald-400/80 text-emerald-950 font-semibold';
+      if (t < 0.75) return 'bg-emerald-200/90 text-emerald-900';
+      return 'bg-slate-100 text-slate-600';
+    }
+
+    function renderMonsterWeeklyPlaces() {
+      const body = document.getElementById('stats-monster-form-body');
+      if (!body) return;
+      const data = computeMonsterWeeklyPlaces();
+      const weeks = data.weeks;
+      const rows = data.rows;
+      if (!weeks.length) {
+        body.innerHTML = '<p class="text-sm text-slate-500 p-2">No Monster ranking-round results yet. Finish at least one Monster event to see weekly places.</p>';
+        return;
+      }
+      const fieldSize = {};
+      weeks.forEach(function(w) {
+        var max = 0;
+        rows.forEach(function(r) { var p = r.places[w.key]; if (p > max) max = p; });
+        fieldSize[w.key] = max || 8;
+      });
+
+      const head = weeks.map(function(w) {
+        var lab = w.label.length > 14 ? w.label.slice(0, 12) + '\u2026' : w.label;
+        return '<th class="px-1.5 py-2 text-[10px] font-semibold text-slate-500 text-center whitespace-nowrap min-w-[2.5rem]" title="' + escapeAttr(w.label) + '">' + escapeHtml(lab) + '</th>';
+      }).join('');
+
+      const bodyRows = rows.map(function(r) {
+        var cells = weeks.map(function(w) {
+          var rank = r.places[w.key];
+          var cls = monsterPlaceCellClass(rank, fieldSize[w.key]);
+          var disp = rank != null ? rank : '\u00b7';
+          return '<td class="px-1 py-1 text-center text-xs tabular-nums ' + cls + ' rounded-sm">' + disp + '</td>';
+        }).join('');
+        var avg = r.avgPlace != null ? r.avgPlace.toFixed(1) : '\u2014';
+        return '<tr class="border-t border-slate-100">' +
+          '<td class="sticky left-0 bg-[var(--raised,#fff)] z-[1] px-2 py-1.5 text-xs font-semibold text-slate-800 whitespace-nowrap max-w-[9rem] truncate" title="' + escapeAttr(r.name) + '">' + escapeHtml(r.name) + '</td>' +
+          '<td class="px-1.5 py-1.5 text-[11px] text-slate-500 text-center tabular-nums">' + r.nights + '</td>' +
+          '<td class="px-1.5 py-1.5 text-[11px] text-slate-600 text-center tabular-nums font-semibold">' + avg + '</td>' +
+          cells + '</tr>';
+      }).join('');
+
+      body.innerHTML =
+        '<div class="overflow-x-auto -mx-1">' +
+        '<table class="w-full text-sm border-separate border-spacing-y-0.5">' +
+        '<thead><tr class="text-left">' +
+        '<th class="sticky left-0 bg-[var(--raised,#fff)] z-[1] px-2 py-2 text-[10px] font-semibold text-slate-500 uppercase">Player</th>' +
+        '<th class="px-1.5 py-2 text-[10px] font-semibold text-slate-500 text-center">Nights</th>' +
+        '<th class="px-1.5 py-2 text-[10px] font-semibold text-slate-500 text-center">Avg</th>' +
+        head + '</tr></thead><tbody>' + bodyRows + '</tbody></table></div>' +
+        '<p class="text-[11px] text-slate-500 mt-3 px-1">Place from Monster <strong>ranking rounds</strong> only (not playoff bracket). Sandbox excluded. Scroll sideways for more nights.</p>';
+    }
+
 
     function renderStats() {
       const { byWeek, career, byType, weeks } = computeAllPlayerStats();
