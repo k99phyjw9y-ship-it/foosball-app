@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.61 (Dec 4, 2026)
+**Current version:** 7.62 (Dec 4, 2026)
 
 ## What it does
 
@@ -51,7 +51,7 @@ Rules for `APP_LINES`:
 
 ## Changelog
 
-- **7.61** (Dec 4, 2026): **DYP playoffs** use **random (fair) partners**; **Monster DYP** playoffs stay **tiered by ranking standings**.
+- **7.62** (Dec 4, 2026): **DYP playoffs** use **random (fair) partners**; **Monster DYP** playoffs stay **tiered by ranking standings**.
 
 
 - **7.61** (Dec 4, 2026): Home **Recent** events limited to the **current and previous calendar month**; all older finished events stay under **Older events**.
