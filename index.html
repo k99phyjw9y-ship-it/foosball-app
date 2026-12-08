@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.63 | 2026-12-07 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.64 | 2026-12-07 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.63" />
+  <meta name="lcfc-build" content="7.64" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.63 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.64 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -831,287 +831,101 @@
       color: rgb(67 56 202);
     }
     /* Coin toss */
-    /* score modal compact */
-    #score-modal .quick-chip {
-      width: 5.92rem !important;
-      height: 5.92rem !important;
-      min-width: 5.92rem !important;
-      min-height: 5.92rem !important;
-      padding: 0 !important;
-      font-size: 1.5rem !important;
-      border-radius: 9999px !important;
-    }
-    #score-modal .score-input { min-height: 0; }
-    /* Animated Clubhouse score entry */
-    #score-modal > .surface-card {
-      border: 1px solid rgb(148 163 184 / 0.24);
-      box-shadow: 0 24px 70px rgb(2 6 23 / 0.28);
-    }
-    #score-modal #score-modal-title { font-size: 1.05rem; letter-spacing: -0.02em; }
-    #score-modal .clubhouse-score-control { display:none !important; /* +/- removed */ flex: align-items:center; justify-content:center; gap:0.35rem; }
-    #score-modal .clubhouse-score-step {
-      width:2.1rem; height:2.35rem; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
-      border-radius:0.7rem; border:1px solid rgb(148 163 184 / 0.4); background:rgb(148 163 184 / 0.10);
-      color:var(--fg, #0f172a); font-size:1.35rem; line-height:1; font-weight:800;
-      transition:transform 120ms ease, background 120ms ease, border-color 120ms ease; touch-action:manipulation;
-    }
-    #score-modal .clubhouse-score-step:active { transform:scale(0.91); }
-    #score-modal .clubhouse-score-step:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-    #score-modal .score-input {
-      min-height:3rem; width:3.25rem !important; padding-left:0.15rem !important; padding-right:0.15rem !important;
-      border:1px solid rgb(16 185 129 / 0.3); background:rgb(16 185 129 / 0.08); font-variant-numeric:tabular-nums;
-    }
-    /* Animated Clubhouse score-entry modal. Existing score IDs and actions are intentionally preserved. */
-    #score-modal:not(.hidden) > .score-entry-panel { animation: lcfc-score-modal-in 260ms cubic-bezier(.2,.8,.2,1) both; }
-    #score-modal .score-entry-top {
-      color: var(--fg, #0f172a);
-      background: radial-gradient(ellipse at 50% -35%, rgb(16 185 129 / .19), transparent 72%);
-      border-bottom: 1px solid var(--border, rgb(148 163 184 / .22));
-    }
-    #score-modal .score-entry-kicker { display:flex; align-items:center; justify-content:center; gap:.4rem; font-size:.62rem; font-weight:900; letter-spacing:.18em; color:var(--accent, #059669); }
-    #score-modal .score-entry-live-dot { width:.42rem; height:.42rem; border-radius:50%; background:#10b981; box-shadow:0 0 0 3px rgb(16 185 129 / .14); animation:lcfc-live-dot 1.8s ease-in-out infinite; }
-    #score-modal .score-entry-target { display:inline-flex; align-items:center; justify-content:center; gap:.38rem; margin-top:.55rem; padding:.3rem .65rem; border-radius:999px; border:1px solid rgb(16 185 129 / .23); background:rgb(16 185 129 / .08); font-size:.68rem; color:var(--muted, #64748b); }
-    #score-modal .score-target-star { color:#10b981; }
-    #score-modal .score-target-divider { width:1px; height:.8rem; background:var(--border, #cbd5e1); margin:0 .1rem; }
-    #score-modal .score-entry-matchup { gap:.45rem; }
-    #score-modal .score-entry-team { padding:.7rem .45rem .75rem; border:1px solid var(--border, rgb(148 163 184 / .28)); border-radius:1.15rem; background:var(--raised, rgb(248 250 252)); box-shadow:inset 0 1px 0 rgb(255 255 255 / .4); }
-    #score-modal .score-entry-team-a { border-top:3px solid #10b981; }
-    #score-modal .score-entry-team-b { border-top:3px solid #6366f1; }
-    #score-modal .score-team-label { min-height:2.5em; display:flex; align-items:center; justify-content:center; font-size:.72rem !important; font-weight:800 !important; color:var(--fg, #0f172a) !important; }
-    #score-modal .clubhouse-score-control { display:flex; align-items:center; justify-content:center; gap:.32rem; margin-top:.55rem; }
-    #score-modal .clubhouse-score-step { width:2rem; height:2.55rem; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; border-radius:.7rem; border:1px solid var(--border, rgb(148 163 184 / .45)); background:var(--surface, rgb(255 255 255 / .75)); color:var(--fg, #0f172a); font-size:1.25rem; line-height:1; font-weight:800; transition:transform 120ms ease, background 120ms ease; touch-action:manipulation; }
-    #score-modal .clubhouse-score-step:active { transform:scale(.9); background:rgb(16 185 129 / .13); }
-    #score-modal .clubhouse-score-step:focus-visible { outline:2px solid var(--accent, #10b981); outline-offset:2px; }
-    #score-modal .score-input { min-height:3.35rem !important; width:3.1rem !important; padding:.25rem 0 !important; border:1px solid rgb(16 185 129 / .34) !important; border-radius:.85rem !important; background:var(--surface, #fff) !important; color:var(--fg, #0f172a) !important; font-size:2rem !important; line-height:1 !important; font-weight:900 !important; font-variant-numeric:tabular-nums; box-shadow:0 3px 12px rgb(15 23 42 / .06); }
-    #score-modal .score-entry-versus { align-self:center; margin-top:1.8rem; font-size:.58rem; letter-spacing:.12em; font-weight:900; color:var(--muted, #94a3b8); }
-    #score-modal .score-entry-quick { padding:.8rem .75rem .65rem; border-radius:1rem; border:1px solid var(--border, rgb(148 163 184 / .25)); background:var(--surface, rgb(248 250 252 / .65)); }
-    #score-modal .score-entry-section-label { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.6rem; font-size:.59rem; font-weight:900; letter-spacing:.12em; color:var(--muted, #64748b); }
-    #score-modal .quick-chip { width:5.92rem !important; height:5.92rem !important; min-width:5.92rem !important; min-height:5.92rem !important; padding:0 !important; font-size:1.5rem !important; border-radius:9999px !important; font-weight:800 !important; }
-    #score-modal .quick-chip.win { border:1px solid rgb(16 185 129 / .4); }
-    #score-modal .quick-chip.selected { box-shadow:0 0 0 2px rgb(16 185 129 / .22); transform:translateY(-1px); }
-    #score-modal #score-save-btn { box-shadow:0 5px 16px rgb(16 185 129 / .22); }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     @keyframes lcfc-score-modal-in { from { opacity:0; transform:translateY(14px) scale(.975); } to { opacity:1; transform:translateY(0) scale(1); } }
     @keyframes lcfc-live-dot { 0%,100% { opacity:1; } 50% { opacity:.45; } }
-    @media (max-width:380px) { #score-modal .score-entry-team { padding:.55rem .25rem .6rem; } #score-modal .clubhouse-score-step { width:1.75rem; } #score-modal .score-input { width:2.7rem !important; font-size:1.8rem !important; } #score-modal .score-entry-target { font-size:.61rem; } }
-    @media (prefers-reduced-motion: reduce) { #score-modal:not(.hidden) > .score-entry-panel, #score-modal .score-entry-live-dot { animation:none; } }
+    
+    
 
-    /* OPTION 6: Animated Score Entry. Strong dark clubhouse canvas, team-color panels,
-       large animated numerals, and full multi-line player/team names. */
-    /* Score entry · Paper / club scoresheet (always light) */
-    #score-modal .score-entry-panel {
-      background: #faf6ef !important;
-      color: #1c1917 !important;
-      border: 1px solid #e7dcc8 !important;
-      box-shadow: 0 24px 60px rgba(28, 25, 23, 0.18), 0 0 0 1px rgba(255,255,255,0.4) inset !important;
-    }
-    #score-modal .score-entry-top {
-      color: #1c1917 !important;
-      background: linear-gradient(180deg, #fff9f0 0%, #faf6ef 100%) !important;
-      border-bottom: 1px solid #e7dcc8 !important;
-      padding-top: 1.05rem !important;
-      padding-bottom: 0.85rem !important;
-    }
-    #score-modal #score-modal-title {
-      color: #1c1917 !important;
-      font-size: 1.2rem !important;
-      letter-spacing: -0.03em !important;
-      font-weight: 800 !important;
-    }
-    #score-modal .score-entry-kicker {
-      color: #b45309 !important;
-      letter-spacing: 0.16em !important;
-    }
-    #score-modal .score-entry-live-dot {
-      background: #d97706 !important;
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18) !important;
-    }
-    #score-modal .score-entry-target {
-      color: #57534e !important;
-      background: #fffdf8 !important;
-      border-color: #e7dcc8 !important;
-    }
-    #score-modal .score-target-divider { background: #d6c7b0 !important; }
-    #score-modal .score-entry-matchup { gap: 0.4rem !important; }
-    #score-modal .score-entry-team {
-      max-width: none !important;
-      min-width: 0 !important;
-      padding: 0.85rem 0.45rem 0.95rem !important;
-      border: 1px solid #e7dcc8 !important;
-      border-radius: 0.9rem !important;
-      background: #fffdf8 !important;
-      box-shadow: none !important;
-    }
-    #score-modal .score-entry-team-a {
-      background: #fffdf8 !important;
-      border-top: 3px solid #059669 !important;
-    }
-    #score-modal .score-entry-team-b {
-      background: #fffdf8 !important;
-      border-top: 3px solid #d97706 !important;
-    }
-    #score-modal .score-team-label {
-      min-height: 3.2em !important;
-      height: auto !important;
-      max-height: none !important;
-      overflow: visible !important;
-      white-space: normal !important;
-      overflow-wrap: anywhere !important;
-      word-break: normal !important;
-      color: #1c1917 !important;
-      font-size: 0.78rem !important;
-      line-height: 1.25 !important;
-      text-shadow: none !important;
-      font-weight: 700 !important;
-    }
-    #score-modal .clubhouse-score-control { gap: 0.22rem !important; margin-top: 0.65rem !important; }
-    #score-modal .clubhouse-score-step {
-      width: 1.9rem !important;
-      height: 2.8rem !important;
-      color: #1c1917 !important;
-      background: #f5efe4 !important;
-      border-color: #d6c7b0 !important;
-      font-size: 1.35rem !important;
-    }
-    #score-modal .clubhouse-score-step:active { background: #ebe3d4 !important; }
-    #score-modal .score-entry-team-b .clubhouse-score-step {
-      border-color: #f0c48a !important;
-      background: #fff7ed !important;
-      color: #9a3412 !important;
-    }
-    #score-modal .score-input {
-      width: 3.35rem !important;
-      min-height: 3.8rem !important;
-      color: #1c1917 !important;
-      background: #fffdf8 !important;
-      border: 1px solid #d6c7b0 !important;
-      border-radius: 0.9rem !important;
-      box-shadow: none !important;
-      font-size: 2.5rem !important;
-      font-weight: 900 !important;
-      text-shadow: none !important;
-    }
-    #score-modal .score-input.score-pulse { animation: lcfc-score-pulse 360ms cubic-bezier(.2,.75,.25,1) !important; }
-    #score-modal .score-entry-versus {
-      color: #a8a29e !important;
-      margin-top: 2.25rem !important;
-      font-size: 0.7rem !important;
-      letter-spacing: 0.1em !important;
-    }
-    #score-modal .score-entry-quick {
-      background: #fffdf8 !important;
-      border-color: #e7dcc8 !important;
-      color: #1c1917 !important;
-    }
-    #score-modal .score-entry-section-label { color: #78716c !important; }
-    #score-modal .quick-chip {
-      color: #1c1917 !important;
-      background: #f5efe4 !important;
-      border-color: #d6c7b0 !important;
-    }
-    #score-modal .quick-chip.win {
-      color: #065f46 !important;
-      border-color: #6ee7b7 !important;
-      background: #ecfdf5 !important;
-    }
-    #score-modal .quick-chip.selected {
-      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.35) !important;
-    }
-    #score-modal #score-match-timer { color: #57534e !important; }
-    #score-modal #score-series-banner,
-    #score-modal #score-projection {
-      background: #fffdf8 !important;
-      border-color: #e7dcc8 !important;
-      color: #1c1917 !important;
-    }
-    #score-modal #score-series-label,
-    #score-modal #score-series-game,
-    #score-modal #score-series-history,
-    #score-modal #score-proj-sub {
-      color: #78716c !important;
-    }
-    #score-modal #score-series-score,
-    #score-modal #score-projection .text-slate-800 {
-      color: #1c1917 !important;
-    }
-    #score-modal .score-entry-footer {
-      background: #f3ebe0 !important;
-      border-color: #e7dcc8 !important;
-      color: #1c1917 !important;
-    }
-    #score-modal .score-entry-footer .btn-ghost,
-    #score-modal .score-entry-footer button.btn-ghost {
-      color: #44403c !important;
-      background: #fffdf8 !important;
-      border-color: #d6c7b0 !important;
-    }
-    #score-modal .score-entry-footer label,
-    #score-modal .score-entry-footer #score-proj-sub,
-    #score-modal .score-entry-footer #score-proj-b {
-      color: #57534e !important;
-    }
-    #score-modal .score-entry-footer #score-projection {
-      background: #fffdf8 !important;
-      border-color: #e7dcc8 !important;
-    }
-    #score-modal .score-entry-footer #score-proj-a {
-      color: #047857 !important;
-    }
-    /* Score rings on paper sheet */
-    #score-modal .score-entry-ring-a {
-      color: #059669 !important;
-      background: radial-gradient(circle at 35% 25%, rgba(16,185,129,0.12), #fffdf8) !important;
-      border: 2px solid #6ee7b7 !important;
-      box-shadow: none !important;
-    }
-    #score-modal .score-entry-ring-b {
-      color: #d97706 !important;
-      background: radial-gradient(circle at 35% 25%, rgba(245,158,11,0.12), #fffdf8) !important;
-      border: 2px solid #fbbf24 !important;
-      box-shadow: none !important;
-    }
-    #score-modal .score-entry-score-ring:before {
-      opacity: 0.35 !important;
-    }
-    #score-modal .score-entry-score-wrap .score-input {
-      color: #1c1917 !important;
-      background: transparent !important;
-      border: 0 !important;
-      text-shadow: none !important;
-    }
-    @media (max-width: 380px) {
-      #score-modal .score-entry-team { padding: 0.7rem 0.22rem 0.8rem !important; }
-      #score-modal .clubhouse-score-step { width: 1.55rem !important; }
-      #score-modal .score-input { width: 2.55rem !important; font-size: 2rem !important; }
-      #score-modal .score-team-label { font-size: 0.7rem !important; }
-    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
-    /* Score entry footer — paper sheet */
-    .score-entry-footer {
-      background: #f3ebe0;
-      border-color: #e7dcc8;
-      color: #1c1917;
-    }
-    @media (max-width: 380px) {
-      #score-modal .score-entry-team { padding: .7rem .22rem .8rem !important; }
-      #score-modal .clubhouse-score-step { width: 1.55rem !important; }
-      #score-modal .score-input { width: 2.55rem !important; font-size: 2rem !important; }
-      #score-modal .score-team-label { font-size: .7rem !important; }
-    }
+    
+    
+    
 
-
-    /* Animated Clubhouse score feedback: pulse the numeral, not the whole card. */
+    
     @keyframes lcfc-score-pulse {
       0% { transform: scale(1); text-shadow: 0 0 0 transparent; }
       38% { transform: scale(1.16); text-shadow: 0 0 16px rgb(16 185 129 / 0.35); }
       100% { transform: scale(1); text-shadow: 0 0 0 transparent; }
     }
-    #score-modal .score-input.score-pulse {
-      animation: lcfc-score-pulse 360ms cubic-bezier(.2,.75,.25,1);
-      transform-origin: center;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #score-modal .score-input.score-pulse { animation: none; }
-    }
+    
+    
 
     .coin-toss-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
     .coin-face {
@@ -1551,42 +1365,18 @@
       border: 1px solid var(--border);
     }
 
-    /* ---- Quick score tap targets ---- */
-    .quick-chip {
-      width: 6.4rem; height: 6.4rem; min-width: 6.4rem; min-height: 6.4rem;
-      padding: 0; border-radius: 9999px; font-weight: 700; font-size: 1.6rem; line-height: 1;
-      display: inline-flex; align-items: center; justify-content: center;
-      border: 1px solid var(--border-strong); background: rgb(var(--fg-rgb) / 0.03);
-      color: rgb(var(--c-slate-800)); transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
-      touch-action: manipulation; flex: 0 0 auto;
-    }
-    .quick-chip-row {
-      width: 100%;
-    }
+    
+    
+    
     /* Readable on light + dark themes (avoid slate-700 on dark surfaces) */
-    .quick-chip-label {
-      color: #1c1917 !important;
-      opacity: 1;
-      text-shadow: none !important;
-      font-weight: 700 !important;
-    }
-    #score-modal .quick-chip-label {
-      color: #1c1917 !important;
-      text-shadow: none !important;
-    }
-    #quick-score-hint {
-      color: var(--text-muted) !important;
-    }
-    .quick-chip:hover { background: rgb(var(--fg-rgb) / 0.07); }
-    .quick-chip:active { transform: scale(0.95); }
-    .quick-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .quick-chip.win { border-color: rgb(var(--c-accent-500) / 0.5); color: var(--accent); }
-    .quick-chip.selected {
-      background: linear-gradient(180deg, var(--btn-from), var(--btn-to));
-      border-color: transparent; color: #fff;
-      box-shadow: 0 4px 12px -2px rgb(var(--btn-rgb) / 0.35);
-    }
-
+    
+    
+    
+    
+    
+    
+    
+    
 
     .stats-tab-btn {
       background: rgb(241 245 249);
@@ -1618,7 +1408,6 @@
     .theme-swatch-card i { display: block; height: 4px; border-radius: 2px; }
     .theme-opt-auto { flex-direction: row; align-items: center; gap: 10px; }
     .theme-opt-auto .theme-swatch { width: 46px; flex-shrink: 0; padding: 0; }
-
 
     /* v6.53 · Player profile + tournament operations polish (presentation only) */
     #player-profile-panel {
@@ -1767,214 +1556,57 @@
     }
 
   
-    /* v6.59: Option 6 reference-inspired animated score entry, shared by rounds and brackets */
-    #score-modal { background:rgba(2,10,24,.84) !important; backdrop-filter:blur(10px) saturate(130%) !important; }
-    #score-modal > .score-entry-panel {
-      max-width:58rem !important; width:min(100%,58rem) !important; max-height:min(94dvh,48rem) !important;
-      border:1px solid rgba(59,130,246,.72) !important; border-radius:1.35rem !important; color:#f1f5f9 !important;
-      background:radial-gradient(ellipse at 50% 0%,rgba(16,185,129,.12),transparent 45%),linear-gradient(145deg,#061629 0%,#031020 60%,#071b30 100%) !important;
-      box-shadow:0 24px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(148,163,184,.12) !important;
-    }
-    #score-modal .score-entry-top { color:#1c1917 !important; background:linear-gradient(180deg,#fff9f0,#faf6ef) !important; border-bottom:1px solid #e7dcc8 !important; padding:1.05rem 1.4rem .7rem !important; }
-    #score-modal .score-entry-kicker { color:#b45309 !important; }
-    #score-modal #score-modal-title { color:#1c1917 !important; font-size:1.35rem !important; }
-    #score-modal .score-entry-target { color:#57534e !important; border-color:#e7dcc8 !important; background:#fffdf8 !important; }
-    #score-modal .score-entry-target strong { color:#1c1917 !important; }
-    #score-modal > .score-entry-panel > .flex-1 { padding: .6rem 1.4rem 1rem !important; }
-    #score-modal .score-entry-matchup { align-items:center !important; gap:clamp(.4rem,2vw,1.5rem) !important; padding:.75rem .25rem 1rem; }
-    #score-modal .score-entry-team {
-      max-width:none !important; min-width:0 !important;
-      border:1px solid #e7dcc8 !important; border-radius:0.85rem !important;
-      background:#fffdf8 !important; box-shadow:none !important;
-      padding:.55rem .35rem .7rem !important;
-    }
-    #score-modal .score-entry-team-a { border-top:3px solid #059669 !important; }
-    #score-modal .score-entry-team-b { border-top:3px solid #d97706 !important; }
-    #score-modal .score-team-label {
-      color:#1c1917 !important;
-      font-size:clamp(.8rem,1.6vw,1.05rem) !important;
-      line-height:1.3 !important; min-height:2.8em !important; max-height:none !important;
-      overflow:visible !important; overflow-wrap:anywhere !important; word-break:normal !important;
-      white-space:pre-line !important; text-shadow:none !important; font-weight:700 !important;
-    }
-    #score-modal .score-entry-score-wrap { display:flex; flex-direction:column; align-items:center; gap:.65rem; }
-    #score-modal .score-entry-score-ring { width:clamp(6.2rem,16vw,9.2rem); height:clamp(6.2rem,16vw,9.2rem); border-radius:50%; display:flex; align-items:center; justify-content:center; position:relative; }
-    #score-modal .score-entry-score-ring:before { content:""; position:absolute; inset:-.45rem; border-radius:50%; border:3px solid transparent; border-top-color:currentColor; border-right-color:currentColor; opacity:.95; animation:lcfc-score-orbit 4.2s linear infinite; pointer-events:none; }
-    #score-modal .score-entry-ring-a { color:#059669; background:radial-gradient(circle at 35% 25%,rgba(16,185,129,.12),#fffdf8); border:2px solid #6ee7b7; box-shadow:none; }
-    #score-modal .score-entry-ring-b { color:#d97706; background:radial-gradient(circle at 35% 25%,rgba(245,158,11,.12),#fffdf8); border:2px solid #fbbf24; box-shadow:none; }
-    #score-modal .score-input { width:100% !important; height:100% !important; min-height:0 !important; padding:0 !important; border:0 !important; border-radius:50% !important; background:transparent !important; box-shadow:none !important; color:#1c1917 !important; font-size:clamp(2.7rem,7vw,4.6rem) !important; font-weight:900 !important; line-height:1 !important; text-align:center !important; font-variant-numeric:tabular-nums; outline:none !important; }
-    #score-modal .score-entry-versus { margin-top:0 !important; align-self:center !important; color:#a8a29e !important; font-size:0.85rem !important; letter-spacing:.08em !important; }
-    #score-modal .clubhouse-score-control { gap:1rem !important; margin-top:0 !important; }
-    #score-modal .clubhouse-score-step { width:clamp(2.9rem,5vw,4.2rem) !important; height:clamp(2.9rem,5vw,4.2rem) !important; border-radius:50% !important; border:1.5px solid rgba(52,211,153,.7) !important; background:rgba(16,185,129,.17) !important; color:#ecfdf5 !important; font-size:2rem !important; box-shadow:inset 0 0 0 1px rgba(16,185,129,.08); }
-    #score-modal .score-entry-team-b .clubhouse-score-step { border-color:rgba(96,165,250,.78) !important; background:rgba(59,130,246,.18) !important; color:#eff6ff !important; }
-    #score-modal .score-entry-quick { background:#fffdf8 !important; border-color:#e7dcc8 !important; color:#1c1917 !important; }
-    #score-modal .score-entry-section-label { color:#94a3b8 !important; }
-    #score-modal .quick-chip { color:#1c1917 !important; background:#efe6d6 !important; border:2px solid #a8a29e !important; }
-    #score-modal .quick-chip.selected { background:#059669 !important; color:#ffffff !important; border-color:#047857 !important; }
-    #score-modal #score-modal-title:after { content:""; }
-    #score-modal > .score-entry-panel > .score-entry-footer { background:#efe8dc !important; border-color:#a8a29e !important; color:#1c1917 !important; }
-    #score-modal .score-entry-live-dot { box-shadow:0 0 0 4px rgba(16,185,129,.15),0 0 12px rgba(16,185,129,.45) !important; }
-    #score-modal .score-pulse { animation:lcfc-score-number-pulse 420ms cubic-bezier(.2,.8,.2,1) !important; }
-    @keyframes lcfc-score-orbit { to { transform:rotate(360deg); } }
-    @keyframes lcfc-score-number-pulse { 0% { transform:scale(.86); filter:brightness(1); } 45% { transform:scale(1.12); filter:brightness(1.8); text-shadow:0 0 24px currentColor; } 100% { transform:scale(1); filter:brightness(1); } }
-    @media(max-width:540px) { #score-modal .score-entry-top { padding:.8rem .8rem .25rem !important; } #score-modal > .score-entry-panel > .flex-1 { padding:.4rem .6rem .7rem !important; } #score-modal .score-entry-matchup { gap:.35rem !important; } #score-modal .score-entry-team { padding:.2rem 0 .4rem !important; } #score-modal .score-entry-score-ring { width:clamp(4.6rem,23vw,6.2rem); height:clamp(4.6rem,23vw,6.2rem); } #score-modal .score-entry-score-ring:before { inset:-.25rem; border-width:2px; } #score-modal .clubhouse-score-control { gap:.55rem !important; } #score-modal .clubhouse-score-step { width:2.55rem !important; height:2.55rem !important; font-size:1.55rem !important; } #score-modal .score-entry-versus { font-size:.75rem !important; } }
-    @media(prefers-reduced-motion:reduce) { #score-modal .score-entry-score-ring:before,#score-modal .score-pulse { animation:none !important; } }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
-    .score-overtime-toggle { color: var(--fg, #e2e8f0); }
-    #score-modal .score-overtime-toggle input { accent-color: #10b981; }
-    /* v6.62: optional per-match overtime override */
-    /* v6.61: desktop score entry fits quick-score controls without inner scrolling. */
-    @media (min-width: 768px) and (min-height: 650px) {
-      #score-modal { padding: 1rem !important; }
-      #score-modal > .score-entry-panel {
-        max-height: calc(100dvh - 2rem) !important;
-        height: auto !important;
-      }
-      #score-modal > .score-entry-panel > .score-entry-top {
-        padding: .65rem 1.2rem .2rem !important;
-      }
-      #score-modal > .score-entry-panel > .flex-1.min-h-0 {
-        flex: 0 1 auto !important;
-        min-height: 0 !important;
-        overflow-y: visible !important;
-        overscroll-behavior: auto !important;
-        padding: .25rem 1.1rem .55rem !important;
-        gap: .45rem !important;
-      }
-      #score-modal .score-entry-matchup {
-        padding: .25rem .25rem .45rem !important;
-        gap: clamp(.5rem, 1.5vw, 1.25rem) !important;
-      }
-      #score-modal .score-entry-team { padding: .15rem .2rem .25rem !important; }
-      #score-modal .score-team-label { min-height: 2.2em !important; }
-      #score-modal .score-entry-score-ring {
-        width: clamp(5rem, 10vh, 7rem) !important;
-        height: clamp(5rem, 10vh, 7rem) !important;
-      }
-      #score-modal .score-entry-score-ring:before { inset: -.3rem !important; border-width: 2px !important; }
-      #score-modal .score-entry-score-wrap { gap: .45rem !important; }
-      #score-modal .score-input { font-size: clamp(2.5rem, 5.5vh, 3.7rem) !important; }
-      #score-modal .clubhouse-score-control { gap: .65rem !important; }
-      #score-modal .clubhouse-score-step { width: 2.8rem !important; height: 2.8rem !important; font-size: 1.65rem !important; }
-      #score-modal .score-entry-versus { margin-top: 0 !important; }
-      #score-modal .score-entry-quick { padding: .45rem .6rem .4rem !important; }
-      #score-modal .score-entry-section-label { margin-bottom: .3rem !important; }
-      #score-modal .quick-chip { width: 5.44rem !important; height: 5.44rem !important; min-width: 5.44rem !important; min-height: 5.44rem !important; font-size: 1.35rem !important; border-radius: 9999px !important; }
-      #score-modal #quick-score-rows { gap: .35rem !important; }
-      #score-modal #quick-score-hint { margin-top: .15rem !important; }
-      #score-modal #quick-autosave { margin-top: 0 !important; }
-      #score-modal #score-projection { padding: .35rem .6rem !important; }
-      #score-modal > .score-entry-panel > .score-entry-footer { padding-top: .55rem !important; padding-bottom: .55rem !important; }
-    }
-    @media (min-width: 768px) and (max-height: 649px) {
-      #score-modal { align-items: flex-start !important; overflow-y: auto !important; }
-      #score-modal > .score-entry-panel { max-height: none !important; margin: .25rem auto !important; }
-      #score-modal > .score-entry-panel > .flex-1.min-h-0 { overflow: visible !important; }
-    }
+    
+    
+    
+    
+    
+    
 
+    
+    
+    
 
-    /* v6.61: compact desktop layout so Quick Score and footer fit without scrolling. */
-    @media (min-width: 768px) {
-      #score-modal { padding: .5rem !important; align-items: center !important; }
-      #score-modal > .score-entry-panel {
-        width: min(100%, 58rem) !important;
-        max-height: calc(100dvh - 1rem) !important;
-        overflow: hidden !important;
-        display: flex !important;
-        flex-direction: column !important;
-      }
-      #score-modal > .score-entry-panel > .score-entry-top {
-        flex: 0 0 auto !important;
-        padding: .42rem 1rem .12rem !important;
-      }
-      #score-modal #score-modal-title { font-size: 1.08rem !important; }
-      #score-modal .score-entry-target { margin-top: .22rem !important; padding: .18rem .5rem !important; font-size: .62rem !important; }
-      #score-modal > .score-entry-panel > .flex-1.min-h-0 {
-        flex: 0 1 auto !important;
-        min-height: 0 !important;
-        overflow: visible !important;
-        padding: .15rem .9rem .35rem !important;
-        gap: .25rem !important;
-      }
-      #score-modal .score-entry-matchup { padding: .12rem .15rem .2rem !important; gap: .65rem !important; }
-      #score-modal .score-entry-team { padding: .08rem .1rem .12rem !important; }
-      #score-modal .score-team-label { font-size: .78rem !important; line-height: 1.15 !important; min-height: 1.8em !important; }
-      #score-modal .score-entry-score-wrap { gap: .22rem !important; }
-      #score-modal .score-entry-score-ring { width: clamp(4rem, 8.5vh, 5.8rem) !important; height: clamp(4rem, 8.5vh, 5.8rem) !important; }
-      #score-modal .score-entry-score-ring:before { inset: -.22rem !important; border-width: 2px !important; }
-      #score-modal .score-input { font-size: clamp(2rem, 4.5vh, 3rem) !important; }
-      #score-modal .score-entry-versus { font-size: .78rem !important; }
-      #score-modal .clubhouse-score-control { gap: .42rem !important; }
-      #score-modal .clubhouse-score-step { width: 2.2rem !important; height: 2.2rem !important; font-size: 1.35rem !important; }
-      #score-modal .score-entry-quick { padding: .32rem .5rem .28rem !important; }
-      #score-modal .score-entry-section-label { margin-bottom: .2rem !important; font-size: .55rem !important; }
-      #score-modal .quick-chip { width: 4.96rem !important; height: 4.96rem !important; min-width: 4.96rem !important; min-height: 4.96rem !important; font-size: 1.25rem !important; padding: 0 !important; border-radius: 9999px !important; }
-      #score-modal #quick-score-rows { gap: .22rem !important; }
-      #score-modal #quick-score-hint { margin-top: .05rem !important; font-size: .62rem !important; }
-      #score-modal #quick-autosave { margin-top: 0 !important; font-size: .65rem !important; }
-      #score-modal #score-series-banner, #score-modal #score-projection { padding: .3rem .5rem !important; }
-      #score-modal > .score-entry-panel > .score-entry-footer { flex: 0 0 auto !important; padding: .35rem .85rem !important; }
-    }
-    @media (min-width: 768px) and (max-height: 720px) {
-      #score-modal .score-entry-top { padding-top: .25rem !important; }
-      #score-modal .score-entry-target { display: none !important; }
-      #score-modal .score-entry-score-ring { width: 3.65rem !important; height: 3.65rem !important; }
-      #score-modal .score-entry-score-ring:before { inset: -.18rem !important; }
-      #score-modal .score-input { font-size: 1.9rem !important; }
-      #score-modal .clubhouse-score-step { width: 1.9rem !important; height: 1.9rem !important; }
-      #score-modal .score-entry-quick { padding: .22rem .4rem !important; }
-      #score-modal .quick-chip { width: 4.32rem !important; height: 4.32rem !important; min-width: 4.32rem !important; min-height: 4.32rem !important; border-radius: 9999px !important; font-size: 1.1rem !important; }
-    }
-
-    /* v6.63: desktop OT mode keeps all quick-score choices above the fixed action footer. */
-    @media (min-width: 768px) {
-      #score-modal { padding: .25rem !important; }
-      #score-modal > .score-entry-panel {
-        max-height: calc(100dvh - .5rem) !important;
-        width: min(100%, 56rem) !important;
-      }
-      #score-modal > .score-entry-panel > .score-entry-top {
-        padding: .22rem .8rem .05rem !important;
-      }
-      #score-modal .score-entry-kicker { font-size: .52rem !important; }
-      #score-modal #score-modal-title { font-size: .95rem !important; margin-top: .05rem !important; }
-      #score-modal .score-entry-target { margin-top: .1rem !important; padding: .1rem .4rem !important; font-size: .55rem !important; }
-      #score-modal .score-overtime-toggle { margin-top: .12rem !important; gap: .35rem !important; font-size: .65rem !important; }
-      #score-modal .score-overtime-toggle input { width: .8rem !important; height: .8rem !important; }
-      #score-modal > .score-entry-panel > .flex-1.min-h-0 {
-        padding: .08rem .7rem .18rem !important;
-        gap: .12rem !important;
-      }
-      #score-modal .score-entry-matchup { padding: .05rem .1rem .12rem !important; gap: .45rem !important; }
-      #score-modal .score-team-label { font-size: .7rem !important; line-height: 1.05 !important; min-height: 1.35em !important; }
-      #score-modal .score-entry-score-ring { width: clamp(3.25rem, 6.5vh, 4.5rem) !important; height: clamp(3.25rem, 6.5vh, 4.5rem) !important; }
-      #score-modal .score-entry-score-ring:before { inset: -.16rem !important; border-width: 1.5px !important; }
-      #score-modal .score-input { font-size: clamp(1.65rem, 3.6vh, 2.35rem) !important; }
-      #score-modal .score-entry-score-wrap { gap: .12rem !important; }
-      #score-modal .clubhouse-score-control { gap: .28rem !important; }
-      #score-modal .clubhouse-score-step { width: 1.75rem !important; height: 1.75rem !important; font-size: 1.1rem !important; }
-      #score-modal .score-entry-versus { font-size: .65rem !important; }
-      #score-modal .score-entry-quick { padding: .2rem .4rem .16rem !important; }
-      #score-modal .score-entry-section-label { margin-bottom: .12rem !important; font-size: .5rem !important; }
-      #score-modal .quick-chip { width: 4rem !important; height: 4rem !important; min-width: 4rem !important; min-height: 4rem !important; font-size: 1rem !important; line-height: 1 !important; padding: 0 !important; border-radius: 9999px !important; }
-      #score-modal #quick-score-rows { gap: .12rem !important; }
-      #score-modal #quick-score-rows > * { margin-top: 0 !important; }
-      #score-modal #quick-score-hint { margin-top: .02rem !important; font-size: .55rem !important; line-height: 1.1 !important; }
-      #score-modal #quick-autosave { margin-top: .02rem !important; font-size: .58rem !important; line-height: 1 !important; }
-      #score-modal #quick-autosave input { width: .7rem !important; height: .7rem !important; }
-      #score-modal #score-series-banner, #score-modal #score-projection { padding: .18rem .35rem !important; }
-      #score-modal > .score-entry-panel > .score-entry-footer { padding: .22rem .65rem !important; gap: .4rem !important; }
-      #score-modal > .score-entry-panel > .score-entry-footer button { padding-top: .38rem !important; padding-bottom: .38rem !important; font-size: .75rem !important; }
-    }
-    @media (min-width: 768px) and (max-height: 720px) {
-      #score-modal .score-entry-target { display: none !important; }
-      #score-modal .score-overtime-toggle { margin-top: .05rem !important; }
-      #score-modal .score-entry-score-ring { width: 3rem !important; height: 3rem !important; }
-      #score-modal .score-input { font-size: 1.55rem !important; }
-      #score-modal .clubhouse-score-step { width: 1.55rem !important; height: 1.55rem !important; }
-      #score-modal .quick-chip { width: 3.68rem !important; height: 3.68rem !important; min-width: 3.68rem !important; min-height: 3.68rem !important; border-radius: 9999px !important; font-size: 0.95rem !important; }
-    }
-
+    
+    
+    
 
     .ops-bonus-share {
       border-radius: 0.65rem;
@@ -2002,7 +1634,6 @@
       font-weight: 700;
       color: rgb(203 213 225);
     }
-
 
     #view-spectator .spec-table-plate {
       display: inline-flex;
@@ -2046,7 +1677,6 @@
       border-color: #94a3b8;
       color: #334155;
     }
-
 
     /* ===== TV Bar mode ===== */
     /* Must not override Tailwind .hidden or Exit cannot close the board */
@@ -2337,8 +1967,6 @@
     html[data-mode="light"] #view-spectator .spec-next-up-names { color: #0f172a; }
     html[data-mode="light"] #view-spectator .spec-next-up-table { color: #047857; }
 
-
-
     #view-spectator .spec-team-name {
       display: flex;
       flex-direction: column;
@@ -2418,126 +2046,97 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
   
-    /* ===== Score modal paper sheet — high contrast (final cascade) ===== */
-    #score-modal .score-entry-panel,
-    #score-modal > .score-entry-panel {
-      background: #f3ebe0 !important;
-      color: #0c0a09 !important;
-      border: 1px solid #a8a29e !important;
-    }
-    #score-modal .score-entry-top,
-    #score-modal #score-modal-title,
-    #score-modal .score-team-label,
-    #score-modal .score-input {
-      color: #0c0a09 !important;
-      text-shadow: none !important;
-      -webkit-text-fill-color: #0c0a09 !important;
-    }
-    #score-modal .score-entry-kicker {
-      color: #9a3412 !important;
-      font-weight: 900 !important;
-    }
-    #score-modal .score-entry-target,
-    #score-modal #score-match-timer,
-    #score-modal #score-series-label,
-    #score-modal #score-series-game,
-    #score-modal #score-series-history,
-    #score-modal #score-proj-sub,
-    #score-modal #quick-score-hint,
-    #score-modal #quick-autosave,
-    #score-modal label[for="quick-autosave"],
-    #score-modal .score-entry-footer label {
-      color: #292524 !important;
-      opacity: 1 !important;
-    }
-    #score-modal .score-entry-section-label {
-      color: #0c0a09 !important;
-      font-weight: 900 !important;
-    }
-    #score-modal .quick-chip-label,
-    #score-modal #quick-score-rows .text-xs,
-    #score-modal #quick-score-rows .text-slate-500,
-    #score-modal #quick-score-rows .text-slate-400,
-    #score-modal #quick-score-rows .text-slate-600,
-    #score-modal #quick-score-rows [class*="text-slate"] {
-      color: #0c0a09 !important;
-      opacity: 1 !important;
-      text-shadow: none !important;
-      font-weight: 700 !important;
-    }
-    #score-modal .quick-chip {
-      color: #0c0a09 !important;
-      background: #ffffff !important;
-      border: 2px solid #44403c !important;
-      font-weight: 800 !important;
-    }
-    #score-modal .quick-chip.win {
-      color: #064e3b !important;
-      background: #a7f3d0 !important;
-      border-color: #047857 !important;
-    }
-    #score-modal .quick-chip.selected {
-      color: #ffffff !important;
-      background: #047857 !important;
-      border-color: #065f46 !important;
-    }
-    #score-modal .score-entry-team {
-      background: #ffffff !important;
-      border: 1px solid #78716c !important;
-    }
-    #score-modal .score-entry-versus {
-      color: #292524 !important;
-      font-weight: 800 !important;
-    }
-    #score-modal .clubhouse-score-step {
-      color: #0c0a09 !important;
-      background: #e7e5e4 !important;
-      border: 1px solid #44403c !important;
-    }
-    #score-modal .score-entry-footer,
-    #score-modal > .score-entry-panel > .score-entry-footer {
-      background: #e7ddd0 !important;
-      color: #0c0a09 !important;
-      border-top: 1px solid #78716c !important;
-    }
-    #score-modal .score-entry-footer label,
-    #score-modal .score-entry-footer #score-proj-b,
-    #score-modal .score-entry-footer #score-proj-sub,
-    #score-modal > .score-entry-panel > .score-entry-footer label {
-      color: #0c0a09 !important;
-    }
-    #score-modal #score-projection,
-    #score-modal #score-series-banner {
-      background: #ffffff !important;
-      border: 1px solid #78716c !important;
-      color: #0c0a09 !important;
-    }
-    #score-modal #score-series-score,
-    #score-modal #score-proj-a {
-      color: #065f46 !important;
-      font-weight: 800 !important;
-    }
-    #score-modal .score-entry-footer .btn-ghost,
-    #score-modal .score-entry-footer button.btn-ghost,
-    #score-modal > .score-entry-panel > .score-entry-footer .btn-ghost {
-      color: #0c0a09 !important;
-      background: #ffffff !important;
-      border: 1px solid #44403c !important;
-    }
-    #score-modal .score-entry-ring-a {
-      color: #047857 !important;
-      background: #ecfdf5 !important;
-      border: 2px solid #059669 !important;
-      box-shadow: none !important;
-    }
-    #score-modal .score-entry-ring-b {
-      color: #b45309 !important;
-      background: #fff7ed !important;
-      border: 2px solid #d97706 !important;
-      box-shadow: none !important;
-    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
   </style>
 
+  <style id="lcfc-score-modal-v764">
+    /* v7.64 · Enter Score modal — split team cards. One self-contained block; element ids are unchanged. */
+    #score-modal { --sm-a: #0369a1; --sm-b: #b45309; --sm-on: #fff; --sm-win: #0f766e; }
+    html[data-mode="dark"] #score-modal { --sm-a: #38bdf8; --sm-b: #fb923c; --sm-on: #0b1220; --sm-win: #34d399; }
+    #score-modal .sm-panel { display: flex; flex-direction: column; width: 100%; max-width: 46rem; max-height: calc(100dvh - 1.5rem); background: var(--raised); color: var(--text); border: 1px solid var(--border-strong); border-radius: 1.5rem; box-shadow: 0 24px 60px rgb(var(--ink) / 0.3); overflow: hidden; animation: lcfc-score-modal-in 220ms cubic-bezier(.2,.8,.2,1) both; }
+    #score-modal .sm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; padding: 1.1rem 1.5rem; }
+    #score-modal .sm-head h3 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    #score-modal .sm-head-l, #score-modal .sm-head-r { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    #score-modal .sm-pill { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 1.9rem; padding: 0 0.75rem; border-radius: 999px; background: var(--overlay); color: var(--text); font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+    #score-modal .sm-ot { cursor: pointer; user-select: none; }
+    #score-modal .sm-ot input, #score-modal .sm-auto input { width: 1rem; height: 1rem; accent-color: var(--sm-a); }
+    #score-modal #score-match-timer:not(.hidden) { display: inline-flex; align-items: center; min-height: 1.9rem; padding: 0 0.75rem; border-radius: 999px; background: var(--overlay); font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #score-modal .sm-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 1.5rem; }
+    #score-modal .sm-series:not(.hidden) { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; align-items: center; margin-bottom: 0.9rem; padding: 0.7rem 1rem; border-radius: 1rem; background: var(--overlay); border: 1px solid var(--border); }
+    #score-modal #score-series-label { grid-column: 1; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+    #score-modal #score-series-score { grid-column: 2; grid-row: 1 / 3; font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    #score-modal #score-series-game { grid-column: 1; font-size: 0.8rem; color: var(--text-muted); }
+    #score-modal #score-series-history { grid-column: 1 / -1; font-size: 0.75rem; color: var(--text-muted); }
+    #score-modal .sm-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    #score-modal .sm-card { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 1.25rem 1rem; border: 1px solid var(--border-strong); border-radius: 1.25rem; background: var(--raised); text-align: center; }
+    #score-modal .sm-names { width: 100%; min-height: 2.6em; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 600; line-height: 1.3; color: var(--text); white-space: pre-line; overflow-wrap: anywhere; }
+    #score-modal .sm-score { width: 100%; max-width: 9rem; margin: 0.4rem 0 0.7rem; padding: 0; border: 0; border-radius: 0.75rem; background: transparent; box-shadow: none; outline: none; text-align: center; font-size: 4.5rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    #score-modal .sm-card-a .sm-score { color: var(--sm-a); }
+    #score-modal .sm-card-b .sm-score { color: var(--sm-b); }
+    #score-modal .sm-score::placeholder { color: currentColor; opacity: 0.4; }
+    #score-modal .sm-score:focus-visible { box-shadow: 0 0 0 3px rgb(var(--c-accent-500) / 0.35); }
+    #score-modal .sm-score.score-pulse { animation: lcfc-score-pulse 360ms cubic-bezier(.2,.75,.25,1); }
+    #score-modal .sm-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+    #score-modal .quick-chip { width: 2.75rem; height: 2.75rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--raised); color: var(--text); font-size: 1rem; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; justify-content: center; touch-action: manipulation; transition: transform .1s ease, background .15s ease; }
+    #score-modal .quick-chip:hover { background: var(--overlay); }
+    #score-modal .quick-chip:active { transform: scale(0.94); }
+    #score-modal .quick-chip.win { border-color: var(--sm-win); color: var(--sm-win); }
+    #score-modal .sm-card-a .quick-chip.selected { background: var(--sm-a); border-color: var(--sm-a); color: var(--sm-on); }
+    #score-modal .sm-card-b .quick-chip.selected { background: var(--sm-b); border-color: var(--sm-b); color: var(--sm-on); }
+    #score-modal .sm-hint { margin: 1rem 0 1.1rem; min-height: 1.25rem; text-align: center; font-size: 0.9rem; color: var(--text-muted); }
+    #score-modal .sm-hint.text-emerald-700 { color: var(--sm-win); }
+    #score-modal .sm-foot { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1rem; padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); background: var(--overlay); }
+    #score-modal .sm-foot-l { flex: 1 1 15rem; max-width: 18rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+    #score-modal .sm-proj-row { display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem; font-size: 0.8rem; color: var(--text-muted); }
+    #score-modal #score-proj-a { color: var(--sm-a); font-weight: 700; }
+    #score-modal #score-proj-b { color: var(--sm-b); font-weight: 700; }
+    #score-modal .sm-proj-bar { display: flex; height: 0.5rem; border-radius: 999px; overflow: hidden; background: var(--border); }
+    #score-modal .sm-proj-bar > div { height: 100%; transition: width .25s ease; }
+    #score-modal .sm-auto { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-muted); cursor: pointer; user-select: none; }
+    #score-modal .sm-actions { display: flex; gap: 0.75rem; }
+    #score-modal .sm-btn { min-height: 3rem; padding: 0 1.5rem; border-radius: 0.9rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+    #score-modal .sm-btn:not(.btn-primary) { border: 1.5px solid var(--border-strong); background: var(--raised); color: var(--text); }
+    #score-modal .sm-btn:not(.btn-primary):hover { background: var(--overlay); }
+    @media (max-width: 560px) {
+      #score-modal .sm-head { padding: 0.9rem 1rem; }
+      #score-modal .sm-body { padding: 0 1rem; }
+      #score-modal .sm-cards { grid-template-columns: 1fr; gap: 0.75rem; }
+      #score-modal .sm-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5rem 0.75rem; padding: 1rem; text-align: left; }
+      #score-modal .sm-names { justify-content: flex-start; text-align: left; min-height: 0; }
+      #score-modal .sm-score { width: 5.5rem; max-width: 5.5rem; margin: 0; font-size: 3.25rem; }
+      #score-modal .sm-chips { grid-column: 1 / -1; }
+      #score-modal .sm-foot { padding: 0.9rem 1rem calc(0.9rem + env(safe-area-inset-bottom, 0px)); }
+      #score-modal .sm-foot-l { max-width: none; }
+      #score-modal .sm-actions { flex: 1 1 100%; }
+      #score-modal .sm-btn { flex: 1; }
+    }
+    @media (max-height: 700px) {
+      #score-modal .sm-score { font-size: 3.5rem; margin: 0.2rem 0 0.4rem; }
+      #score-modal .sm-card { padding: 0.9rem 0.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #score-modal .sm-panel, #score-modal .sm-score.score-pulse { animation: none; }
+    }
+  </style>
 </head>
 <body class="text-slate-800 antialiased">
   <!-- Toast container -->
@@ -2661,7 +2260,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.63</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.64</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3590,69 +3189,51 @@
   </div>
 
   <!-- Score Modal — compact; footer always visible (no scroll for Save) -->
-  <div id="score-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4" style="background:var(--scrim);backdrop-filter:blur(8px)">
-    <div class="surface-card score-entry-panel rounded-2xl sm:rounded-3xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[min(96dvh,52rem)] overflow-hidden">
-      <div class="score-entry-top flex-shrink-0 px-4 pt-4 pb-3 text-center">
-        <div class="score-entry-kicker"><span class="score-entry-live-dot"></span> FOOSBALL MATCH SCORESHEET</div>
-        <h3 class="text-lg font-extrabold text-center leading-tight mt-1" id="score-modal-title">Enter Score</h3>
-        <div class="score-entry-target"><span class="score-target-star">★</span><span>Race to <strong id="score-target-number">5</strong></span><span class="score-target-divider"></span><span>First to the finish</span></div>
-        <label class="score-overtime-toggle mt-2 inline-flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer select-none"><input type="checkbox" id="score-overtime" onchange="onScoreOvertimeChange(this.checked)" class="accent-emerald-500 w-4 h-4" /><span>OT <span class="font-normal opacity-75">(allow scores up to 8)</span></span></label>
-      </div>
-      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pt-1 pb-3 space-y-3" style="-webkit-overflow-scrolling:touch;overflow-y:auto !important;touch-action:pan-y">
-        <div id="score-match-timer" class="hidden text-center font-mono text-xs font-semibold tracking-wide text-slate-600" aria-live="polite"></div>
-        <div id="score-series-banner" class="hidden rounded-lg bg-emerald-50 border border-emerald-100 px-2.5 py-1.5 text-center">
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-emerald-700/80" id="score-series-label">Best of 3</div>
-          <div class="text-sm font-bold text-slate-800" id="score-series-score">Games 0 – 0</div>
-          <div class="text-[11px] text-slate-500" id="score-series-game">Game 1 of 3</div>
-          <div class="text-[10px] text-slate-500 mt-0.5 leading-snug line-clamp-2" id="score-series-history"></div>
+  <!-- Score Modal (v7.64 · split team cards). Ids are used by the scoring JS — keep them. -->
+  <div id="score-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4" style="background:var(--scrim);backdrop-filter:blur(8px)" role="dialog" aria-modal="true" aria-labelledby="score-modal-title">
+    <div class="sm-panel">
+      <div class="sm-head">
+        <div class="sm-head-l">
+          <h3 id="score-modal-title">Enter Score</h3>
+          <span class="sm-pill">Race to <strong id="score-target-number">5</strong></span>
         </div>
-        <div class="score-entry-matchup flex items-stretch justify-center gap-2 text-center">
-          <div class="score-entry-team score-entry-team-a flex-1 min-w-0 max-w-[44%]">
-            <div class="score-team-label text-[11px] font-medium text-slate-600 mb-1 px-0.5 leading-snug" id="score-team-a" style="overflow-wrap:anywhere;word-break:break-word;white-space:pre-line;max-height:none;overflow:visible"></div>
-            <div class="score-entry-score-wrap">
-              <div class="score-entry-score-ring score-entry-ring-a">
-                <input id="score-a" type="number" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="Side A score" class="score-input input-field text-center mx-auto block" />
-              </div>
-            </div>
-          </div>
-          <div class="score-entry-versus shrink-0">VS</div>
-          <div class="score-entry-team score-entry-team-b flex-1 min-w-0 max-w-[44%]">
-            <div class="score-team-label text-[11px] font-medium text-slate-600 mb-1 px-0.5 leading-snug" id="score-team-b" style="overflow-wrap:anywhere;word-break:break-word;white-space:pre-line;max-height:none;overflow:visible"></div>
-            <div class="score-entry-score-wrap">
-              <div class="score-entry-score-ring score-entry-ring-b">
-                <input id="score-b" type="number" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="Side B score" class="score-input input-field text-center mx-auto block" />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div id="quick-score" class="score-entry-quick">
-          <div class="score-entry-section-label"><span>QUICK SCORE</span><span>Tap a result</span></div>
-          <div id="quick-score-rows" class="space-y-2"></div>
-          <p id="quick-score-hint" class="mt-1 text-center text-[11px] leading-snug min-h-0" style="color:var(--text-muted)"></p>
+        <div class="sm-head-r">
+          <label class="sm-pill sm-ot" title="Overtime: scores up to 8, win by 2"><input type="checkbox" id="score-overtime" onchange="onScoreOvertimeChange(this.checked)" /><span>OT</span></label>
+          <div id="score-match-timer" class="hidden" aria-live="polite"></div>
         </div>
       </div>
-      <!-- Always visible: projection + autosave + actions (not trapped under tall chips) -->
-      <div class="score-entry-footer flex-shrink-0 border-t px-4 pt-2 pb-2 space-y-2" style="padding-bottom:max(0.65rem,env(safe-area-inset-bottom))">
-        <div id="score-projection" class="hidden rounded-lg px-2 py-1.5 text-center" style="background:var(--overlay);border:1px solid var(--border)">
-          <div id="score-proj-sub" class="text-[9px] mb-0.5" style="color:var(--text-muted)">est. win chance</div>
-          <div class="flex items-center justify-center gap-1.5 text-xs font-bold" style="color:var(--text)">
-            <span class="text-[9px] font-semibold uppercase tracking-wider" style="color:var(--text-muted)">Est.</span>
-            <span id="score-proj-a" class="text-emerald-600">50%</span>
-            <span class="font-medium text-[10px]" style="color:var(--text-muted)">–</span>
-            <span id="score-proj-b" style="color:var(--text-muted)">50%</span>
+      <div class="sm-body">
+        <div id="score-series-banner" class="sm-series hidden">
+          <div id="score-series-label">Best of 3</div>
+          <div id="score-series-score">Games 0 – 0</div>
+          <div id="score-series-game">Game 1 of 3</div>
+          <div id="score-series-history"></div>
+        </div>
+        <div class="sm-cards">
+          <div class="sm-card sm-card-a">
+            <div id="score-team-a" class="sm-names"></div>
+            <input id="score-a" type="number" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="Side A score" class="score-input sm-score" />
+            <div id="quick-chips-a" class="sm-chips"></div>
           </div>
-          <div class="mt-1 h-1 rounded-full overflow-hidden flex" style="background:rgb(var(--fg-rgb)/0.12)">
-            <div id="score-proj-bar-a" class="h-full bg-emerald-500 transition-all" style="width:50%"></div>
-            <div id="score-proj-bar-b" class="h-full transition-all" style="width:50%;background:rgb(var(--fg-rgb)/0.35)"></div>
+          <div class="sm-card sm-card-b">
+            <div id="score-team-b" class="sm-names"></div>
+            <input id="score-b" type="number" min="0" max="30" inputmode="numeric" placeholder="0" aria-label="Side B score" class="score-input sm-score" />
+            <div id="quick-chips-b" class="sm-chips"></div>
           </div>
         </div>
-        <label class="flex items-center justify-center gap-1.5 text-[11px] cursor-pointer select-none" style="color:var(--text)">
-          <input type="checkbox" id="quick-autosave" onchange="setQuickAutosave(this.checked)" class="accent-emerald-500 w-3.5 h-3.5" />
-          <span>Auto-save on tap</span>
-        </label>
-        <div class="flex gap-2">
-          <button type="button" onclick="closeScoreModal()" class="btn-ghost flex-1 py-2.5 rounded-xl font-medium text-sm" style="color:var(--text)">Cancel</button>
-          <button type="button" onclick="submitScore()" class="btn-primary flex-1 py-2.5 rounded-xl font-semibold text-white text-sm" id="score-save-btn">Save game</button>
+        <p id="quick-score-hint" class="sm-hint"></p>
+      </div>
+      <div class="sm-foot">
+        <div class="sm-foot-l">
+          <div id="score-projection" class="hidden">
+            <div class="sm-proj-row"><span id="score-proj-sub">Win chance</span><span><span id="score-proj-a">50%</span> – <span id="score-proj-b">50%</span></span></div>
+            <div class="sm-proj-bar"><div id="score-proj-bar-a" style="width:50%;background:var(--sm-a)"></div><div id="score-proj-bar-b" style="width:50%;background:var(--sm-b)"></div></div>
+          </div>
+          <label class="sm-auto"><input type="checkbox" id="quick-autosave" onchange="setQuickAutosave(this.checked)" /><span>Auto-save on tap</span></label>
+        </div>
+        <div class="sm-actions">
+          <button type="button" onclick="closeScoreModal()" class="sm-btn">Cancel</button>
+          <button type="button" onclick="submitScore()" class="sm-btn btn-primary" id="score-save-btn">Save game</button>
         </div>
       </div>
     </div>
@@ -3661,10 +3242,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.63';
+    const APP_VERSION = '7.64';
     const APP_UPDATED = '2026-12-07';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 17224;
+    const APP_LINES = 16783;
 
     let state = {
       players: [],
@@ -4906,7 +4487,6 @@
       }).join('');
     }
 
-
     function openPlayerModal(quick = false) {
       state.quickAddMode = quick;
       state.editingPlayerId = null;
@@ -5600,7 +5180,6 @@
       renderHome();
       toast('Event marked finished', 'success');
     }
-
 
     function confirmDeleteTournament() {
       if (!confirm('Delete this tournament permanently?')) return;
@@ -6479,7 +6058,6 @@
       } catch (e) {}
     }
 
-
     let _conflictLockNudged = false;
     function maybeNudgeConflictLock() {
       if (_conflictLockNudged) return;
@@ -6670,7 +6248,6 @@
 
       if (typeof ensureMatchTimerTicker === 'function') ensureMatchTimerTicker();
     }
-
 
     function entityIncludesPlayer(ent, playerId) {
       if (!ent || !playerId) return false;
@@ -7962,7 +7539,6 @@ function flipRankingMatchCoin(roundNum, matchId) {
       return arr;
     }
 
-
     /**
      * How often players on side A have faced players on side B in prior ranking rounds.
      * Lower is better when choosing opponents for a new round.
@@ -8986,7 +8562,6 @@ function buildTieredPlayoffTeams(t, standings) {
       toast(`Playoffs · ${entities.length} ${unit}${byeNote}`, 'success');
     }
 
-
     function playerClubRankPoints(pid) {
       const p = state.players.find(x => x.id === pid);
       if (!p) return (typeof RANK_START_POINTS === 'number' ? RANK_START_POINTS : 2000);
@@ -9608,7 +9183,6 @@ function buildTieredPlayoffTeams(t, standings) {
       toast('Bracket result cleared', 'success');
     }
 
-
     // ==================== BEST-OF SERIES ====================
     /**
      * Best-of for a match.
@@ -9951,7 +9525,7 @@ function buildTieredPlayoffTeams(t, standings) {
         if (proj.series) bits.push('series');
         if (proj.h2hPlayed >= 2) bits.push('H2H ' + proj.h2hPlayed);
         if (proj.conf < 40) bits.push('low data');
-        sub.textContent = bits.length ? bits.join(' · ') : 'est. win chance';
+        sub.textContent = bits.length ? 'Win chance · ' + bits.join(' · ') : 'Win chance';
       }
     }
 
@@ -9978,17 +9552,17 @@ function buildTieredPlayoffTeams(t, standings) {
         if (!el) return;
         el.style.fontSize = '';
         el.style.lineHeight = '1.25';
-        let size = 12;
+        let size = 17;
         el.style.fontSize = size + 'px';
         // Allow up to ~3 lines; shrink if still overflowing width
         let guard = 16;
-        while (guard-- > 0 && size > 9 && el.scrollWidth > el.clientWidth + 2) {
+        while (guard-- > 0 && size > 11 && el.scrollWidth > el.clientWidth + 2) {
           size -= 0.5;
           el.style.fontSize = size + 'px';
         }
         // Height safety if many chars
         guard = 10;
-        while (guard-- > 0 && size > 9 && el.scrollHeight > 48) {
+        while (guard-- > 0 && size > 11 && el.scrollHeight > 62) {
           size -= 0.5;
           el.style.fontSize = size + 'px';
         }
@@ -10103,7 +9677,6 @@ function buildTieredPlayoffTeams(t, standings) {
       return isNaN(n) ? null : n;
     }
 
-
     /** Keep status and winner in sync on every finish path (TV ranking vs playoff filters). */
     function ensureMatchFinishedFlags(match, winnerSide) {
       if (!match) return;
@@ -10166,8 +9739,9 @@ function buildTieredPlayoffTeams(t, standings) {
      *  - Tap race-to                 → that side won; then tap the other side's score (0…race-to−1).
      */
     function refreshQuickScore() {
-      const box = document.getElementById('quick-score-rows');
-      if (!box) return;
+      const boxA = document.getElementById('quick-chips-a');
+      const boxB = document.getElementById('quick-chips-b');
+      if (!boxA || !boxB) return;
       const R = quickRaceTo();
       const ot = isScoreOvertime();
       const max = quickScoreMax(R);
@@ -10177,19 +9751,16 @@ function buildTieredPlayoffTeams(t, standings) {
         const el = document.getElementById(id);
         if (el) el.max = max;
       });
-      const row = (side, mine) => {
+      const chipsFor = (side, mine) => {
         const name = quickNames[side];
-        const chips = Array.from({ length: max + 1 }, (_, n) => {
+        return Array.from({ length: max + 1 }, (_, n) => {
           const on = mine === n;
           const winish = ot ? (n >= R) : (n === R);
           return `<button type="button" onclick="quickScore('${side}', ${n})" aria-pressed="${on}" aria-label="${escapeHtml(name)} scored ${n}" class="quick-chip${winish ? ' win' : ''}${on ? ' selected' : ''}">${n}</button>`;
         }).join('');
-        return `<div>
-          <div class="quick-chip-label mb-0.5 px-0.5 truncate text-[12px] font-semibold">${escapeHtml(name)}</div>
-          <div class="quick-chip-row flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5" style="scrollbar-width:thin;-webkit-overflow-scrolling:touch">${chips}</div>
-        </div>`;
       };
-      box.innerHTML = row('a', a) + row('b', b);
+      boxA.innerHTML = chipsFor('a', a);
+      boxB.innerHTML = chipsFor('b', b);
 
       const hint = document.getElementById('quick-score-hint');
       if (hint) {
@@ -11171,7 +10742,6 @@ function buildTieredPlayoffTeams(t, standings) {
         </div>
       </div>`;
     }
-
 
     /** Compact node for tree view (linked columns). */
     function treeMatchNodeHtml(m, accent) {
@@ -12224,8 +11794,6 @@ function buildTieredPlayoffTeams(t, standings) {
       return `<span class="${cls} font-medium">${sign}${delta}${suffix}</span>`;
     }
 
-
-
     // ==================== PARTNERS / CHEMISTRY / IMPROVED / COMPARE ====================
     const SKILL_BAND_LABEL = {1:'Beginner',2:'Rookie',3:'Amateur',4:'Expert',5:'Pro',6:'Master'};
 
@@ -12370,8 +11938,6 @@ function buildTieredPlayoffTeams(t, standings) {
       bestEl.innerHTML = byBest.slice(0, 5).map(fmt).join('');
       worstEl.innerHTML = byWorst.slice(0, 5).map(fmt).join('');
     }
-
-
 
     // ==================== DESIGNATED POSITION STATS ====================
     function computePositionStats() {
@@ -12837,7 +12403,6 @@ function buildTieredPlayoffTeams(t, standings) {
 
       return { blitzer, ghost, killer, serveLuck };
     }
-
 
     function computeCrazyAwards() {
 
@@ -13582,8 +13147,6 @@ function buildTieredPlayoffTeams(t, standings) {
       }
     }
 
-
-
     let statsActiveTab = 'week';
     function computeClubDNA() {
       const byType = {
@@ -14189,7 +13752,6 @@ function buildTieredPlayoffTeams(t, standings) {
         head + '</tr></thead><tbody>' + bodyRows + '</tbody></table></div>' +
         '<p class="text-[11px] text-slate-500 mt-3 px-1">Place from Monster <strong>ranking rounds</strong> only (not playoff bracket). Sandbox excluded. Scroll sideways for more nights.</p>';
     }
-
 
     function renderStats() {
       const { byWeek, career, byType, weeks } = computeAllPlayerStats();
@@ -15598,7 +15160,6 @@ function buildTieredPlayoffTeams(t, standings) {
       });
     }
 
-
     /** Open ranking + bracket rows for TV board from one event. */
     function collectSpectatorMatchRows(t) {
       const live = [];
@@ -15673,7 +15234,6 @@ function buildTieredPlayoffTeams(t, standings) {
       }
       return live;
     }
-
 
     const SPEC_GROUP_KEY = 'lcfc_tv_group_by_event';
     const SPEC_BAR_KEY = 'lcfc_tv_bar_mode';
@@ -16953,7 +16513,6 @@ function buildTieredPlayoffTeams(t, standings) {
             </tr>`).join('')}</tbody></table>`;
       }
     }
-
 
     // ==================== AUTO REFRESH (multi-tab / multi-event) ====================
     const APP_REFRESH_MS = 5000;

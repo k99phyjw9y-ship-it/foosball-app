@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.63 (Dec 4, 2026)
+**Current version:** 7.64 (Dec 7, 2026)
 
 ## What it does
 
@@ -50,6 +50,8 @@ Rules for `APP_LINES`:
 - The version also shows on the home page, in the browser tab title and in the page `data-lcfc-build` attribute. These are filled from `APP_VERSION` at load, so a stale value there means the deployed file or the browser cache is old.
 
 ## Changelog
+
+- **7.64** (Dec 7, 2026): **Enter Score** modal redesigned as split team cards. Each team gets its own card with the names, a large score and its quick-score buttons. Race to, OT and match time are header pills, and win chance is a labeled bar. The modal now follows the color theme (light and dark) and fits phones. Layout and styling only; scoring logic is unchanged for all event types.
 
 - **7.63** (Dec 7, 2026): Stats tab **Monster form** — full-club grid of ranking-round places by Monster night (avg place, nights played).
 
