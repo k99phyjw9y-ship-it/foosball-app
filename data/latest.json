@@ -1,34 +1,34 @@
 {
   "app": "LCFC Manager",
-  "version": "7.55",
-  "exportedAt": "2026-12-03T04:04:30.433Z",
+  "version": "7.65",
+  "exportedAt": "2026-12-10T03:47:23.457Z",
   "type": "full",
   "players": [
     {
       "id": "mt0nwn4xmpohds",
       "name": "Mark Drollette",
       "skill": 3,
-      "rankingPoints": 4495,
-      "rankingDelta": 495,
+      "rankingPoints": 4655,
+      "rankingDelta": 655,
       "region": "NY",
       "homeState": "NY",
       "rankingPointsSingles": 2000,
-      "rankingPointsDoubles": 2495,
+      "rankingPointsDoubles": 2655,
       "rankingDeltaSingles": 0,
-      "rankingDeltaDoubles": 495
+      "rankingDeltaDoubles": 655
     },
     {
       "id": "mt0nwvyixcpl7a",
       "name": "Todd Theofrastou",
       "skill": 3,
-      "rankingPoints": 4591,
-      "rankingDelta": 591,
+      "rankingPoints": 4649,
+      "rankingDelta": 649,
       "region": "VT",
       "homeState": "VT",
       "rankingPointsSingles": 2000,
-      "rankingPointsDoubles": 2591,
+      "rankingPointsDoubles": 2649,
       "rankingDeltaSingles": 0,
-      "rankingDeltaDoubles": 591
+      "rankingDeltaDoubles": 649
     },
     {
       "id": "mt0nx3tat1qdas",
@@ -60,53 +60,53 @@
       "id": "mt0nxl7zmqfnkf",
       "name": "Cayden Garrand",
       "skill": 3,
-      "rankingPoints": 4409,
-      "rankingDelta": 409,
+      "rankingPoints": 4401,
+      "rankingDelta": 401,
       "region": "NY",
       "homeState": "NY",
       "rankingPointsSingles": 2000,
-      "rankingPointsDoubles": 2409,
+      "rankingPointsDoubles": 2401,
       "rankingDeltaSingles": 0,
-      "rankingDeltaDoubles": 409
+      "rankingDeltaDoubles": 401
     },
     {
       "id": "mt0nxqh1l4i29f",
       "name": "Kayden Dupee",
       "skill": 3,
-      "rankingPoints": 4647,
-      "rankingDelta": 647,
+      "rankingPoints": 4725,
+      "rankingDelta": 725,
       "region": "NY",
       "homeState": "NY",
       "rankingPointsSingles": 2000,
-      "rankingPointsDoubles": 2647,
+      "rankingPointsDoubles": 2725,
       "rankingDeltaSingles": 0,
-      "rankingDeltaDoubles": 647
+      "rankingDeltaDoubles": 725
     },
     {
       "id": "mt0nxv9u55yuou",
       "name": "Luke Bolton",
       "skill": 3,
-      "rankingPoints": 4382,
-      "rankingDelta": 382,
+      "rankingPoints": 4542,
+      "rankingDelta": 542,
       "region": "VT",
       "homeState": "VT",
       "rankingPointsSingles": 2000,
-      "rankingPointsDoubles": 2382,
+      "rankingPointsDoubles": 2542,
       "rankingDeltaSingles": 0,
-      "rankingDeltaDoubles": 382
+      "rankingDeltaDoubles": 542
     },
     {
       "id": "mt0ny0jxioo10e",
       "name": "John Friedrich",
       "skill": 3,
-      "rankingPoints": 5138,
-      "rankingDelta": 1138,
+      "rankingPoints": 5216,
+      "rankingDelta": 1216,
       "region": "NY",
       "homeState": "NY",
       "rankingPointsSingles": 2000,
-      "rankingPointsDoubles": 3138,
+      "rankingPointsDoubles": 3216,
       "rankingDeltaSingles": 0,
-      "rankingDeltaDoubles": 1138
+      "rankingDeltaDoubles": 1216
     },
     {
       "id": "mt0oabvkv4ftoq",
@@ -372,14 +372,14 @@
       "id": "mwwubqllweemr3",
       "name": "Rich Burnett",
       "skill": 3,
-      "rankingPoints": 4111,
-      "rankingDelta": 111,
+      "rankingPoints": 4169,
+      "rankingDelta": 169,
       "region": "NY",
       "homeState": "NY",
       "rankingPointsSingles": 2000,
-      "rankingPointsDoubles": 2111,
+      "rankingPointsDoubles": 2169,
       "rankingDeltaSingles": 0,
-      "rankingDeltaDoubles": 111
+      "rankingDeltaDoubles": 169
     },
     {
       "id": "mwwucua4u4kmf9",
@@ -393,9 +393,5694 @@
       "rankingPointsDoubles": 2030,
       "rankingDeltaSingles": 0,
       "rankingDeltaDoubles": 30
+    },
+    {
+      "id": "mxgs6zelkjbkme",
+      "name": "Joe Burnett",
+      "skill": 3,
+      "rankingPointsSingles": 2000,
+      "rankingPointsDoubles": 1992,
+      "rankingPoints": 3992,
+      "rankingDelta": -8,
+      "rankingDeltaSingles": 0,
+      "rankingDeltaDoubles": -8,
+      "region": "NY",
+      "homeState": "NY"
+    },
+    {
+      "id": "mxgs7bmuzm0a02",
+      "name": "Jake Kearney",
+      "skill": 3,
+      "rankingPointsSingles": 2000,
+      "rankingPointsDoubles": 2000,
+      "rankingPoints": 4000,
+      "rankingDelta": 0,
+      "rankingDeltaSingles": 0,
+      "rankingDeltaDoubles": 0,
+      "region": "NY",
+      "homeState": "NY"
     }
   ],
   "tournaments": [
+    {
+      "id": "mxgodub27b1mg4",
+      "name": "12/09/26",
+      "type": "monster",
+      "format": "swiss",
+      "raceTo": 5,
+      "bestOf": 1,
+      "tables": 3,
+      "drawStyle": "random",
+      "monsterPositions": false,
+      "colorBand": "spec-ec-monster",
+      "sandbox": false,
+      "playerIds": [
+        "mt0ny0jxioo10e",
+        "mt0nxqh1l4i29f",
+        "mt0nwn4xmpohds",
+        "mt0nxl7zmqfnkf",
+        "mtam67ye1sz0lm",
+        "mt0nxv9u55yuou",
+        "mt0nwvyixcpl7a",
+        "mt0nxay02r25zq",
+        "muymreikh04m7v",
+        "mt0oabvkv4ftoq",
+        "mxgs6zelkjbkme",
+        "mxgs7bmuzm0a02",
+        "mwwucua4u4kmf9",
+        "mwwubqllweemr3"
+      ],
+      "absentIds": [
+        "muymreikh04m7v",
+        "mt0oabvkv4ftoq"
+      ],
+      "teams": [
+        {
+          "id": "mxgwnznjfqaqvy",
+          "playerIds": [
+            "mt0ny0jxioo10e",
+            "mt0nxqh1l4i29f"
+          ],
+          "name": "John Friedrich + Kayden Dupee"
+        },
+        {
+          "id": "mxgwnznj8r6uul",
+          "playerIds": [
+            "mt0nxl7zmqfnkf",
+            "mxgs6zelkjbkme"
+          ],
+          "name": "Cayden Garrand + Joe Burnett"
+        },
+        {
+          "id": "mxgwnznj0qu02r",
+          "playerIds": [
+            "mt0nwn4xmpohds",
+            "mt0nxv9u55yuou"
+          ],
+          "name": "Mark Drollette + Luke Bolton"
+        },
+        {
+          "id": "mxgwnznjjwjtmn",
+          "playerIds": [
+            "mt0nwvyixcpl7a",
+            "mwwubqllweemr3"
+          ],
+          "name": "Todd Theofrastou + Rich Burnett"
+        },
+        {
+          "id": "mxgwnznjxpa1qz",
+          "playerIds": [
+            "mwwucua4u4kmf9",
+            "mt0nxay02r25zq"
+          ],
+          "name": "Nick Burnett + Travis Watts"
+        },
+        {
+          "id": "mxgwnznje1esyo",
+          "playerIds": [
+            "mtam67ye1sz0lm",
+            "mxgs7bmuzm0a02"
+          ],
+          "name": "Jared Ashline + Jake Kearney"
+        }
+      ],
+      "rounds": [
+        {
+          "number": 1,
+          "matches": [
+            {
+              "id": "mxgppw7kh8cavw",
+              "entityA": {
+                "id": "mxgppw64ogew3a",
+                "name": "Todd Theofrastou + Travis Watts",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwvyixcpl7a",
+                  "mt0nxay02r25zq"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgppw64w32gnn",
+                "name": "Jared Ashline + Luke Bolton",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "mt0nxv9u55yuou"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 3,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796856084560
+              },
+              "timerStartAt": 1796856114561,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 3
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796856681426
+            },
+            {
+              "id": "mxgppw7k28jbst",
+              "entityA": {
+                "id": "mxgppw64ybhklt",
+                "name": "John Friedrich + Kayden Dupee",
+                "type": "team",
+                "playerIds": [
+                  "mt0ny0jxioo10e",
+                  "mt0nxqh1l4i29f"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgppw641ejue3",
+                "name": "Mark Drollette + Cayden Garrand",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mt0nxl7zmqfnkf"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 4,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796856084560
+              },
+              "timerStartAt": 1796856114561,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 4
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796856440334
+            }
+          ],
+          "sitOutIds": [],
+          "teams": [
+            {
+              "id": "mxgppw64ybhklt",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mt0nxqh1l4i29f"
+              ],
+              "name": "John Friedrich + Kayden Dupee",
+              "positions": null
+            },
+            {
+              "id": "mxgppw641ejue3",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mt0nxl7zmqfnkf"
+              ],
+              "name": "Mark Drollette + Cayden Garrand",
+              "positions": null
+            },
+            {
+              "id": "mxgppw64w32gnn",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "mt0nxv9u55yuou"
+              ],
+              "name": "Jared Ashline + Luke Bolton",
+              "positions": null
+            },
+            {
+              "id": "mxgppw64ogew3a",
+              "playerIds": [
+                "mt0nwvyixcpl7a",
+                "mt0nxay02r25zq"
+              ],
+              "name": "Todd Theofrastou + Travis Watts",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "matches": [
+            {
+              "id": "mxgq2qf1un6edp",
+              "entityA": {
+                "id": "mxgq2qdzy13ke3",
+                "name": "Travis Watts + Dave Bechtol",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxay02r25zq",
+                  "muymreikh04m7v"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgq2qdzqv403v",
+                "name": "Kayden Dupee + Mark Drollette",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mt0nwn4xmpohds"
+                ],
+                "positions": null
+              },
+              "scoreA": 2,
+              "scoreB": 5,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796856683582
+              },
+              "timerStartAt": 1796856713582,
+              "games": [
+                {
+                  "scoreA": 2,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796857237502
+            },
+            {
+              "id": "mxgq2qf1xr3r61",
+              "entityA": {
+                "id": "mxgq2qdzjn94wd",
+                "name": "Cayden Garrand + Jared Ashline",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mtam67ye1sz0lm"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgq2qdzlwulit",
+                "name": "Luke Bolton + Todd Theofrastou",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mt0nwvyixcpl7a"
+                ],
+                "positions": null
+              },
+              "scoreA": 4,
+              "scoreB": 5,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796856683582
+              },
+              "timerStartAt": 1796856713582,
+              "games": [
+                {
+                  "scoreA": 4,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796856985293
+            }
+          ],
+          "sitOutIds": [],
+          "teams": [
+            {
+              "id": "mxgq2qdzqv403v",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mt0nwn4xmpohds"
+              ],
+              "name": "Kayden Dupee + Mark Drollette",
+              "positions": null
+            },
+            {
+              "id": "mxgq2qdzjn94wd",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mtam67ye1sz0lm"
+              ],
+              "name": "Cayden Garrand + Jared Ashline",
+              "positions": null
+            },
+            {
+              "id": "mxgq2qdzlwulit",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mt0nwvyixcpl7a"
+              ],
+              "name": "Luke Bolton + Todd Theofrastou",
+              "positions": null
+            },
+            {
+              "id": "mxgq2qdzy13ke3",
+              "playerIds": [
+                "mt0nxay02r25zq",
+                "muymreikh04m7v"
+              ],
+              "name": "Travis Watts + Dave Bechtol",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "matches": [
+            {
+              "id": "mxgqeo4vhxdp45",
+              "entityA": {
+                "id": "mxgqeo2vmqrc86",
+                "name": "Todd Theofrastou + Dave Bechtol",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwvyixcpl7a",
+                  "muymreikh04m7v"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgqeo2vxxun12",
+                "name": "Luke Bolton + Travis Watts",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mt0nxay02r25zq"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 4,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796857240497
+              },
+              "timerStartAt": 1796857270497,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 4
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796857916551
+            },
+            {
+              "id": "mxgqeo4xa5ifsf",
+              "entityA": {
+                "id": "mxgqeo2v6zfqj0",
+                "name": "Mark Drollette + Jared Ashline",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mtam67ye1sz0lm"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgqeo2vo8ha3k",
+                "name": "Kayden Dupee + Cayden Garrand",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mt0nxl7zmqfnkf"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 1,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796857240497
+              },
+              "timerStartAt": 1796857270497,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 1
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796857526539
+            }
+          ],
+          "sitOutIds": [],
+          "teams": [
+            {
+              "id": "mxgqeo2vo8ha3k",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mt0nxl7zmqfnkf"
+              ],
+              "name": "Kayden Dupee + Cayden Garrand",
+              "positions": null
+            },
+            {
+              "id": "mxgqeo2v6zfqj0",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mtam67ye1sz0lm"
+              ],
+              "name": "Mark Drollette + Jared Ashline",
+              "positions": null
+            },
+            {
+              "id": "mxgqeo2vxxun12",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mt0nxay02r25zq"
+              ],
+              "name": "Luke Bolton + Travis Watts",
+              "positions": null
+            },
+            {
+              "id": "mxgqeo2vmqrc86",
+              "playerIds": [
+                "mt0nwvyixcpl7a",
+                "muymreikh04m7v"
+              ],
+              "name": "Todd Theofrastou + Dave Bechtol",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "matches": [
+            {
+              "id": "mxgqteudqzen8v",
+              "entityA": {
+                "id": "mxgqtethvf07sv",
+                "name": "Luke Bolton + Dave Bechtol",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "muymreikh04m7v"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgqtethb02obs",
+                "name": "John Friedrich + Mark Drollette",
+                "type": "team",
+                "playerIds": [
+                  "mt0ny0jxioo10e",
+                  "mt0nwn4xmpohds"
+                ],
+                "positions": null
+              },
+              "scoreA": 1,
+              "scoreB": 5,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796857928294
+              },
+              "timerStartAt": 1796857958295,
+              "games": [
+                {
+                  "scoreA": 1,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796858162091
+            },
+            {
+              "id": "mxgqteudippgdd",
+              "entityA": {
+                "id": "mxgqtethwtd68h",
+                "name": "Jared Ashline + Travis Watts",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "mt0nxay02r25zq"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgqteth7qrnmj",
+                "name": "Kayden Dupee + Todd Theofrastou",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mt0nwvyixcpl7a"
+                ],
+                "positions": null
+              },
+              "scoreA": 2,
+              "scoreB": 5,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "heads",
+                "serveSide": "b",
+                "flippedAt": 1796857928295
+              },
+              "timerStartAt": 1796857958295,
+              "games": [
+                {
+                  "scoreA": 2,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796858312943
+            }
+          ],
+          "sitOutIds": [
+            "mt0nxl7zmqfnkf"
+          ],
+          "teams": [
+            {
+              "id": "mxgqtethb02obs",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mt0nwn4xmpohds"
+              ],
+              "name": "John Friedrich + Mark Drollette",
+              "positions": null
+            },
+            {
+              "id": "mxgqteth7qrnmj",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mt0nwvyixcpl7a"
+              ],
+              "name": "Kayden Dupee + Todd Theofrastou",
+              "positions": null
+            },
+            {
+              "id": "mxgqtethwtd68h",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "mt0nxay02r25zq"
+              ],
+              "name": "Jared Ashline + Travis Watts",
+              "positions": null
+            },
+            {
+              "id": "mxgqtethvf07sv",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "muymreikh04m7v"
+              ],
+              "name": "Luke Bolton + Dave Bechtol",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "matches": [
+            {
+              "id": "mxgr1pc62bi0cb",
+              "entityA": {
+                "id": "mxgr1pbflkkfsp",
+                "name": "John Friedrich + Luke Bolton",
+                "type": "team",
+                "playerIds": [
+                  "mt0ny0jxioo10e",
+                  "mt0nxv9u55yuou"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgr1pbfs5oc5c",
+                "name": "Kayden Dupee + Travis Watts",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mt0nxay02r25zq"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 2,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796858315143
+              },
+              "timerStartAt": 1796858345143,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 2
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796858807448
+            },
+            {
+              "id": "mxgr1pc6ns6di5",
+              "entityA": {
+                "id": "mxgr1pbfjq36dj",
+                "name": "Cayden Garrand + Dave Bechtol",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "muymreikh04m7v"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgr1pbfg103ge",
+                "name": "Mark Drollette + Todd Theofrastou",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mt0nwvyixcpl7a"
+                ],
+                "positions": null
+              },
+              "scoreA": 3,
+              "scoreB": 5,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796858315143
+              },
+              "timerStartAt": 1796858345143,
+              "games": [
+                {
+                  "scoreA": 3,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796858770585
+            }
+          ],
+          "sitOutIds": [
+            "mtam67ye1sz0lm"
+          ],
+          "teams": [
+            {
+              "id": "mxgr1pbflkkfsp",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mt0nxv9u55yuou"
+              ],
+              "name": "John Friedrich + Luke Bolton",
+              "positions": null
+            },
+            {
+              "id": "mxgr1pbfs5oc5c",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mt0nxay02r25zq"
+              ],
+              "name": "Kayden Dupee + Travis Watts",
+              "positions": null
+            },
+            {
+              "id": "mxgr1pbfg103ge",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mt0nwvyixcpl7a"
+              ],
+              "name": "Mark Drollette + Todd Theofrastou",
+              "positions": null
+            },
+            {
+              "id": "mxgr1pbfjq36dj",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "muymreikh04m7v"
+              ],
+              "name": "Cayden Garrand + Dave Bechtol",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "matches": [
+            {
+              "id": "mxgrcazdqgp67y",
+              "entityA": {
+                "id": "mxgrcayljm8b44",
+                "name": "Cayden Garrand + Travis Watts",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mt0nxay02r25zq"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgrcaylsdkg1l",
+                "name": "Jared Ashline + Dave Bechtol",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "muymreikh04m7v"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 3,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "heads",
+                "serveSide": "b",
+                "flippedAt": 1796858809754
+              },
+              "timerStartAt": 1796858839754,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 3
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796859148594
+            },
+            {
+              "id": "mxgrcazd1kjt4l",
+              "entityA": {
+                "id": "mxgrcaylposmoi",
+                "name": "Mark Drollette + Luke Bolton",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mt0nxv9u55yuou"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgrcayl6pmcqs",
+                "name": "John Friedrich + Todd Theofrastou",
+                "type": "team",
+                "playerIds": [
+                  "mt0ny0jxioo10e",
+                  "mt0nwvyixcpl7a"
+                ],
+                "positions": null
+              },
+              "scoreA": 3,
+              "scoreB": 5,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796858809754
+              },
+              "timerStartAt": 1796858839754,
+              "games": [
+                {
+                  "scoreA": 3,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796859154262
+            }
+          ],
+          "sitOutIds": [
+            "mt0nxqh1l4i29f"
+          ],
+          "teams": [
+            {
+              "id": "mxgrcayl6pmcqs",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mt0nwvyixcpl7a"
+              ],
+              "name": "John Friedrich + Todd Theofrastou",
+              "positions": null
+            },
+            {
+              "id": "mxgrcaylposmoi",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mt0nxv9u55yuou"
+              ],
+              "name": "Mark Drollette + Luke Bolton",
+              "positions": null
+            },
+            {
+              "id": "mxgrcayljm8b44",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mt0nxay02r25zq"
+              ],
+              "name": "Cayden Garrand + Travis Watts",
+              "positions": null
+            },
+            {
+              "id": "mxgrcaylsdkg1l",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "muymreikh04m7v"
+              ],
+              "name": "Jared Ashline + Dave Bechtol",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "matches": [
+            {
+              "id": "mxgrjqnld4u3qf",
+              "entityA": {
+                "id": "mxgrjqm3rtlbik",
+                "name": "Mark Drollette + Travis Watts",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mt0nxay02r25zq"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgrjqm3wcrbak",
+                "name": "Jared Ashline + Todd Theofrastou",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "mt0nwvyixcpl7a"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 3,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796859156657
+              },
+              "timerStartAt": 1796859186657,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 3
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796859649858
+            },
+            {
+              "id": "mxgrjqnl5qkg6y",
+              "entityA": {
+                "id": "mxgrjqm3ofny8c",
+                "name": "Kayden Dupee + Dave Bechtol",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "muymreikh04m7v"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgrjqm27f6hxi",
+                "name": "John Friedrich + Cayden Garrand",
+                "type": "team",
+                "playerIds": [
+                  "mt0ny0jxioo10e",
+                  "mt0nxl7zmqfnkf"
+                ],
+                "positions": null
+              },
+              "scoreA": 3,
+              "scoreB": 5,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796859156657
+              },
+              "timerStartAt": 1796859186657,
+              "games": [
+                {
+                  "scoreA": 3,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796859664092
+            }
+          ],
+          "sitOutIds": [
+            "mt0nxv9u55yuou"
+          ],
+          "teams": [
+            {
+              "id": "mxgrjqm27f6hxi",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mt0nxl7zmqfnkf"
+              ],
+              "name": "John Friedrich + Cayden Garrand",
+              "positions": null
+            },
+            {
+              "id": "mxgrjqm3ofny8c",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "muymreikh04m7v"
+              ],
+              "name": "Kayden Dupee + Dave Bechtol",
+              "positions": null
+            },
+            {
+              "id": "mxgrjqm3rtlbik",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mt0nxay02r25zq"
+              ],
+              "name": "Mark Drollette + Travis Watts",
+              "positions": null
+            },
+            {
+              "id": "mxgrjqm3wcrbak",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "mt0nwvyixcpl7a"
+              ],
+              "name": "Jared Ashline + Todd Theofrastou",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "matches": [
+            {
+              "id": "mxgrvanzj2y0av",
+              "entityA": {
+                "id": "mxgrvamo2p8k36",
+                "name": "Dave Bechtol + John Fairchild",
+                "type": "team",
+                "playerIds": [
+                  "muymreikh04m7v",
+                  "mt0oabvkv4ftoq"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgrvamo8s455m",
+                "name": "Kayden Dupee + Jared Ashline",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mtam67ye1sz0lm"
+                ],
+                "positions": null
+              },
+              "scoreA": 3,
+              "scoreB": 5,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796859695808
+              },
+              "timerStartAt": 1796859725808,
+              "games": [
+                {
+                  "scoreA": 3,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796860158377
+            },
+            {
+              "id": "mxgrvanz420tad",
+              "entityA": {
+                "id": "mxgrvamo475rze",
+                "name": "Cayden Garrand + Luke Bolton",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mt0nxv9u55yuou"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgrvamogay1wo",
+                "name": "John Friedrich + Travis Watts",
+                "type": "team",
+                "playerIds": [
+                  "mt0ny0jxioo10e",
+                  "mt0nxay02r25zq"
+                ],
+                "positions": null
+              },
+              "scoreA": 4,
+              "scoreB": 5,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "heads",
+                "serveSide": "b",
+                "flippedAt": 1796859695808
+              },
+              "timerStartAt": 1796859725808,
+              "games": [
+                {
+                  "scoreA": 4,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796859923211
+            }
+          ],
+          "sitOutIds": [
+            "mt0nwn4xmpohds",
+            "mt0nwvyixcpl7a"
+          ],
+          "teams": [
+            {
+              "id": "mxgrvamogay1wo",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mt0nxay02r25zq"
+              ],
+              "name": "John Friedrich + Travis Watts",
+              "positions": null
+            },
+            {
+              "id": "mxgrvamo8s455m",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mtam67ye1sz0lm"
+              ],
+              "name": "Kayden Dupee + Jared Ashline",
+              "positions": null
+            },
+            {
+              "id": "mxgrvamo475rze",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mt0nxv9u55yuou"
+              ],
+              "name": "Cayden Garrand + Luke Bolton",
+              "positions": null
+            },
+            {
+              "id": "mxgrvamo2p8k36",
+              "playerIds": [
+                "muymreikh04m7v",
+                "mt0oabvkv4ftoq"
+              ],
+              "name": "Dave Bechtol + John Fairchild",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "matches": [
+            {
+              "id": "mxgs7vaum3okih",
+              "entityA": {
+                "id": "mxgs7v9qtt8l58",
+                "name": "John Friedrich + Jared Ashline",
+                "type": "team",
+                "playerIds": [
+                  "mt0ny0jxioo10e",
+                  "mtam67ye1sz0lm"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgs7v9q6kvwx0",
+                "name": "Rich Burnett + John Fairchild",
+                "type": "team",
+                "playerIds": [
+                  "mwwubqllweemr3",
+                  "mt0oabvkv4ftoq"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 2,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796860282427
+              },
+              "timerStartAt": 1796860312427,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 2
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796860693742
+            },
+            {
+              "id": "mxgs7vaz61yd9i",
+              "entityA": {
+                "id": "mxgs7v9q1067ic",
+                "name": "Cayden Garrand + Jake Kearney",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mxgs7bmuzm0a02"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgs7v9qn30w45",
+                "name": "Todd Theofrastou + Nick Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwvyixcpl7a",
+                  "mwwucua4u4kmf9"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 3,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796860282427
+              },
+              "timerStartAt": 1796860312427,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 3
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796860842720
+            },
+            {
+              "id": "mxgs7vaz3vsl46",
+              "entityA": {
+                "id": "mxgs7v9q0gnmuh",
+                "name": "Mark Drollette + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgs7v9qfifty1",
+                "name": "Luke Bolton + Kayden Dupee",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mt0nxqh1l4i29f"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 2,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796860282427
+              },
+              "timerStartAt": 1796860312427,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 2
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796860775874
+            }
+          ],
+          "sitOutIds": [
+            "mt0nxay02r25zq",
+            "muymreikh04m7v"
+          ],
+          "teams": [
+            {
+              "id": "mxgs7v9q0gnmuh",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "Mark Drollette + Joe Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgs7v9qtt8l58",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mtam67ye1sz0lm"
+              ],
+              "name": "John Friedrich + Jared Ashline",
+              "positions": null
+            },
+            {
+              "id": "mxgs7v9qfifty1",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mt0nxqh1l4i29f"
+              ],
+              "name": "Luke Bolton + Kayden Dupee",
+              "positions": null
+            },
+            {
+              "id": "mxgs7v9qn30w45",
+              "playerIds": [
+                "mt0nwvyixcpl7a",
+                "mwwucua4u4kmf9"
+              ],
+              "name": "Todd Theofrastou + Nick Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgs7v9q1067ic",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mxgs7bmuzm0a02"
+              ],
+              "name": "Cayden Garrand + Jake Kearney",
+              "positions": null
+            },
+            {
+              "id": "mxgs7v9q6kvwx0",
+              "playerIds": [
+                "mwwubqllweemr3",
+                "mt0oabvkv4ftoq"
+              ],
+              "name": "Rich Burnett + John Fairchild",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "matches": [
+            {
+              "id": "mxgsjyb30ga7f4",
+              "entityA": {
+                "id": "mxgsjy9zkfrqq4",
+                "name": "Kayden Dupee + Rich Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mwwubqllweemr3"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgsjy9zkv6qiz",
+                "name": "Cayden Garrand + Todd Theofrastou",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mt0nwvyixcpl7a"
+                ],
+                "positions": null
+              },
+              "scoreA": 2,
+              "scoreB": 5,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796860846192
+              },
+              "timerStartAt": 1796860876192,
+              "games": [
+                {
+                  "scoreA": 2,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796861182817
+            },
+            {
+              "id": "mxgsjyb3yp8o1l",
+              "entityA": {
+                "id": "mxgsjy9z63dld3",
+                "name": "Jared Ashline + Nick Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "mwwucua4u4kmf9"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgsjy9zsga1dg",
+                "name": "Luke Bolton + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 1,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796860846192
+              },
+              "timerStartAt": 1796860876192,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 1
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796861301150
+            },
+            {
+              "id": "mxgsjyb4g6y4i0",
+              "entityA": {
+                "id": "mxgsjy9znju4ui",
+                "name": "Mark Drollette + Dave Bechtol",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "muymreikh04m7v"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgsjy9zi2uuej",
+                "name": "Travis Watts + Jake Kearney",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxay02r25zq",
+                  "mxgs7bmuzm0a02"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 4,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796860846192
+              },
+              "timerStartAt": 1796860876192,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 4
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796861334044
+            }
+          ],
+          "sitOutIds": [
+            "mt0ny0jxioo10e",
+            "mt0oabvkv4ftoq"
+          ],
+          "teams": [
+            {
+              "id": "mxgsjy9z63dld3",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "mwwucua4u4kmf9"
+              ],
+              "name": "Jared Ashline + Nick Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgsjy9zsga1dg",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "Luke Bolton + Joe Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgsjy9zi2uuej",
+              "playerIds": [
+                "mt0nxay02r25zq",
+                "mxgs7bmuzm0a02"
+              ],
+              "name": "Travis Watts + Jake Kearney",
+              "positions": null
+            },
+            {
+              "id": "mxgsjy9zkfrqq4",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mwwubqllweemr3"
+              ],
+              "name": "Kayden Dupee + Rich Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgsjy9zkv6qiz",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mt0nwvyixcpl7a"
+              ],
+              "name": "Cayden Garrand + Todd Theofrastou",
+              "positions": null
+            },
+            {
+              "id": "mxgsjy9znju4ui",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "muymreikh04m7v"
+              ],
+              "name": "Mark Drollette + Dave Bechtol",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "matches": [
+            {
+              "id": "mxgsugnunjhfmu",
+              "entityA": {
+                "id": "mxgsugmyoob7oc",
+                "name": "Luke Bolton + Travis Watts",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mt0nxay02r25zq"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgsugmymtm3l0",
+                "name": "Kayden Dupee + Nick Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mwwucua4u4kmf9"
+                ],
+                "positions": null
+              },
+              "scoreA": 3,
+              "scoreB": 5,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796861336539
+              },
+              "timerStartAt": 1796861366539,
+              "games": [
+                {
+                  "scoreA": 3,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796861623426
+            },
+            {
+              "id": "mxgsugnu4abzwb",
+              "entityA": {
+                "id": "mxgsugmyf77x53",
+                "name": "Dave Bechtol + John Friedrich",
+                "type": "team",
+                "playerIds": [
+                  "muymreikh04m7v",
+                  "mt0ny0jxioo10e"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgsugmyueukfm",
+                "name": "Jared Ashline + John Fairchild",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "mt0oabvkv4ftoq"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 3,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796861336539
+              },
+              "timerStartAt": 1796861366539,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 3
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796861727219
+            },
+            {
+              "id": "mxgsugnufeqgrq",
+              "entityA": {
+                "id": "mxgsugmyhfkzi1",
+                "name": "Todd Theofrastou + Rich Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwvyixcpl7a",
+                  "mwwubqllweemr3"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgsugmy94hj89",
+                "name": "Mark Drollette + Cayden Garrand",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mt0nxl7zmqfnkf"
+                ],
+                "positions": null
+              },
+              "scoreA": 2,
+              "scoreB": 5,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796861336539
+              },
+              "timerStartAt": 1796861366539,
+              "games": [
+                {
+                  "scoreA": 2,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796861634507
+            }
+          ],
+          "sitOutIds": [
+            "mxgs7bmuzm0a02",
+            "mxgs6zelkjbkme"
+          ],
+          "teams": [
+            {
+              "id": "mxgsugmymtm3l0",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mwwucua4u4kmf9"
+              ],
+              "name": "Kayden Dupee + Nick Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgsugmyueukfm",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "mt0oabvkv4ftoq"
+              ],
+              "name": "Jared Ashline + John Fairchild",
+              "positions": null
+            },
+            {
+              "id": "mxgsugmyhfkzi1",
+              "playerIds": [
+                "mt0nwvyixcpl7a",
+                "mwwubqllweemr3"
+              ],
+              "name": "Todd Theofrastou + Rich Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgsugmy94hj89",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mt0nxl7zmqfnkf"
+              ],
+              "name": "Mark Drollette + Cayden Garrand",
+              "positions": null
+            },
+            {
+              "id": "mxgsugmyf77x53",
+              "playerIds": [
+                "muymreikh04m7v",
+                "mt0ny0jxioo10e"
+              ],
+              "name": "Dave Bechtol + John Friedrich",
+              "positions": null
+            },
+            {
+              "id": "mxgsugmyoob7oc",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mt0nxay02r25zq"
+              ],
+              "name": "Luke Bolton + Travis Watts",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "matches": [
+            {
+              "id": "mxgt2ybq6qcs51",
+              "entityA": {
+                "id": "mxgt2yam1n170n",
+                "name": "Jared Ashline + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgt2yamkjfdw2",
+                "name": "Dave Bechtol + Jake Kearney",
+                "type": "team",
+                "playerIds": [
+                  "muymreikh04m7v",
+                  "mxgs7bmuzm0a02"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 3,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "heads",
+                "serveSide": "b",
+                "flippedAt": 1796861732679
+              },
+              "timerStartAt": 1796861762679,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 3
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796862298925
+            },
+            {
+              "id": "mxgt2ybr60lqdx",
+              "entityA": {
+                "id": "mxgt2yamqer0kw",
+                "name": "Kayden Dupee + John Friedrich",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mt0ny0jxioo10e"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgt2yam5jwmy8",
+                "name": "Travis Watts + Todd Theofrastou",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxay02r25zq",
+                  "mt0nwvyixcpl7a"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 2,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "heads",
+                "serveSide": "b",
+                "flippedAt": 1796861732679
+              },
+              "timerStartAt": 1796861762679,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 2
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796862162362
+            },
+            {
+              "id": "mxgt2ybruktdwk",
+              "entityA": {
+                "id": "mxgt2yampjdm3p",
+                "name": "Luke Bolton + Cayden Garrand",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mt0nxl7zmqfnkf"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgt2yamr9ehep",
+                "name": "Mark Drollette + John Fairchild",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mt0oabvkv4ftoq"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 0,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796861732679
+              },
+              "timerStartAt": 1796861762679,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 0
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796862084123
+            }
+          ],
+          "sitOutIds": [
+            "mwwucua4u4kmf9",
+            "mwwubqllweemr3"
+          ],
+          "teams": [
+            {
+              "id": "mxgt2yamkjfdw2",
+              "playerIds": [
+                "muymreikh04m7v",
+                "mxgs7bmuzm0a02"
+              ],
+              "name": "Dave Bechtol + Jake Kearney",
+              "positions": null
+            },
+            {
+              "id": "mxgt2yamr9ehep",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mt0oabvkv4ftoq"
+              ],
+              "name": "Mark Drollette + John Fairchild",
+              "positions": null
+            },
+            {
+              "id": "mxgt2yam1n170n",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "Jared Ashline + Joe Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgt2yampjdm3p",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mt0nxl7zmqfnkf"
+              ],
+              "name": "Luke Bolton + Cayden Garrand",
+              "positions": null
+            },
+            {
+              "id": "mxgt2yam5jwmy8",
+              "playerIds": [
+                "mt0nxay02r25zq",
+                "mt0nwvyixcpl7a"
+              ],
+              "name": "Travis Watts + Todd Theofrastou",
+              "positions": null
+            },
+            {
+              "id": "mxgt2yamqer0kw",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mt0ny0jxioo10e"
+              ],
+              "name": "Kayden Dupee + John Friedrich",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "matches": [
+            {
+              "id": "mxgtf4fdrpthyo",
+              "entityA": {
+                "id": "mxgtf4eeiipzyb",
+                "name": "Todd Theofrastou + Jake Kearney",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwvyixcpl7a",
+                  "mxgs7bmuzm0a02"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgtf4ee0q6wk8",
+                "name": "Kayden Dupee + John Fairchild",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mt0oabvkv4ftoq"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 1,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796862300458
+              },
+              "timerStartAt": 1796862330458,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 1
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796862628284
+            },
+            {
+              "id": "mxgtf4fex4pu2k",
+              "entityA": {
+                "id": "mxgtf4eevik1rn",
+                "name": "Mark Drollette + Nick Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mwwucua4u4kmf9"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgtf4eeomrt23",
+                "name": "Dave Bechtol + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "muymreikh04m7v",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 3,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "heads",
+                "serveSide": "b",
+                "flippedAt": 1796862300458
+              },
+              "timerStartAt": 1796862330458,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 3
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796862887973
+            },
+            {
+              "id": "mxgtf4fesx9bkz",
+              "entityA": {
+                "id": "mxgtf4eeddqftu",
+                "name": "Luke Bolton + Rich Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mwwubqllweemr3"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgtf4eehifdil",
+                "name": "Travis Watts + John Friedrich",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxay02r25zq",
+                  "mt0ny0jxioo10e"
+                ],
+                "positions": null
+              },
+              "scoreA": 4,
+              "scoreB": 5,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "heads",
+                "serveSide": "b",
+                "flippedAt": 1796862300458
+              },
+              "timerStartAt": 1796862330458,
+              "games": [
+                {
+                  "scoreA": 4,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796862743893
+            }
+          ],
+          "sitOutIds": [
+            "mt0nxl7zmqfnkf",
+            "mtam67ye1sz0lm"
+          ],
+          "teams": [
+            {
+              "id": "mxgtf4ee0q6wk8",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mt0oabvkv4ftoq"
+              ],
+              "name": "Kayden Dupee + John Fairchild",
+              "positions": null
+            },
+            {
+              "id": "mxgtf4eeiipzyb",
+              "playerIds": [
+                "mt0nwvyixcpl7a",
+                "mxgs7bmuzm0a02"
+              ],
+              "name": "Todd Theofrastou + Jake Kearney",
+              "positions": null
+            },
+            {
+              "id": "mxgtf4eeomrt23",
+              "playerIds": [
+                "muymreikh04m7v",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "Dave Bechtol + Joe Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgtf4eevik1rn",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mwwucua4u4kmf9"
+              ],
+              "name": "Mark Drollette + Nick Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgtf4eeddqftu",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mwwubqllweemr3"
+              ],
+              "name": "Luke Bolton + Rich Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgtf4eehifdil",
+              "playerIds": [
+                "mt0nxay02r25zq",
+                "mt0ny0jxioo10e"
+              ],
+              "name": "Travis Watts + John Friedrich",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 14,
+          "matches": [
+            {
+              "id": "mxgtrrjehz8ie5",
+              "entityA": {
+                "id": "mxgtrribakug5r",
+                "name": "Mark Drollette + Rich Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mwwubqllweemr3"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgtrribyed9ei",
+                "name": "Jared Ashline + Jake Kearney",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "mxgs7bmuzm0a02"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 1,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796862890283
+              },
+              "timerStartAt": 1796862920283,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 1
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796863195528
+            },
+            {
+              "id": "mxgtrrjekk6sfi",
+              "entityA": {
+                "id": "mxgtrribnvog84",
+                "name": "Todd Theofrastou + John Fairchild",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwvyixcpl7a",
+                  "mt0oabvkv4ftoq"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgtrribxkwj2e",
+                "name": "Dave Bechtol + Nick Burnett",
+                "type": "team",
+                "playerIds": [
+                  "muymreikh04m7v",
+                  "mwwucua4u4kmf9"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 4,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796862890283
+              },
+              "timerStartAt": 1796862920283,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 4
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796863607582
+            },
+            {
+              "id": "mxgtrrjerbrx4v",
+              "entityA": {
+                "id": "mxgtrribv7s1ac",
+                "name": "Travis Watts + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxay02r25zq",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgtrribhxl6m1",
+                "name": "Cayden Garrand + John Friedrich",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mt0ny0jxioo10e"
+                ],
+                "positions": null
+              },
+              "scoreA": 3,
+              "scoreB": 5,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796862890283
+              },
+              "timerStartAt": 1796862920283,
+              "games": [
+                {
+                  "scoreA": 3,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796863327268
+            }
+          ],
+          "sitOutIds": [
+            "mt0nxqh1l4i29f",
+            "mt0nxv9u55yuou"
+          ],
+          "teams": [
+            {
+              "id": "mxgtrribyed9ei",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "mxgs7bmuzm0a02"
+              ],
+              "name": "Jared Ashline + Jake Kearney",
+              "positions": null
+            },
+            {
+              "id": "mxgtrribnvog84",
+              "playerIds": [
+                "mt0nwvyixcpl7a",
+                "mt0oabvkv4ftoq"
+              ],
+              "name": "Todd Theofrastou + John Fairchild",
+              "positions": null
+            },
+            {
+              "id": "mxgtrribakug5r",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mwwubqllweemr3"
+              ],
+              "name": "Mark Drollette + Rich Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgtrribxkwj2e",
+              "playerIds": [
+                "muymreikh04m7v",
+                "mwwucua4u4kmf9"
+              ],
+              "name": "Dave Bechtol + Nick Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgtrribv7s1ac",
+              "playerIds": [
+                "mt0nxay02r25zq",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "Travis Watts + Joe Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgtrribhxl6m1",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mt0ny0jxioo10e"
+              ],
+              "name": "Cayden Garrand + John Friedrich",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 15,
+          "matches": [
+            {
+              "id": "mxgu770dsalcot",
+              "entityA": {
+                "id": "mxgu76z1hu06hg",
+                "name": "Dave Bechtol + Kayden Dupee",
+                "type": "team",
+                "playerIds": [
+                  "muymreikh04m7v",
+                  "mt0nxqh1l4i29f"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgu76z1n0f3w6",
+                "name": "Jared Ashline + Rich Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "mwwubqllweemr3"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 4,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796863610174
+              },
+              "timerStartAt": 1796863640174,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 4
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796863954674
+            },
+            {
+              "id": "mxgu770eqsg58b",
+              "entityA": {
+                "id": "mxgu76z11863si",
+                "name": "Luke Bolton + Jake Kearney",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mxgs7bmuzm0a02"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgu76z1zvkaug",
+                "name": "Cayden Garrand + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "scoreA": 4,
+              "scoreB": 5,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796863610174
+              },
+              "timerStartAt": 1796863640174,
+              "games": [
+                {
+                  "scoreA": 4,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796863931369
+            },
+            {
+              "id": "mxgu770erxhk5a",
+              "entityA": {
+                "id": "mxgu76z130tj1h",
+                "name": "John Friedrich + John Fairchild",
+                "type": "team",
+                "playerIds": [
+                  "mt0ny0jxioo10e",
+                  "mt0oabvkv4ftoq"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgu76z1bozf9q",
+                "name": "Travis Watts + Nick Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxay02r25zq",
+                  "mwwucua4u4kmf9"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 1,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796863610174
+              },
+              "timerStartAt": 1796863640174,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 1
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796863943854
+            }
+          ],
+          "sitOutIds": [
+            "mt0nwn4xmpohds",
+            "mt0nwvyixcpl7a"
+          ],
+          "teams": [
+            {
+              "id": "mxgu76z1n0f3w6",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "mwwubqllweemr3"
+              ],
+              "name": "Jared Ashline + Rich Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgu76z1hu06hg",
+              "playerIds": [
+                "muymreikh04m7v",
+                "mt0nxqh1l4i29f"
+              ],
+              "name": "Dave Bechtol + Kayden Dupee",
+              "positions": null
+            },
+            {
+              "id": "mxgu76z1bozf9q",
+              "playerIds": [
+                "mt0nxay02r25zq",
+                "mwwucua4u4kmf9"
+              ],
+              "name": "Travis Watts + Nick Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgu76z11863si",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mxgs7bmuzm0a02"
+              ],
+              "name": "Luke Bolton + Jake Kearney",
+              "positions": null
+            },
+            {
+              "id": "mxgu76z1zvkaug",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "Cayden Garrand + Joe Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgu76z130tj1h",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mt0oabvkv4ftoq"
+              ],
+              "name": "John Friedrich + John Fairchild",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 16,
+          "matches": [
+            {
+              "id": "mxguewumiusxto",
+              "entityA": {
+                "id": "mxguewtkq1it51",
+                "name": "Jared Ashline + Mark Drollette",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "mt0nwn4xmpohds"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxguewtl081kg6",
+                "name": "Cayden Garrand + Nick Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mwwucua4u4kmf9"
+                ],
+                "positions": null
+              },
+              "scoreA": 2,
+              "scoreB": 5,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796863970255
+              },
+              "timerStartAt": 1796864000255,
+              "games": [
+                {
+                  "scoreA": 2,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796864358337
+            },
+            {
+              "id": "mxguewumxvvfh5",
+              "entityA": {
+                "id": "mxguewtl8xyyrt",
+                "name": "Kayden Dupee + Jake Kearney",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mxgs7bmuzm0a02"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxguewtls4tm3n",
+                "name": "Luke Bolton + John Fairchild",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mt0oabvkv4ftoq"
+                ],
+                "positions": null
+              },
+              "scoreA": 2,
+              "scoreB": 5,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796863970255
+              },
+              "timerStartAt": 1796864000255,
+              "games": [
+                {
+                  "scoreA": 2,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796864176708
+            },
+            {
+              "id": "mxguewumngagt7",
+              "entityA": {
+                "id": "mxguewtldoo8fh",
+                "name": "John Friedrich + Rich Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0ny0jxioo10e",
+                  "mwwubqllweemr3"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxguewtl7ti359",
+                "name": "Todd Theofrastou + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwvyixcpl7a",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 4,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796863970255
+              },
+              "timerStartAt": 1796864000255,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 4
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796864459046
+            }
+          ],
+          "sitOutIds": [
+            "mt0nxay02r25zq"
+          ],
+          "teams": [
+            {
+              "id": "mxguewtkq1it51",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "mt0nwn4xmpohds"
+              ],
+              "name": "Jared Ashline + Mark Drollette",
+              "positions": null
+            },
+            {
+              "id": "mxguewtl7ti359",
+              "playerIds": [
+                "mt0nwvyixcpl7a",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "Todd Theofrastou + Joe Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxguewtls4tm3n",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mt0oabvkv4ftoq"
+              ],
+              "name": "Luke Bolton + John Fairchild",
+              "positions": null
+            },
+            {
+              "id": "mxguewtl8xyyrt",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mxgs7bmuzm0a02"
+              ],
+              "name": "Kayden Dupee + Jake Kearney",
+              "positions": null
+            },
+            {
+              "id": "mxguewtl081kg6",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mwwucua4u4kmf9"
+              ],
+              "name": "Cayden Garrand + Nick Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxguewtldoo8fh",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mwwubqllweemr3"
+              ],
+              "name": "John Friedrich + Rich Burnett",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 17,
+          "matches": [
+            {
+              "id": "mxguphdmgald44",
+              "entityA": {
+                "id": "mxguphc96mfbkn",
+                "name": "Kayden Dupee + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxguphcax4bblv",
+                "name": "Cayden Garrand + John Fairchild",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mt0oabvkv4ftoq"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 3,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796864463420
+              },
+              "timerStartAt": 1796864493420,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 3
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796864808862
+            },
+            {
+              "id": "mxguphdnz3v9h8",
+              "entityA": {
+                "id": "mxguphc9n45n7s",
+                "name": "Todd Theofrastou + Jared Ashline",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwvyixcpl7a",
+                  "mtam67ye1sz0lm"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxguphc9rilug9",
+                "name": "Mark Drollette + Jake Kearney",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mxgs7bmuzm0a02"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 4,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796864463420
+              },
+              "timerStartAt": 1796864493420,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 4
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796864962811
+            },
+            {
+              "id": "mxguphdnlbyd8k",
+              "entityA": {
+                "id": "mxguphc9uos3u9",
+                "name": "Luke Bolton + Nick Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mwwucua4u4kmf9"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxguphcac4pw7t",
+                "name": "Travis Watts + Rich Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxay02r25zq",
+                  "mwwubqllweemr3"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 0,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "heads",
+                "serveSide": "b",
+                "flippedAt": 1796864463420
+              },
+              "timerStartAt": 1796864493420,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 0
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796864783736
+            }
+          ],
+          "sitOutIds": [
+            "mt0ny0jxioo10e"
+          ],
+          "teams": [
+            {
+              "id": "mxguphc9n45n7s",
+              "playerIds": [
+                "mt0nwvyixcpl7a",
+                "mtam67ye1sz0lm"
+              ],
+              "name": "Todd Theofrastou + Jared Ashline",
+              "positions": null
+            },
+            {
+              "id": "mxguphc96mfbkn",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "Kayden Dupee + Joe Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxguphc9rilug9",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mxgs7bmuzm0a02"
+              ],
+              "name": "Mark Drollette + Jake Kearney",
+              "positions": null
+            },
+            {
+              "id": "mxguphc9uos3u9",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mwwucua4u4kmf9"
+              ],
+              "name": "Luke Bolton + Nick Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxguphcax4bblv",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mt0oabvkv4ftoq"
+              ],
+              "name": "Cayden Garrand + John Fairchild",
+              "positions": null
+            },
+            {
+              "id": "mxguphcac4pw7t",
+              "playerIds": [
+                "mt0nxay02r25zq",
+                "mwwubqllweemr3"
+              ],
+              "name": "Travis Watts + Rich Burnett",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 18,
+          "matches": [
+            {
+              "id": "mxgv092y4qb4fb",
+              "entityA": {
+                "id": "mxgv0917wtu6pk",
+                "name": "Jared Ashline + Luke Bolton",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "mt0nxv9u55yuou"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgv0917dh4ahq",
+                "name": "Jake Kearney + Nick Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mxgs7bmuzm0a02",
+                  "mwwucua4u4kmf9"
+                ],
+                "positions": null
+              },
+              "scoreA": 2,
+              "scoreB": 5,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796864965883
+              },
+              "timerStartAt": 1796864995883,
+              "games": [
+                {
+                  "scoreA": 2,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796865338451
+            },
+            {
+              "id": "mxgv092yf283wj",
+              "entityA": {
+                "id": "mxgv0917qzm4m1",
+                "name": "Kayden Dupee + Todd Theofrastou",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mt0nwvyixcpl7a"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgv091737pt71",
+                "name": "John Friedrich + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0ny0jxioo10e",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "scoreA": 0,
+              "scoreB": 5,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796864965883
+              },
+              "timerStartAt": 1796864995883,
+              "games": [
+                {
+                  "scoreA": 0,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796865166994
+            },
+            {
+              "id": "mxgv092y1p7nlw",
+              "entityA": {
+                "id": "mxgv0917mlcxv0",
+                "name": "Cayden Garrand + Rich Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mwwubqllweemr3"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgv0917sb3yzj",
+                "name": "Travis Watts + Mark Drollette",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxay02r25zq",
+                  "mt0nwn4xmpohds"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 1,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796864965883
+              },
+              "timerStartAt": 1796864995883,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 1
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796865202034
+            }
+          ],
+          "sitOutIds": [
+            "mt0oabvkv4ftoq"
+          ],
+          "teams": [
+            {
+              "id": "mxgv0917qzm4m1",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mt0nwvyixcpl7a"
+              ],
+              "name": "Kayden Dupee + Todd Theofrastou",
+              "positions": null
+            },
+            {
+              "id": "mxgv0917wtu6pk",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "mt0nxv9u55yuou"
+              ],
+              "name": "Jared Ashline + Luke Bolton",
+              "positions": null
+            },
+            {
+              "id": "mxgv0917sb3yzj",
+              "playerIds": [
+                "mt0nxay02r25zq",
+                "mt0nwn4xmpohds"
+              ],
+              "name": "Travis Watts + Mark Drollette",
+              "positions": null
+            },
+            {
+              "id": "mxgv0917mlcxv0",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mwwubqllweemr3"
+              ],
+              "name": "Cayden Garrand + Rich Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgv091737pt71",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "John Friedrich + Joe Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgv0917dh4ahq",
+              "playerIds": [
+                "mxgs7bmuzm0a02",
+                "mwwucua4u4kmf9"
+              ],
+              "name": "Jake Kearney + Nick Burnett",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 19,
+          "matches": [
+            {
+              "id": "mxgv8b6p40848u",
+              "entityA": {
+                "id": "mxgv8b4kvkwpvh",
+                "name": "Rich Burnett + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mwwubqllweemr3",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgv8b4ktlht2f",
+                "name": "Travis Watts + John Fairchild",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxay02r25zq",
+                  "mt0oabvkv4ftoq"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 4,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796865341857
+              },
+              "timerStartAt": 1796865371858,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 4
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796865743397
+            },
+            {
+              "id": "mxgv8b6pe60rvt",
+              "entityA": {
+                "id": "mxgv8b4ks9y8qn",
+                "name": "Kayden Dupee + Mark Drollette",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mt0nwn4xmpohds"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgv8b4ktd9eay",
+                "name": "John Friedrich + Nick Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0ny0jxioo10e",
+                  "mwwucua4u4kmf9"
+                ],
+                "positions": null
+              },
+              "scoreA": 1,
+              "scoreB": 5,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796865341858
+              },
+              "timerStartAt": 1796865371858,
+              "games": [
+                {
+                  "scoreA": 1,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796865532313
+            },
+            {
+              "id": "mxgv8b6p9ag9nx",
+              "entityA": {
+                "id": "mxgv8b4kz9tqws",
+                "name": "Todd Theofrastou + Luke Bolton",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwvyixcpl7a",
+                  "mt0nxv9u55yuou"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgv8b4kptcffm",
+                "name": "Cayden Garrand + Jared Ashline",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mtam67ye1sz0lm"
+                ],
+                "positions": null
+              },
+              "scoreA": 1,
+              "scoreB": 5,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796865341858
+              },
+              "timerStartAt": 1796865371858,
+              "games": [
+                {
+                  "scoreA": 1,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796865719727
+            }
+          ],
+          "sitOutIds": [
+            "mxgs7bmuzm0a02"
+          ],
+          "teams": [
+            {
+              "id": "mxgv8b4kptcffm",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mtam67ye1sz0lm"
+              ],
+              "name": "Cayden Garrand + Jared Ashline",
+              "positions": null
+            },
+            {
+              "id": "mxgv8b4ks9y8qn",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mt0nwn4xmpohds"
+              ],
+              "name": "Kayden Dupee + Mark Drollette",
+              "positions": null
+            },
+            {
+              "id": "mxgv8b4kz9tqws",
+              "playerIds": [
+                "mt0nwvyixcpl7a",
+                "mt0nxv9u55yuou"
+              ],
+              "name": "Todd Theofrastou + Luke Bolton",
+              "positions": null
+            },
+            {
+              "id": "mxgv8b4ktd9eay",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mwwucua4u4kmf9"
+              ],
+              "name": "John Friedrich + Nick Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgv8b4ktlht2f",
+              "playerIds": [
+                "mt0nxay02r25zq",
+                "mt0oabvkv4ftoq"
+              ],
+              "name": "Travis Watts + John Fairchild",
+              "positions": null
+            },
+            {
+              "id": "mxgv8b4kvkwpvh",
+              "playerIds": [
+                "mwwubqllweemr3",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "Rich Burnett + Joe Burnett",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 20,
+          "matches": [
+            {
+              "id": "mxgvgz62i5hu0w",
+              "entityA": {
+                "id": "mxgvgz4otq2nhz",
+                "name": "Travis Watts + Cayden Garrand",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxay02r25zq",
+                  "mt0nxl7zmqfnkf"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgvgz4oy5ceyr",
+                "name": "John Fairchild + Nick Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0oabvkv4ftoq",
+                  "mwwucua4u4kmf9"
+                ],
+                "positions": null
+              },
+              "scoreA": 2,
+              "scoreB": 5,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796865746189
+              },
+              "timerStartAt": 1796865776189,
+              "games": [
+                {
+                  "scoreA": 2,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796866047898
+            },
+            {
+              "id": "mxgvgz63vrxtth",
+              "entityA": {
+                "id": "mxgvgz4ouskfz2",
+                "name": "Jared Ashline + John Friedrich",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "mt0ny0jxioo10e"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgvgz4owpbmsd",
+                "name": "Rich Burnett + Jake Kearney",
+                "type": "team",
+                "playerIds": [
+                  "mwwubqllweemr3",
+                  "mxgs7bmuzm0a02"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 4,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "heads",
+                "serveSide": "b",
+                "flippedAt": 1796865746189
+              },
+              "timerStartAt": 1796865776189,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 4
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796866138700
+            },
+            {
+              "id": "mxgvgz648cm4yj",
+              "entityA": {
+                "id": "mxgvgz4ohckevz",
+                "name": "Luke Bolton + Kayden Dupee",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mt0nxqh1l4i29f"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgvgz4ow8llks",
+                "name": "Mark Drollette + Todd Theofrastou",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mt0nwvyixcpl7a"
+                ],
+                "positions": null
+              },
+              "scoreA": 2,
+              "scoreB": 5,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796865746189
+              },
+              "timerStartAt": 1796865776189,
+              "games": [
+                {
+                  "scoreA": 2,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796866115236
+            }
+          ],
+          "sitOutIds": [
+            "mxgs6zelkjbkme"
+          ],
+          "teams": [
+            {
+              "id": "mxgvgz4ohckevz",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mt0nxqh1l4i29f"
+              ],
+              "name": "Luke Bolton + Kayden Dupee",
+              "positions": null
+            },
+            {
+              "id": "mxgvgz4otq2nhz",
+              "playerIds": [
+                "mt0nxay02r25zq",
+                "mt0nxl7zmqfnkf"
+              ],
+              "name": "Travis Watts + Cayden Garrand",
+              "positions": null
+            },
+            {
+              "id": "mxgvgz4ow8llks",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mt0nwvyixcpl7a"
+              ],
+              "name": "Mark Drollette + Todd Theofrastou",
+              "positions": null
+            },
+            {
+              "id": "mxgvgz4ouskfz2",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "mt0ny0jxioo10e"
+              ],
+              "name": "Jared Ashline + John Friedrich",
+              "positions": null
+            },
+            {
+              "id": "mxgvgz4oy5ceyr",
+              "playerIds": [
+                "mt0oabvkv4ftoq",
+                "mwwucua4u4kmf9"
+              ],
+              "name": "John Fairchild + Nick Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgvgz4owpbmsd",
+              "playerIds": [
+                "mwwubqllweemr3",
+                "mxgs7bmuzm0a02"
+              ],
+              "name": "Rich Burnett + Jake Kearney",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 21,
+          "matches": [
+            {
+              "id": "mxgvph5byx85bi",
+              "entityA": {
+                "id": "mxgvph44l4wzjc",
+                "name": "Luke Bolton + Mark Drollette",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mt0nwn4xmpohds"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgvph44getq6d",
+                "name": "John Fairchild + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0oabvkv4ftoq",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 4,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796866142736
+              },
+              "timerStartAt": 1796866172736,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 4
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796866515210
+            },
+            {
+              "id": "mxgvph5b6smglh",
+              "entityA": {
+                "id": "mxgvph44ojoqgb",
+                "name": "Cayden Garrand + Todd Theofrastou",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mt0nwvyixcpl7a"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgvph44qpq1bk",
+                "name": "John Friedrich + Jake Kearney",
+                "type": "team",
+                "playerIds": [
+                  "mt0ny0jxioo10e",
+                  "mxgs7bmuzm0a02"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 4,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796866142736
+              },
+              "timerStartAt": 1796866172736,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 4
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796866630625
+            },
+            {
+              "id": "mxgvph5bu84zjx",
+              "entityA": {
+                "id": "mxgvph4417kz40",
+                "name": "Rich Burnett + Jared Ashline",
+                "type": "team",
+                "playerIds": [
+                  "mwwubqllweemr3",
+                  "mtam67ye1sz0lm"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgvph44nyety8",
+                "name": "Kayden Dupee + Travis Watts",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mt0nxay02r25zq"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 2,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "heads",
+                "serveSide": "a",
+                "flippedAt": 1796866142736
+              },
+              "timerStartAt": 1796866172736,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 2
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796866712764
+            }
+          ],
+          "sitOutIds": [
+            "mwwucua4u4kmf9"
+          ],
+          "teams": [
+            {
+              "id": "mxgvph44l4wzjc",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mt0nwn4xmpohds"
+              ],
+              "name": "Luke Bolton + Mark Drollette",
+              "positions": null
+            },
+            {
+              "id": "mxgvph44ojoqgb",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mt0nwvyixcpl7a"
+              ],
+              "name": "Cayden Garrand + Todd Theofrastou",
+              "positions": null
+            },
+            {
+              "id": "mxgvph44nyety8",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mt0nxay02r25zq"
+              ],
+              "name": "Kayden Dupee + Travis Watts",
+              "positions": null
+            },
+            {
+              "id": "mxgvph4417kz40",
+              "playerIds": [
+                "mwwubqllweemr3",
+                "mtam67ye1sz0lm"
+              ],
+              "name": "Rich Burnett + Jared Ashline",
+              "positions": null
+            },
+            {
+              "id": "mxgvph44qpq1bk",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mxgs7bmuzm0a02"
+              ],
+              "name": "John Friedrich + Jake Kearney",
+              "positions": null
+            },
+            {
+              "id": "mxgvph44getq6d",
+              "playerIds": [
+                "mt0oabvkv4ftoq",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "John Fairchild + Joe Burnett",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 22,
+          "matches": [
+            {
+              "id": "mxgw20u95kjkth",
+              "entityA": {
+                "id": "mxgw20sviz3ab0",
+                "name": "Cayden Garrand + Kayden Dupee",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mt0nxqh1l4i29f"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgw20sv64f5d6",
+                "name": "Jake Kearney + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mxgs7bmuzm0a02",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 1,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "heads",
+                "serveSide": "b",
+                "flippedAt": 1796866728130
+              },
+              "timerStartAt": 1796866758130,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 1
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796866972308
+            },
+            {
+              "id": "mxgw20u9yax9b1",
+              "entityA": {
+                "id": "mxgw20svctofw4",
+                "name": "Todd Theofrastou + Mark Drollette",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwvyixcpl7a",
+                  "mt0nwn4xmpohds"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgw20sv3oobov",
+                "name": "Rich Burnett + Nick Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mwwubqllweemr3",
+                  "mwwucua4u4kmf9"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 2,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "heads",
+                "serveSide": "b",
+                "flippedAt": 1796866728130
+              },
+              "timerStartAt": 1796866758130,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 2
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796867039928
+            },
+            {
+              "id": "mxgw20u982d865",
+              "entityA": {
+                "id": "mxgw20svfbo41h",
+                "name": "Jared Ashline + Travis Watts",
+                "type": "team",
+                "playerIds": [
+                  "mtam67ye1sz0lm",
+                  "mt0nxay02r25zq"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgw20sv1ybee5",
+                "name": "Luke Bolton + John Friedrich",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxv9u55yuou",
+                  "mt0ny0jxioo10e"
+                ],
+                "positions": null
+              },
+              "scoreA": 4,
+              "scoreB": 5,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796866728130
+              },
+              "timerStartAt": 1796866758130,
+              "games": [
+                {
+                  "scoreA": 4,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796867294934
+            }
+          ],
+          "sitOutIds": [],
+          "teams": [
+            {
+              "id": "mxgw20svfbo41h",
+              "playerIds": [
+                "mtam67ye1sz0lm",
+                "mt0nxay02r25zq"
+              ],
+              "name": "Jared Ashline + Travis Watts",
+              "positions": null
+            },
+            {
+              "id": "mxgw20sviz3ab0",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mt0nxqh1l4i29f"
+              ],
+              "name": "Cayden Garrand + Kayden Dupee",
+              "positions": null
+            },
+            {
+              "id": "mxgw20sv1ybee5",
+              "playerIds": [
+                "mt0nxv9u55yuou",
+                "mt0ny0jxioo10e"
+              ],
+              "name": "Luke Bolton + John Friedrich",
+              "positions": null
+            },
+            {
+              "id": "mxgw20svctofw4",
+              "playerIds": [
+                "mt0nwvyixcpl7a",
+                "mt0nwn4xmpohds"
+              ],
+              "name": "Todd Theofrastou + Mark Drollette",
+              "positions": null
+            },
+            {
+              "id": "mxgw20sv64f5d6",
+              "playerIds": [
+                "mxgs7bmuzm0a02",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "Jake Kearney + Joe Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgw20sv3oobov",
+              "playerIds": [
+                "mwwubqllweemr3",
+                "mwwucua4u4kmf9"
+              ],
+              "name": "Rich Burnett + Nick Burnett",
+              "positions": null
+            }
+          ]
+        },
+        {
+          "number": 23,
+          "matches": [
+            {
+              "id": "mxgwe9c1tu7tym",
+              "entityA": {
+                "id": "mxgwe9af3hegsa",
+                "name": "Kayden Dupee + Jared Ashline",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxqh1l4i29f",
+                  "mtam67ye1sz0lm"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgwe9afhriss8",
+                "name": "Nick Burnett + Joe Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mwwucua4u4kmf9",
+                  "mxgs6zelkjbkme"
+                ],
+                "positions": null
+              },
+              "scoreA": 2,
+              "scoreB": 5,
+              "table": 1,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "heads",
+                "serveSide": "b",
+                "flippedAt": 1796867299011
+              },
+              "timerStartAt": 1796867329011,
+              "games": [
+                {
+                  "scoreA": 2,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796867651033
+            },
+            {
+              "id": "mxgwe9c24n41cf",
+              "entityA": {
+                "id": "mxgwe9aev0s4o6",
+                "name": "Cayden Garrand + Rich Burnett",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxl7zmqfnkf",
+                  "mwwubqllweemr3"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgwe9afbvdyof",
+                "name": "Travis Watts + Luke Bolton",
+                "type": "team",
+                "playerIds": [
+                  "mt0nxay02r25zq",
+                  "mt0nxv9u55yuou"
+                ],
+                "positions": null
+              },
+              "scoreA": 5,
+              "scoreB": 4,
+              "table": 2,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "b",
+                "result": "tails",
+                "serveSide": "a",
+                "flippedAt": 1796867299011
+              },
+              "timerStartAt": 1796867329011,
+              "games": [
+                {
+                  "scoreA": 5,
+                  "scoreB": 4
+                }
+              ],
+              "seriesA": 1,
+              "seriesB": 0,
+              "winner": "a",
+              "loser": "b",
+              "timerEndedAt": 1796867697576
+            },
+            {
+              "id": "mxgwe9c2j7l2yd",
+              "entityA": {
+                "id": "mxgwe9af6vph4z",
+                "name": "Todd Theofrastou + Jake Kearney",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwvyixcpl7a",
+                  "mxgs7bmuzm0a02"
+                ],
+                "positions": null
+              },
+              "entityB": {
+                "id": "mxgwe9afi7t80c",
+                "name": "Mark Drollette + John Friedrich",
+                "type": "team",
+                "playerIds": [
+                  "mt0nwn4xmpohds",
+                  "mt0ny0jxioo10e"
+                ],
+                "positions": null
+              },
+              "scoreA": 0,
+              "scoreB": 5,
+              "table": 3,
+              "status": "done",
+              "coinToss": {
+                "headsSide": "a",
+                "result": "tails",
+                "serveSide": "b",
+                "flippedAt": 1796867299011
+              },
+              "timerStartAt": 1796867329011,
+              "games": [
+                {
+                  "scoreA": 0,
+                  "scoreB": 5
+                }
+              ],
+              "seriesA": 0,
+              "seriesB": 1,
+              "winner": "b",
+              "loser": "a",
+              "timerEndedAt": 1796867666896
+            }
+          ],
+          "sitOutIds": [],
+          "teams": [
+            {
+              "id": "mxgwe9aev0s4o6",
+              "playerIds": [
+                "mt0nxl7zmqfnkf",
+                "mwwubqllweemr3"
+              ],
+              "name": "Cayden Garrand + Rich Burnett",
+              "positions": null
+            },
+            {
+              "id": "mxgwe9af3hegsa",
+              "playerIds": [
+                "mt0nxqh1l4i29f",
+                "mtam67ye1sz0lm"
+              ],
+              "name": "Kayden Dupee + Jared Ashline",
+              "positions": null
+            },
+            {
+              "id": "mxgwe9afi7t80c",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mt0ny0jxioo10e"
+              ],
+              "name": "Mark Drollette + John Friedrich",
+              "positions": null
+            },
+            {
+              "id": "mxgwe9af6vph4z",
+              "playerIds": [
+                "mt0nwvyixcpl7a",
+                "mxgs7bmuzm0a02"
+              ],
+              "name": "Todd Theofrastou + Jake Kearney",
+              "positions": null
+            },
+            {
+              "id": "mxgwe9afbvdyof",
+              "playerIds": [
+                "mt0nxay02r25zq",
+                "mt0nxv9u55yuou"
+              ],
+              "name": "Travis Watts + Luke Bolton",
+              "positions": null
+            },
+            {
+              "id": "mxgwe9afhriss8",
+              "playerIds": [
+                "mwwucua4u4kmf9",
+                "mxgs6zelkjbkme"
+              ],
+              "name": "Nick Burnett + Joe Burnett",
+              "positions": null
+            }
+          ]
+        }
+      ],
+      "currentRound": 23,
+      "playoffs": {
+        "type": "double-elim",
+        "size": 8,
+        "rounds": [
+          {
+            "number": 1,
+            "name": "Winners R1",
+            "matches": [
+              {
+                "id": "mxgwnznl4i94bn",
+                "a": {
+                  "seed": 1,
+                  "entity": {
+                    "id": "mxgwnznjfqaqvy",
+                    "name": "John Friedrich + Kayden Dupee",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0ny0jxioo10e",
+                      "mt0nxqh1l4i29f"
+                    ],
+                    "seed": 1
+                  },
+                  "score": null
+                },
+                "b": {
+                  "seed": null,
+                  "entity": null,
+                  "score": null
+                },
+                "winner": "a",
+                "loser": "b",
+                "scoreA": 0,
+                "scoreB": 0,
+                "bracket": "winners",
+                "status": "done"
+              },
+              {
+                "id": "mxgwnznly6c369",
+                "a": {
+                  "seed": 4,
+                  "entity": {
+                    "id": "mxgwnznjjwjtmn",
+                    "name": "Todd Theofrastou + Rich Burnett",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nwvyixcpl7a",
+                      "mwwubqllweemr3"
+                    ],
+                    "seed": 4
+                  },
+                  "score": null
+                },
+                "b": {
+                  "seed": 5,
+                  "entity": {
+                    "id": "mxgwnznjxpa1qz",
+                    "name": "Nick Burnett + Travis Watts",
+                    "type": "team",
+                    "playerIds": [
+                      "mwwucua4u4kmf9",
+                      "mt0nxay02r25zq"
+                    ],
+                    "seed": 5
+                  },
+                  "score": null
+                },
+                "winner": null,
+                "loser": null,
+                "scoreA": null,
+                "scoreB": null,
+                "bracket": "winners",
+                "coinToss": {
+                  "headsSide": "b",
+                  "result": "tails",
+                  "serveSide": "a",
+                  "flippedAt": 1796867753026
+                },
+                "table": 1,
+                "onDeck": false,
+                "timerStartAt": 1796867783038
+              },
+              {
+                "id": "mxgwnznml2b77l",
+                "a": {
+                  "seed": 2,
+                  "entity": {
+                    "id": "mxgwnznj8r6uul",
+                    "name": "Cayden Garrand + Joe Burnett",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nxl7zmqfnkf",
+                      "mxgs6zelkjbkme"
+                    ],
+                    "seed": 2
+                  },
+                  "score": null
+                },
+                "b": {
+                  "seed": null,
+                  "entity": null,
+                  "score": null
+                },
+                "winner": "a",
+                "loser": "b",
+                "scoreA": 0,
+                "scoreB": 0,
+                "bracket": "winners",
+                "status": "done"
+              },
+              {
+                "id": "mxgwnznmx1s052",
+                "a": {
+                  "seed": 3,
+                  "entity": {
+                    "id": "mxgwnznj0qu02r",
+                    "name": "Mark Drollette + Luke Bolton",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nwn4xmpohds",
+                      "mt0nxv9u55yuou"
+                    ],
+                    "seed": 3
+                  },
+                  "score": null
+                },
+                "b": {
+                  "seed": 6,
+                  "entity": {
+                    "id": "mxgwnznje1esyo",
+                    "name": "Jared Ashline + Jake Kearney",
+                    "type": "team",
+                    "playerIds": [
+                      "mtam67ye1sz0lm",
+                      "mxgs7bmuzm0a02"
+                    ],
+                    "seed": 6
+                  },
+                  "score": null
+                },
+                "winner": null,
+                "loser": null,
+                "scoreA": null,
+                "scoreB": null,
+                "bracket": "winners",
+                "coinToss": {
+                  "headsSide": "b",
+                  "result": "tails",
+                  "serveSide": "a",
+                  "flippedAt": 1796867753026
+                },
+                "table": 2,
+                "onDeck": false,
+                "timerStartAt": 1796867783038
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "name": "Winners SF",
+            "matches": [
+              {
+                "id": "mxgwnznmf7klds",
+                "a": {
+                  "seed": 1,
+                  "entity": {
+                    "id": "mxgwnznjfqaqvy",
+                    "name": "John Friedrich + Kayden Dupee",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0ny0jxioo10e",
+                      "mt0nxqh1l4i29f"
+                    ],
+                    "seed": 1
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznl4i94bn",
+                  "fromLoser": false
+                },
+                "b": {
+                  "seed": 0,
+                  "entity": null,
+                  "score": null,
+                  "fromMatch": "mxgwnznly6c369",
+                  "fromLoser": false
+                },
+                "winner": null,
+                "loser": null,
+                "scoreA": null,
+                "scoreB": null,
+                "bracket": "winners"
+              },
+              {
+                "id": "mxgwnznmj1997o",
+                "a": {
+                  "seed": 2,
+                  "entity": {
+                    "id": "mxgwnznj8r6uul",
+                    "name": "Cayden Garrand + Joe Burnett",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nxl7zmqfnkf",
+                      "mxgs6zelkjbkme"
+                    ],
+                    "seed": 2
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznml2b77l",
+                  "fromLoser": false
+                },
+                "b": {
+                  "seed": 0,
+                  "entity": null,
+                  "score": null,
+                  "fromMatch": "mxgwnznmx1s052",
+                  "fromLoser": false
+                },
+                "winner": null,
+                "loser": null,
+                "scoreA": null,
+                "scoreB": null,
+                "bracket": "winners"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "name": "Winners Final",
+            "matches": [
+              {
+                "id": "mxgwnznmprwgfi",
+                "a": {
+                  "seed": 0,
+                  "entity": null,
+                  "score": null,
+                  "fromMatch": "mxgwnznmf7klds",
+                  "fromLoser": false
+                },
+                "b": {
+                  "seed": 0,
+                  "entity": null,
+                  "score": null,
+                  "fromMatch": "mxgwnznmj1997o",
+                  "fromLoser": false
+                },
+                "winner": null,
+                "loser": null,
+                "scoreA": null,
+                "scoreB": null,
+                "bracket": "winners"
+              }
+            ]
+          }
+        ],
+        "winnersRounds": [
+          {
+            "number": 1,
+            "name": "Winners R1",
+            "matches": [
+              {
+                "id": "mxgwnznl4i94bn",
+                "a": {
+                  "seed": 1,
+                  "entity": {
+                    "id": "mxgwnznjfqaqvy",
+                    "name": "John Friedrich + Kayden Dupee",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0ny0jxioo10e",
+                      "mt0nxqh1l4i29f"
+                    ],
+                    "seed": 1
+                  },
+                  "score": null
+                },
+                "b": {
+                  "seed": null,
+                  "entity": null,
+                  "score": null
+                },
+                "winner": "a",
+                "loser": "b",
+                "scoreA": 0,
+                "scoreB": 0,
+                "bracket": "winners",
+                "status": "done"
+              },
+              {
+                "id": "mxgwnznly6c369",
+                "a": {
+                  "seed": 4,
+                  "entity": {
+                    "id": "mxgwnznjjwjtmn",
+                    "name": "Todd Theofrastou + Rich Burnett",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nwvyixcpl7a",
+                      "mwwubqllweemr3"
+                    ],
+                    "seed": 4
+                  },
+                  "score": null
+                },
+                "b": {
+                  "seed": 5,
+                  "entity": {
+                    "id": "mxgwnznjxpa1qz",
+                    "name": "Nick Burnett + Travis Watts",
+                    "type": "team",
+                    "playerIds": [
+                      "mwwucua4u4kmf9",
+                      "mt0nxay02r25zq"
+                    ],
+                    "seed": 5
+                  },
+                  "score": null
+                },
+                "winner": "a",
+                "loser": "b",
+                "scoreA": 2,
+                "scoreB": 0,
+                "bracket": "winners",
+                "coinToss": {
+                  "headsSide": "b",
+                  "result": "tails",
+                  "serveSide": "a",
+                  "flippedAt": 1796867753026
+                },
+                "table": 1,
+                "timerStartAt": 1796867783038,
+                "games": [
+                  {
+                    "scoreA": 5,
+                    "scoreB": 4
+                  },
+                  {
+                    "scoreA": 5,
+                    "scoreB": 2
+                  }
+                ],
+                "seriesA": 2,
+                "seriesB": 0,
+                "status": "done",
+                "timerEndedAt": 1796868859919
+              },
+              {
+                "id": "mxgwnznml2b77l",
+                "a": {
+                  "seed": 2,
+                  "entity": {
+                    "id": "mxgwnznj8r6uul",
+                    "name": "Cayden Garrand + Joe Burnett",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nxl7zmqfnkf",
+                      "mxgs6zelkjbkme"
+                    ],
+                    "seed": 2
+                  },
+                  "score": null
+                },
+                "b": {
+                  "seed": null,
+                  "entity": null,
+                  "score": null
+                },
+                "winner": "a",
+                "loser": "b",
+                "scoreA": 0,
+                "scoreB": 0,
+                "bracket": "winners",
+                "status": "done"
+              },
+              {
+                "id": "mxgwnznmx1s052",
+                "a": {
+                  "seed": 3,
+                  "entity": {
+                    "id": "mxgwnznj0qu02r",
+                    "name": "Mark Drollette + Luke Bolton",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nwn4xmpohds",
+                      "mt0nxv9u55yuou"
+                    ],
+                    "seed": 3
+                  },
+                  "score": null
+                },
+                "b": {
+                  "seed": 6,
+                  "entity": {
+                    "id": "mxgwnznje1esyo",
+                    "name": "Jared Ashline + Jake Kearney",
+                    "type": "team",
+                    "playerIds": [
+                      "mtam67ye1sz0lm",
+                      "mxgs7bmuzm0a02"
+                    ],
+                    "seed": 6
+                  },
+                  "score": null
+                },
+                "winner": "a",
+                "loser": "b",
+                "scoreA": 2,
+                "scoreB": 0,
+                "bracket": "winners",
+                "coinToss": {
+                  "headsSide": "b",
+                  "result": "tails",
+                  "serveSide": "a",
+                  "flippedAt": 1796867753026
+                },
+                "table": 2,
+                "timerStartAt": 1796867783038,
+                "games": [
+                  {
+                    "scoreA": 5,
+                    "scoreB": 3
+                  },
+                  {
+                    "scoreA": 5,
+                    "scoreB": 4
+                  }
+                ],
+                "seriesA": 2,
+                "seriesB": 0,
+                "status": "done",
+                "timerEndedAt": 1796868880917
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "name": "Winners SF",
+            "matches": [
+              {
+                "id": "mxgwnznmf7klds",
+                "a": {
+                  "seed": 1,
+                  "entity": {
+                    "id": "mxgwnznjfqaqvy",
+                    "name": "John Friedrich + Kayden Dupee",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0ny0jxioo10e",
+                      "mt0nxqh1l4i29f"
+                    ],
+                    "seed": 1
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznl4i94bn",
+                  "fromLoser": false
+                },
+                "b": {
+                  "seed": 4,
+                  "entity": {
+                    "id": "mxgwnznjjwjtmn",
+                    "name": "Todd Theofrastou + Rich Burnett",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nwvyixcpl7a",
+                      "mwwubqllweemr3"
+                    ],
+                    "seed": 4
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznly6c369",
+                  "fromLoser": false
+                },
+                "winner": "a",
+                "loser": "b",
+                "scoreA": 2,
+                "scoreB": 0,
+                "bracket": "winners",
+                "coinToss": {
+                  "headsSide": "b",
+                  "result": "heads",
+                  "serveSide": "b",
+                  "flippedAt": 1796868859921
+                },
+                "table": 1,
+                "timerStartAt": 1796868889926,
+                "games": [
+                  {
+                    "scoreA": 5,
+                    "scoreB": 4
+                  },
+                  {
+                    "scoreA": 5,
+                    "scoreB": 0
+                  }
+                ],
+                "seriesA": 2,
+                "seriesB": 0,
+                "status": "done",
+                "timerEndedAt": 1796869450891
+              },
+              {
+                "id": "mxgwnznmj1997o",
+                "a": {
+                  "seed": 2,
+                  "entity": {
+                    "id": "mxgwnznj8r6uul",
+                    "name": "Cayden Garrand + Joe Burnett",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nxl7zmqfnkf",
+                      "mxgs6zelkjbkme"
+                    ],
+                    "seed": 2
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznml2b77l",
+                  "fromLoser": false
+                },
+                "b": {
+                  "seed": 3,
+                  "entity": {
+                    "id": "mxgwnznj0qu02r",
+                    "name": "Mark Drollette + Luke Bolton",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nwn4xmpohds",
+                      "mt0nxv9u55yuou"
+                    ],
+                    "seed": 3
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznmx1s052",
+                  "fromLoser": false
+                },
+                "winner": "b",
+                "loser": "a",
+                "scoreA": 0,
+                "scoreB": 2,
+                "bracket": "winners",
+                "coinToss": {
+                  "headsSide": "a",
+                  "result": "heads",
+                  "serveSide": "a",
+                  "flippedAt": 1796868880917
+                },
+                "table": 3,
+                "timerStartAt": 1796868910918,
+                "games": [
+                  {
+                    "scoreA": 4,
+                    "scoreB": 5
+                  },
+                  {
+                    "scoreA": 3,
+                    "scoreB": 5
+                  }
+                ],
+                "seriesA": 0,
+                "seriesB": 2,
+                "status": "done",
+                "timerEndedAt": 1796869502761
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "name": "Winners Final",
+            "matches": [
+              {
+                "id": "mxgwnznmprwgfi",
+                "a": {
+                  "seed": 1,
+                  "entity": {
+                    "id": "mxgwnznjfqaqvy",
+                    "name": "John Friedrich + Kayden Dupee",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0ny0jxioo10e",
+                      "mt0nxqh1l4i29f"
+                    ],
+                    "seed": 1
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznmf7klds",
+                  "fromLoser": false
+                },
+                "b": {
+                  "seed": 3,
+                  "entity": {
+                    "id": "mxgwnznj0qu02r",
+                    "name": "Mark Drollette + Luke Bolton",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nwn4xmpohds",
+                      "mt0nxv9u55yuou"
+                    ],
+                    "seed": 3
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznmj1997o",
+                  "fromLoser": false
+                },
+                "winner": "a",
+                "loser": "b",
+                "scoreA": 2,
+                "scoreB": 0,
+                "bracket": "winners",
+                "coinToss": {
+                  "headsSide": "a",
+                  "result": "tails",
+                  "serveSide": "b",
+                  "flippedAt": 1796869502761
+                },
+                "table": 2,
+                "timerStartAt": 1796869532762,
+                "games": [
+                  {
+                    "scoreA": 5,
+                    "scoreB": 4
+                  },
+                  {
+                    "scoreA": 5,
+                    "scoreB": 4
+                  }
+                ],
+                "seriesA": 2,
+                "seriesB": 0,
+                "status": "done",
+                "timerEndedAt": 1796870217968
+              }
+            ]
+          }
+        ],
+        "losersRounds": [
+          {
+            "number": 1,
+            "name": "Losers R1",
+            "matches": [
+              {
+                "id": "mxgwnznmz380n4",
+                "a": {
+                  "seed": 5,
+                  "entity": {
+                    "id": "mxgwnznjxpa1qz",
+                    "name": "Nick Burnett + Travis Watts",
+                    "type": "team",
+                    "playerIds": [
+                      "mwwucua4u4kmf9",
+                      "mt0nxay02r25zq"
+                    ],
+                    "seed": 5
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznly6c369",
+                  "fromLoser": true
+                },
+                "b": {
+                  "seed": 6,
+                  "entity": {
+                    "id": "mxgwnznje1esyo",
+                    "name": "Jared Ashline + Jake Kearney",
+                    "type": "team",
+                    "playerIds": [
+                      "mtam67ye1sz0lm",
+                      "mxgs7bmuzm0a02"
+                    ],
+                    "seed": 6
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznmx1s052",
+                  "fromLoser": true
+                },
+                "winner": "a",
+                "loser": "b",
+                "scoreA": 2,
+                "scoreB": 0,
+                "bracket": "losers",
+                "coinToss": {
+                  "headsSide": "b",
+                  "result": "heads",
+                  "serveSide": "b",
+                  "flippedAt": 1796868880917
+                },
+                "table": 2,
+                "timerStartAt": 1796868910918,
+                "games": [
+                  {
+                    "scoreA": 5,
+                    "scoreB": 4
+                  },
+                  {
+                    "scoreA": 5,
+                    "scoreB": 1
+                  }
+                ],
+                "seriesA": 2,
+                "seriesB": 0,
+                "status": "done",
+                "timerEndedAt": 1796869474891
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "name": "Losers R2",
+            "matches": [
+              {
+                "id": "mxgwnznm6y5mg3",
+                "a": {
+                  "seed": 5,
+                  "entity": {
+                    "id": "mxgwnznjxpa1qz",
+                    "name": "Nick Burnett + Travis Watts",
+                    "type": "team",
+                    "playerIds": [
+                      "mwwucua4u4kmf9",
+                      "mt0nxay02r25zq"
+                    ],
+                    "seed": 5
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznmz380n4",
+                  "fromLoser": false
+                },
+                "b": {
+                  "seed": 4,
+                  "entity": {
+                    "id": "mxgwnznjjwjtmn",
+                    "name": "Todd Theofrastou + Rich Burnett",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nwvyixcpl7a",
+                      "mwwubqllweemr3"
+                    ],
+                    "seed": 4
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznmf7klds",
+                  "fromLoser": true
+                },
+                "winner": "b",
+                "loser": "a",
+                "scoreA": 0,
+                "scoreB": 2,
+                "bracket": "losers",
+                "coinToss": {
+                  "headsSide": "b",
+                  "result": "heads",
+                  "serveSide": "b",
+                  "flippedAt": 1796869474892
+                },
+                "table": 1,
+                "timerStartAt": 1796869504892,
+                "games": [
+                  {
+                    "scoreA": 4,
+                    "scoreB": 5
+                  },
+                  {
+                    "scoreA": 2,
+                    "scoreB": 5
+                  }
+                ],
+                "seriesA": 0,
+                "seriesB": 2,
+                "status": "done",
+                "timerEndedAt": 1796870510916
+              },
+              {
+                "id": "mxgwnznmci9l6y",
+                "a": {
+                  "seed": 2,
+                  "entity": {
+                    "id": "mxgwnznj8r6uul",
+                    "name": "Cayden Garrand + Joe Burnett",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nxl7zmqfnkf",
+                      "mxgs6zelkjbkme"
+                    ],
+                    "seed": 2
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznmj1997o",
+                  "fromLoser": true
+                },
+                "b": {
+                  "seed": null,
+                  "entity": null,
+                  "score": null
+                },
+                "winner": "a",
+                "loser": "b",
+                "scoreA": 0,
+                "scoreB": 0,
+                "bracket": "losers",
+                "status": "done"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "name": "Losers R3",
+            "matches": [
+              {
+                "id": "mxgwnznnbhrrcq",
+                "a": {
+                  "seed": 4,
+                  "entity": {
+                    "id": "mxgwnznjjwjtmn",
+                    "name": "Todd Theofrastou + Rich Burnett",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nwvyixcpl7a",
+                      "mwwubqllweemr3"
+                    ],
+                    "seed": 4
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznm6y5mg3",
+                  "fromLoser": false
+                },
+                "b": {
+                  "seed": 2,
+                  "entity": {
+                    "id": "mxgwnznj8r6uul",
+                    "name": "Cayden Garrand + Joe Burnett",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nxl7zmqfnkf",
+                      "mxgs6zelkjbkme"
+                    ],
+                    "seed": 2
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznmci9l6y",
+                  "fromLoser": false
+                },
+                "winner": "a",
+                "loser": "b",
+                "scoreA": 2,
+                "scoreB": 1,
+                "bracket": "losers",
+                "coinToss": {
+                  "headsSide": "a",
+                  "result": "tails",
+                  "serveSide": "b",
+                  "flippedAt": 1796870510917
+                },
+                "table": 1,
+                "timerStartAt": 1796870540918,
+                "games": [
+                  {
+                    "scoreA": 5,
+                    "scoreB": 2
+                  },
+                  {
+                    "scoreA": 4,
+                    "scoreB": 5
+                  },
+                  {
+                    "scoreA": 5,
+                    "scoreB": 4
+                  }
+                ],
+                "seriesA": 2,
+                "seriesB": 1,
+                "status": "done",
+                "timerEndedAt": 1796871788237
+              }
+            ]
+          },
+          {
+            "number": 4,
+            "name": "Losers Final",
+            "matches": [
+              {
+                "id": "mxgwnznngp4js5",
+                "a": {
+                  "seed": 4,
+                  "entity": {
+                    "id": "mxgwnznjjwjtmn",
+                    "name": "Todd Theofrastou + Rich Burnett",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nwvyixcpl7a",
+                      "mwwubqllweemr3"
+                    ],
+                    "seed": 4
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznnbhrrcq",
+                  "fromLoser": false
+                },
+                "b": {
+                  "seed": 3,
+                  "entity": {
+                    "id": "mxgwnznj0qu02r",
+                    "name": "Mark Drollette + Luke Bolton",
+                    "type": "team",
+                    "playerIds": [
+                      "mt0nwn4xmpohds",
+                      "mt0nxv9u55yuou"
+                    ],
+                    "seed": 3
+                  },
+                  "score": null,
+                  "fromMatch": "mxgwnznmprwgfi",
+                  "fromLoser": true
+                },
+                "winner": "b",
+                "loser": "a",
+                "scoreA": 0,
+                "scoreB": 2,
+                "bracket": "losers",
+                "coinToss": {
+                  "headsSide": "b",
+                  "result": "heads",
+                  "serveSide": "b",
+                  "flippedAt": 1796871788237
+                },
+                "table": 1,
+                "timerStartAt": 1796871818238,
+                "games": [
+                  {
+                    "scoreA": 2,
+                    "scoreB": 5
+                  },
+                  {
+                    "scoreA": 2,
+                    "scoreB": 5
+                  }
+                ],
+                "seriesA": 0,
+                "seriesB": 2,
+                "status": "done",
+                "timerEndedAt": 1796872475084
+              }
+            ]
+          }
+        ],
+        "grandFinal": {
+          "id": "mxgwnznn5ht5c7",
+          "a": {
+            "seed": 1,
+            "entity": {
+              "id": "mxgwnznjfqaqvy",
+              "name": "John Friedrich + Kayden Dupee",
+              "type": "team",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mt0nxqh1l4i29f"
+              ],
+              "seed": 1
+            },
+            "score": null,
+            "fromMatch": "mxgwnznmprwgfi",
+            "fromLoser": false
+          },
+          "b": {
+            "seed": 3,
+            "entity": {
+              "id": "mxgwnznj0qu02r",
+              "name": "Mark Drollette + Luke Bolton",
+              "type": "team",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mt0nxv9u55yuou"
+              ],
+              "seed": 3
+            },
+            "score": null,
+            "fromMatch": "mxgwnznngp4js5",
+            "fromLoser": false
+          },
+          "winner": "b",
+          "loser": "a",
+          "scoreA": 0,
+          "scoreB": 2,
+          "bracket": "gf",
+          "isGrandFinal": true,
+          "coinToss": {
+            "headsSide": "a",
+            "result": "heads",
+            "serveSide": "a",
+            "flippedAt": 1796872475084
+          },
+          "table": 1,
+          "timerStartAt": 1796872505089,
+          "games": [
+            {
+              "scoreA": 3,
+              "scoreB": 5
+            },
+            {
+              "scoreA": 4,
+              "scoreB": 5
+            }
+          ],
+          "seriesA": 0,
+          "seriesB": 2,
+          "status": "done",
+          "timerEndedAt": 1796873081868
+        },
+        "grandFinal2": {
+          "id": "mxgwnznncaii9k",
+          "a": {
+            "entity": {
+              "id": "mxgwnznj0qu02r",
+              "name": "Mark Drollette + Luke Bolton",
+              "type": "team",
+              "playerIds": [
+                "mt0nwn4xmpohds",
+                "mt0nxv9u55yuou"
+              ],
+              "seed": 3
+            },
+            "fromMatch": null,
+            "fromLoser": false
+          },
+          "b": {
+            "entity": {
+              "id": "mxgwnznjfqaqvy",
+              "name": "John Friedrich + Kayden Dupee",
+              "type": "team",
+              "playerIds": [
+                "mt0ny0jxioo10e",
+                "mt0nxqh1l4i29f"
+              ],
+              "seed": 1
+            },
+            "fromMatch": null,
+            "fromLoser": false
+          },
+          "winner": "a",
+          "loser": "b",
+          "scoreA": 2,
+          "scoreB": 1,
+          "bracket": "gf2",
+          "isGrandFinal": true,
+          "isReset": true,
+          "coinToss": {
+            "headsSide": "b",
+            "result": "tails",
+            "serveSide": "a",
+            "flippedAt": 1796873081869
+          },
+          "table": 1,
+          "timerStartAt": 1796873111872,
+          "games": [
+            {
+              "scoreA": 5,
+              "scoreB": 3
+            },
+            {
+              "scoreA": 4,
+              "scoreB": 5
+            },
+            {
+              "scoreA": 8,
+              "scoreB": 6
+            }
+          ],
+          "seriesA": 2,
+          "seriesB": 1,
+          "status": "done",
+          "timerEndedAt": 1796874415959
+        },
+        "bronze": null,
+        "placements": {
+          "first": {
+            "id": "mxgwnznj0qu02r",
+            "name": "Mark Drollette + Luke Bolton",
+            "type": "team",
+            "playerIds": [
+              "mt0nwn4xmpohds",
+              "mt0nxv9u55yuou"
+            ],
+            "seed": 3
+          },
+          "second": {
+            "id": "mxgwnznjfqaqvy",
+            "name": "John Friedrich + Kayden Dupee",
+            "type": "team",
+            "playerIds": [
+              "mt0ny0jxioo10e",
+              "mt0nxqh1l4i29f"
+            ],
+            "seed": 1
+          },
+          "third": {
+            "id": "mxgwnznjjwjtmn",
+            "name": "Todd Theofrastou + Rich Burnett",
+            "type": "team",
+            "playerIds": [
+              "mt0nwvyixcpl7a",
+              "mwwubqllweemr3"
+            ],
+            "seed": 4
+          }
+        },
+        "gfResetRequired": true,
+        "gfResetActive": true,
+        "tieredDraw": true,
+        "tieredPairs": [
+          "#1+#7",
+          "#2+#8",
+          "#3+#9",
+          "#4+#10",
+          "#5+#11",
+          "#6+#12"
+        ],
+        "bonusPoolLocked": {
+          "bonusPool": 288,
+          "fieldSize": 12,
+          "fieldPoints": 28781,
+          "shares": [
+            144,
+            86,
+            58
+          ],
+          "mode": "50-30-20",
+          "lockedAt": 1796867753034
+        },
+        "expectedPlaceLocked": {
+          "mt0ny0jxioo10e": 1,
+          "mt0nxqh1l4i29f": 1,
+          "mt0nxl7zmqfnkf": 2,
+          "mxgs6zelkjbkme": 2,
+          "mt0nwn4xmpohds": 3,
+          "mt0nxv9u55yuou": 3,
+          "mt0nwvyixcpl7a": 4,
+          "mwwubqllweemr3": 4,
+          "mwwucua4u4kmf9": 5,
+          "mt0nxay02r25zq": 5,
+          "mtam67ye1sz0lm": 6,
+          "mxgs7bmuzm0a02": 6
+        },
+        "bestOf": 3
+      },
+      "createdAt": 1796853842606,
+      "status": "finished",
+      "currentSitOutIds": [],
+      "_lastPairingDebug": {
+        "mode": "heuristic",
+        "rematches": 5,
+        "consecutive": 0,
+        "pairs": [
+          {
+            "a": "Cayden Garrand",
+            "b": "Rich Burnett",
+            "prior": 2
+          },
+          {
+            "a": "Kayden Dupee",
+            "b": "Jared Ashline",
+            "prior": 2
+          },
+          {
+            "a": "Mark Drollette",
+            "b": "John Friedrich",
+            "prior": 2
+          },
+          {
+            "a": "Todd Theofrastou",
+            "b": "Jake Kearney",
+            "prior": 2
+          },
+          {
+            "a": "Travis Watts",
+            "b": "Luke Bolton",
+            "prior": 4
+          },
+          {
+            "a": "Nick Burnett",
+            "b": "Joe Burnett",
+            "prior": 0
+          }
+        ],
+        "sitCounts": {
+          "mt0ny0jxioo10e": 2,
+          "mt0nxqh1l4i29f": 2,
+          "mt0nwn4xmpohds": 2,
+          "mt0nxl7zmqfnkf": 2,
+          "mtam67ye1sz0lm": 2,
+          "mt0nxv9u55yuou": 2,
+          "mt0nwvyixcpl7a": 2,
+          "mt0nxay02r25zq": 2,
+          "muymreikh04m7v": 1,
+          "mt0oabvkv4ftoq": 2,
+          "mxgs6zelkjbkme": 2,
+          "mxgs7bmuzm0a02": 2,
+          "mwwucua4u4kmf9": 2,
+          "mwwubqllweemr3": 1
+        },
+        "at": 1796867298950
+      },
+      "_fairnessSummary": "Partners: 5 repeats · 0 consecutive",
+      "sitOutQueue": [
+        "mwwubqllweemr3",
+        "mt0nxl7zmqfnkf",
+        "mtam67ye1sz0lm",
+        "mt0nxqh1l4i29f",
+        "mt0nxv9u55yuou",
+        "mt0nwn4xmpohds",
+        "mt0nwvyixcpl7a",
+        "mt0nxay02r25zq",
+        "mt0ny0jxioo10e",
+        "mt0oabvkv4ftoq",
+        "mxgs7bmuzm0a02",
+        "mxgs6zelkjbkme",
+        "mwwucua4u4kmf9"
+      ],
+      "_sitRingKey": "mt0nwn4xmpohds|mt0nwvyixcpl7a|mt0nxay02r25zq|mt0nxl7zmqfnkf|mt0nxqh1l4i29f|mt0nxv9u55yuou|mt0ny0jxioo10e|mt0oabvkv4ftoq|mtam67ye1sz0lm|mwwubqllweemr3|mwwucua4u4kmf9|mxgs6zelkjbkme|mxgs7bmuzm0a02",
+      "playoffTeams": [
+        {
+          "id": "mxgwnznjfqaqvy",
+          "playerIds": [
+            "mt0ny0jxioo10e",
+            "mt0nxqh1l4i29f"
+          ],
+          "name": "John Friedrich + Kayden Dupee",
+          "seed": 1,
+          "tieredFrom": {
+            "top": "mt0ny0jxioo10e",
+            "bottom": "mt0nxqh1l4i29f",
+            "ranks": [
+              1,
+              7
+            ]
+          }
+        },
+        {
+          "id": "mxgwnznj8r6uul",
+          "playerIds": [
+            "mt0nxl7zmqfnkf",
+            "mxgs6zelkjbkme"
+          ],
+          "name": "Cayden Garrand + Joe Burnett",
+          "seed": 2,
+          "tieredFrom": {
+            "top": "mt0nxl7zmqfnkf",
+            "bottom": "mxgs6zelkjbkme",
+            "ranks": [
+              2,
+              8
+            ]
+          }
+        },
+        {
+          "id": "mxgwnznj0qu02r",
+          "playerIds": [
+            "mt0nwn4xmpohds",
+            "mt0nxv9u55yuou"
+          ],
+          "name": "Mark Drollette + Luke Bolton",
+          "seed": 3,
+          "tieredFrom": {
+            "top": "mt0nwn4xmpohds",
+            "bottom": "mt0nxv9u55yuou",
+            "ranks": [
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "id": "mxgwnznjjwjtmn",
+          "playerIds": [
+            "mt0nwvyixcpl7a",
+            "mwwubqllweemr3"
+          ],
+          "name": "Todd Theofrastou + Rich Burnett",
+          "seed": 4,
+          "tieredFrom": {
+            "top": "mt0nwvyixcpl7a",
+            "bottom": "mwwubqllweemr3",
+            "ranks": [
+              4,
+              10
+            ]
+          }
+        },
+        {
+          "id": "mxgwnznjxpa1qz",
+          "playerIds": [
+            "mwwucua4u4kmf9",
+            "mt0nxay02r25zq"
+          ],
+          "name": "Nick Burnett + Travis Watts",
+          "seed": 5,
+          "tieredFrom": {
+            "top": "mwwucua4u4kmf9",
+            "bottom": "mt0nxay02r25zq",
+            "ranks": [
+              5,
+              11
+            ]
+          }
+        },
+        {
+          "id": "mxgwnznje1esyo",
+          "playerIds": [
+            "mtam67ye1sz0lm",
+            "mxgs7bmuzm0a02"
+          ],
+          "name": "Jared Ashline + Jake Kearney",
+          "seed": 6,
+          "tieredFrom": {
+            "top": "mtam67ye1sz0lm",
+            "bottom": "mxgs7bmuzm0a02",
+            "ranks": [
+              6,
+              12
+            ]
+          }
+        }
+      ],
+      "bonusPoolLocked": {
+        "fieldIds": [
+          "mt0ny0jxioo10e",
+          "mt0nxqh1l4i29f",
+          "mt0nxl7zmqfnkf",
+          "mxgs6zelkjbkme",
+          "mt0nwn4xmpohds",
+          "mt0nxv9u55yuou",
+          "mt0nwvyixcpl7a",
+          "mwwubqllweemr3",
+          "mwwucua4u4kmf9",
+          "mt0nxay02r25zq",
+          "mtam67ye1sz0lm",
+          "mxgs7bmuzm0a02"
+        ],
+        "fieldSize": 12,
+        "fieldPoints": 28781,
+        "bonusPool": 288,
+        "shares": [
+          144,
+          86,
+          58
+        ],
+        "fr": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "mode": "50-30-20",
+        "lockedAt": 1796867753034
+      },
+      "expectedPlaceLocked": {
+        "mt0ny0jxioo10e": 1,
+        "mt0nxqh1l4i29f": 1,
+        "mt0nxl7zmqfnkf": 2,
+        "mxgs6zelkjbkme": 2,
+        "mt0nwn4xmpohds": 3,
+        "mt0nxv9u55yuou": 3,
+        "mt0nwvyixcpl7a": 4,
+        "mwwubqllweemr3": 4,
+        "mwwucua4u4kmf9": 5,
+        "mt0nxay02r25zq": 5,
+        "mtam67ye1sz0lm": 6,
+        "mxgs7bmuzm0a02": 6
+      },
+      "placements": {
+        "first": {
+          "id": "mxgwnznj0qu02r",
+          "name": "Mark Drollette + Luke Bolton",
+          "type": "team",
+          "playerIds": [
+            "mt0nwn4xmpohds",
+            "mt0nxv9u55yuou"
+          ],
+          "seed": 3
+        },
+        "second": {
+          "id": "mxgwnznjfqaqvy",
+          "name": "John Friedrich + Kayden Dupee",
+          "type": "team",
+          "playerIds": [
+            "mt0ny0jxioo10e",
+            "mt0nxqh1l4i29f"
+          ],
+          "seed": 1
+        },
+        "third": {
+          "id": "mxgwnznjjwjtmn",
+          "name": "Todd Theofrastou + Rich Burnett",
+          "type": "team",
+          "playerIds": [
+            "mt0nwvyixcpl7a",
+            "mwwubqllweemr3"
+          ],
+          "seed": 4
+        }
+      },
+      "rankingDiscipline": "doubles",
+      "rankingDeltaDetail": {
+        "mt0nwn4xmpohds": {
+          "place": 1,
+          "expected": 3,
+          "seedDelta": 16,
+          "bonus": 144,
+          "total": 160
+        },
+        "mt0nxv9u55yuou": {
+          "place": 1,
+          "expected": 3,
+          "seedDelta": 16,
+          "bonus": 144,
+          "total": 160
+        },
+        "mt0ny0jxioo10e": {
+          "place": 2,
+          "expected": 1,
+          "seedDelta": -8,
+          "bonus": 86,
+          "total": 78
+        },
+        "mt0nxqh1l4i29f": {
+          "place": 2,
+          "expected": 1,
+          "seedDelta": -8,
+          "bonus": 86,
+          "total": 78
+        },
+        "mt0nwvyixcpl7a": {
+          "place": 3,
+          "expected": 4,
+          "seedDelta": 0,
+          "bonus": 58,
+          "total": 58
+        },
+        "mwwubqllweemr3": {
+          "place": 3,
+          "expected": 4,
+          "seedDelta": 0,
+          "bonus": 58,
+          "total": 58
+        },
+        "mt0nxl7zmqfnkf": {
+          "place": 4,
+          "expected": 2,
+          "seedDelta": -8,
+          "bonus": 0,
+          "total": -8
+        },
+        "mxgs6zelkjbkme": {
+          "place": 4,
+          "expected": 2,
+          "seedDelta": -8,
+          "bonus": 0,
+          "total": -8
+        },
+        "mt0nxay02r25zq": {
+          "place": 5,
+          "expected": 5,
+          "seedDelta": 0,
+          "bonus": 0,
+          "total": 0
+        },
+        "mwwucua4u4kmf9": {
+          "place": 5,
+          "expected": 5,
+          "seedDelta": 0,
+          "bonus": 0,
+          "total": 0
+        },
+        "mtam67ye1sz0lm": {
+          "place": 6,
+          "expected": 6,
+          "seedDelta": 0,
+          "bonus": 0,
+          "total": 0
+        },
+        "mxgs7bmuzm0a02": {
+          "place": 6,
+          "expected": 6,
+          "seedDelta": 0,
+          "bonus": 0,
+          "total": 0
+        }
+      },
+      "rankingBonusShare": [
+        144,
+        86,
+        58
+      ],
+      "rankingBonusPool": 288,
+      "rankingApplied": true,
+      "rankingAppliedAt": 1796874416030,
+      "rankingDeltas": {
+        "mt0nwn4xmpohds": 160,
+        "mt0nxv9u55yuou": 160,
+        "mt0ny0jxioo10e": 78,
+        "mt0nxqh1l4i29f": 78,
+        "mt0nwvyixcpl7a": 58,
+        "mwwubqllweemr3": 58,
+        "mt0nxl7zmqfnkf": -8,
+        "mxgs6zelkjbkme": -8,
+        "mt0nxay02r25zq": 0,
+        "mwwucua4u4kmf9": 0,
+        "mtam67ye1sz0lm": 0,
+        "mxgs7bmuzm0a02": 0
+      }
+    },
     {
       "id": "mx6q9q7zuht2sp",
       "name": "12/2/26",
