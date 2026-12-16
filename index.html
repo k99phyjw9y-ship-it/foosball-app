@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.65 | 2026-12-08 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.66 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.65" />
+  <meta name="lcfc-build" content="7.66" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.65 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.66 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2137,6 +2137,30 @@
       #score-modal .sm-panel, #score-modal .sm-score.score-pulse { animation: none; }
     }
   </style>
+
+  <style id="lcfc-match-card-split-v766">
+    /* v7.66 · Universal split matchup cards. Team colors mirror the score-entry modal. */
+    .lcfc-match-card { --mc-a:#0369a1; --mc-b:#b45309; --mc-a-soft:#e0f2fe; --mc-b-soft:#ffedd5; --mc-a-border:#7dd3fc; --mc-b-border:#fdba74; }
+    html[data-mode="dark"] .lcfc-match-card { --mc-a:#38bdf8; --mc-b:#fb923c; --mc-a-soft:rgb(14 165 233 / .12); --mc-b-soft:rgb(249 115 22 / .12); --mc-a-border:rgb(56 189 248 / .4); --mc-b-border:rgb(251 146 60 / .4); }
+    .lcfc-match-card .mc-teams { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:.65rem; align-items:stretch; }
+    .lcfc-match-card .mc-team { min-width:0; display:flex; flex-direction:column; justify-content:center; gap:.4rem; padding:.9rem .8rem; border:1px solid var(--border-strong); border-radius:1rem; background:var(--raised); text-align:center; }
+    .lcfc-match-card .mc-team-a { border-color:var(--mc-a-border); background:var(--mc-a-soft); }
+    .lcfc-match-card .mc-team-b { border-color:var(--mc-b-border); background:var(--mc-b-soft); }
+    .lcfc-match-card .mc-team-label { font-size:.65rem; line-height:1; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    .lcfc-match-card .mc-team-a .mc-team-label, .lcfc-match-card .mc-team-a .mc-team-score { color:var(--mc-a); }
+    .lcfc-match-card .mc-team-b .mc-team-label, .lcfc-match-card .mc-team-b .mc-team-score { color:var(--mc-b); }
+    .lcfc-match-card .mc-team-name { min-width:0; font-size:.9rem; line-height:1.35; font-weight:650; overflow-wrap:anywhere; }
+    .lcfc-match-card .mc-team-name > * { max-width:100%; }
+    .lcfc-match-card .mc-team-score { font-size:1.7rem; line-height:1; font-weight:850; font-variant-numeric:tabular-nums; }
+    .lcfc-match-card .mc-vs { align-self:center; color:var(--text-muted); font-size:.65rem; font-weight:800; letter-spacing:.08em; }
+    .lcfc-match-card .mc-serve { align-self:center; display:inline-flex; align-items:center; gap:.25rem; padding:.2rem .55rem; border-radius:999px; background:var(--raised); color:var(--text); font-size:.65rem; font-weight:750; }
+    .lcfc-match-card .mc-serve-dot { width:.4rem; height:.4rem; border-radius:50%; background:currentColor; }
+    .lcfc-match-card .mc-actions-primary { min-height:2.8rem; border-radius:.9rem; background:#0f766e; color:#fff; border:1px solid #0f766e; font-weight:800; letter-spacing:.01em; }
+    .lcfc-match-card .mc-actions-primary:hover { background:#115e59; }
+    html[data-mode="dark"] .lcfc-match-card .mc-actions-primary { background:#0f766e; border-color:#2dd4bf; }
+    .lcfc-match-card .coin-toss-wrap { border-top-color:var(--border) !important; padding-top:.65rem; }
+    @media(max-width:520px) { .lcfc-match-card .mc-teams { grid-template-columns:minmax(0,1fr); gap:.45rem; } .lcfc-match-card .mc-vs { line-height:1; } .lcfc-match-card .mc-team { padding:.7rem .65rem; } .lcfc-match-card .mc-team-name { font-size:.88rem; } }
+  </style>
 </head>
 <body class="text-slate-800 antialiased">
   <!-- Toast container -->
@@ -2260,7 +2284,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.65</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.66</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3242,10 +3266,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.65';
-    const APP_UPDATED = '2026-12-08';
+    const APP_VERSION = '7.66';
+    const APP_UPDATED = '2026-12-16';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16783;
+    const APP_LINES = 16824;
 
     let state = {
       players: [],
@@ -9034,19 +9058,28 @@ function buildTieredPlayoffTeams(t, standings) {
                   <button onclick="deleteMatch(${round.number}, '${m.id}')" class="text-[11px] font-semibold text-red-500 hover:text-red-700 px-1.5 py-0.5 rounded hover:bg-red-50 transition" title="Delete match">Delete</button>
                 </div>
               </div>
-              <div class="flex items-center justify-between gap-3">
-                <div class="flex-1 text-right text-sm min-w-0">${formatSideNameHtml(m.entityA, (!done && m.crossConflict) ? m.crossConflictPlayerIds : null, winnerA ? 'text-emerald-700 font-semibold' : '')}</div>
-                <div class="px-3 py-1.5 rounded-xl font-mono text-base min-w-[72px] text-center ${done ? 'bg-slate-100 text-slate-900' : 'bg-slate-50 text-slate-400'}">${scoreText}</div>
-                <div class="flex-1 text-sm min-w-0">${formatSideNameHtml(m.entityB, (!done && m.crossConflict) ? m.crossConflictPlayerIds : null, winnerB ? 'text-emerald-700 font-semibold' : '')}</div>
+              <div class="lcfc-match-card">
+                <div class="mc-teams">
+                  <div class="mc-team mc-team-a">
+                    <div class="mc-team-label">Team A</div>
+                    <div class="mc-team-name">${formatSideNameHtml(m.entityA, (!done && m.crossConflict) ? m.crossConflictPlayerIds : null, winnerA ? 'text-emerald-700 font-semibold' : '')}</div>
+                    ${m.coinToss?.serveSide === 'a' ? '<span class="mc-serve"><i class="mc-serve-dot"></i> Serving</span>' : ''}
+                  </div>
+                  <div class="mc-vs">VS</div>
+                  <div class="mc-team mc-team-b">
+                    <div class="mc-team-label">Team B</div>
+                    <div class="mc-team-name">${formatSideNameHtml(m.entityB, (!done && m.crossConflict) ? m.crossConflictPlayerIds : null, winnerB ? 'text-emerald-700 font-semibold' : '')}</div>
+                    ${m.coinToss?.serveSide === 'b' ? '<span class="mc-serve"><i class="mc-serve-dot"></i> Serving</span>' : ''}
+                  </div>
+                </div>
+                ${done ? `<div class="text-center mt-2 text-sm font-extrabold font-mono text-slate-600">Final · ${scoreText}</div>` : ''}
               </div>
               ${!done ? formatProjectionBadge(m.entityA, m.entityB) : ''}
               ${(bestOf > 1 && games.length) ? `<div class="mt-1.5 text-center text-[10px] text-slate-500">${games.map((g,i)=>`G${i+1} ${g.scoreA}–${g.scoreB}`).join(' · ')}${!done ? ' · in progress' : ''}</div>` : ''}
               ${!done ? coinTossCompactHtml(m, false, `flipRankingMatchCoin(${round.number},'${m.id}')`) : (m.coinToss && m.coinToss.serveSide ? `<div class="mt-2 text-center text-[11px] font-semibold text-indigo-700">Served: ${escapeHtml(coinSideLabel(m, m.coinToss.serveSide, false))}</div>` : '')}
               <div class="mt-3 flex gap-2">
                 ${!done ? `
-                <button onclick="openScoreModal('${round.number}','${m.id}')" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
-                  Enter Score
-                </button>
+                <button onclick="openScoreModal('${round.number}','${m.id}')" class="mc-actions-primary flex-1 py-2.5 text-sm transition">Enter Score</button>
               ` : `
                 <button onclick="openScoreModal('${round.number}','${m.id}')" class="flex-1 py-1.5 text-xs text-slate-500 hover:text-slate-700 transition">Edit score</button>
               `}
@@ -10619,19 +10652,27 @@ function buildTieredPlayoffTeams(t, standings) {
       return `
         <div class="surface-card rounded-xl p-3 text-sm ${bandCls} ${m.winner ? 'opacity-90' : cardRing}">
           <div class="match-phase-sub phase-playoff">${escapeHtml(phaseSub)}</div>
-          <div class="flex justify-between items-center py-1 gap-2 min-w-0">
-            <span class="truncate min-w-0">${sideAHtml}</span>
-            ${m.winner === 'a' ? '<span class="text-[10px]">W</span>' : ''}
-          </div>
-          <div class="border-t border-slate-200 my-1"></div>
-          <div class="flex justify-between items-center py-1 gap-2 min-w-0">
-            <span class="truncate min-w-0">${sideBHtml}</span>
-            ${m.winner === 'b' ? '<span class="text-[10px]">W</span>' : ''}
+          <div class="lcfc-match-card">
+            <div class="mc-teams">
+              <div class="mc-team mc-team-a">
+                <div class="mc-team-label">Team A</div>
+                <div class="mc-team-name">${sideAHtml}</div>
+                ${m.coinToss?.serveSide === 'a' && !m.winner ? '<span class="mc-serve"><i class="mc-serve-dot"></i> Serving</span>' : ''}
+                ${m.winner === 'a' ? '<span class="mc-team-label">Winner</span>' : ''}
+              </div>
+              <div class="mc-vs">VS</div>
+              <div class="mc-team mc-team-b">
+                <div class="mc-team-label">Team B</div>
+                <div class="mc-team-name">${sideBHtml}</div>
+                ${m.coinToss?.serveSide === 'b' && !m.winner ? '<span class="mc-serve"><i class="mc-serve-dot"></i> Serving</span>' : ''}
+                ${m.winner === 'b' ? '<span class="mc-team-label">Winner</span>' : ''}
+              </div>
+            </div>
           </div>
           ${metaRow}
-          ${score ? `<div class="text-center text-xs text-slate-500 mt-1.5 font-mono">${score}</div>` : ''}
+          ${score ? `<div class="text-center text-sm font-extrabold text-slate-600 mt-2 font-mono">Final · ${score}</div>` : ''}
           ${canScore ? coinTossCompactHtml(m, true, `flipBracketMatchCoin('${m.id}')`) : (m.coinToss && m.coinToss.serveSide ? `<div class="mt-1.5 text-center text-[11px] font-semibold text-indigo-700">Served: ${escapeHtml(coinSideLabel(m, m.coinToss.serveSide, true))}</div>` : '')}
-          ${canScore ? `<button onclick="openPlayoffScore('${m.id}')" class="mt-2 w-full py-2 text-xs font-semibold rounded-lg border transition ${btn}">Enter score</button>` : ''}
+          ${canScore ? `<button onclick="openPlayoffScore('${m.id}')" class="mc-actions-primary mt-2 w-full py-2.5 text-xs transition">Enter score</button>` : ''}
           ${m.winner && hasBoth && !(m.scoreA === 0 && m.scoreB === 0) ? `
             <button onclick="openPlayoffScore('${m.id}')" class="mt-1.5 w-full py-1 text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition">Edit score</button>
             <button onclick="clearBracketMatch('${m.id}')" class="mt-0.5 w-full py-1 text-[11px] font-semibold text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition">Clear result</button>

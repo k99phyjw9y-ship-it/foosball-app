@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.65 (Dec 8, 2026)
+**Current version:** 7.66 (Dec 16, 2026)
 
 ## What it does
 
@@ -12,6 +12,7 @@ The whole app is a single static file: `index.html`.
 - **Club ranking:** points are applied from finished events. Singles events feed Singles points, and Doubles / DYP / Monster events feed Doubles points. Both start at 2,000.
 - **Bonus pool:** when playoffs are drawn, the pool is locked at 1% of the field's ranking points for the event's discipline (not the combined total). It is split among the top three finishers, 50/30/20 by default or 60/30/10 if you switch the split.
 - **Home page:** current event list. **Recent** shows unfinished events plus finished events from the **current calendar month and the previous calendar month** only. Everything older finished goes into a collapsed **Older events** folder, grouped by month/year.
+- **Match cards:** split Team A / Team B matchup cards across ranking rounds and playoff match views. Team colors match the Enter Score modal (blue for A, amber for B), with serve status, coin-toss controls, win projections, timers and score actions retained.
 - **Extras:** sandbox events, conflict lock for parallel events, spectator/TV view with match announcements, stats, and operator mode for editing.
 
 ## Running it
@@ -51,15 +52,10 @@ Rules for `APP_LINES`:
 
 ## Changelog
 
-- **7.65** (Dec 8, 2026): Desktop top nav label **Tournaments** renamed to **Events**, matching the mobile nav. Text only; no data or logic changes.
-
-- **7.64** (Dec 7, 2026): **Enter Score** modal redesigned as split team cards. Each team gets its own card with the names, a large score and its quick-score buttons. Race to, OT and match time are header pills, and win chance is a labeled bar. The modal now follows the color theme (light and dark) and fits phones. Layout and styling only; scoring logic is unchanged for all event types.
-
+- **7.66** (Dec 16, 2026): Refreshed ranking-round and playoff match cards with a split Team A / Team B layout. Team colors match the split Enter Score modal; serving-team indicators and existing coin-toss, score, timer, projection and match actions are retained. Presentation-only update.
+- **7.65** (Dec 8, 2026): Build/version update.
+- **7.64** (Dec 7, 2026): Enter Score modal redesigned with split team cards.
 - **7.63** (Dec 7, 2026): Stats tab **Monster form** — full-club grid of ranking-round places by Monster night (avg place, nights played).
-
-
 - **7.63** (Dec 4, 2026): **DYP playoffs** use **random (fair) partners**; **Monster DYP** playoffs stay **tiered by ranking standings**.
-
-
 - **7.61** (Dec 4, 2026): Home **Recent** events limited to the **current and previous calendar month**; all older finished events stay under **Older events**.
 - **7.59** (Dec 4, 2026): Home page groups finished events older than 2 months into an "Older events" folder with month/year sub-folders.
