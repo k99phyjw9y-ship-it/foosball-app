@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.68 (Dec 16, 2026)
+**Current version:** 7.67 (Dec 16, 2026)
 
 ## What it does
 
@@ -12,21 +12,50 @@ The whole app is a single static file: `index.html`.
 - **Club ranking:** points are applied from finished events. Singles events feed Singles points, and Doubles / DYP / Monster events feed Doubles points. Both start at 2,000.
 - **Bonus pool:** when playoffs are drawn, the pool is locked at 1% of the field's ranking points for the event's discipline (not the combined total). It is split among the top three finishers, 50/30/20 by default or 60/30/10 if you switch the split.
 - **Home page:** current event list. **Recent** shows unfinished events plus finished events from the **current calendar month and the previous calendar month** only. Everything older finished goes into a collapsed **Older events** folder, grouped by month/year.
-- **Match cards:** split matchup cards; **Enter Score** is a green pill; serve/coin row is a single compact line (Serve · team · H/T · Flip).
+- **Match cards:** split matchup cards without redundant Team A / Team B labels across ranking rounds and playoff match views. Team colors match the Enter Score modal (blue for A, amber for B), with serve status, coin-toss controls, win projections, timers and score actions retained.
 - **Extras:** sandbox events, conflict lock for parallel events, spectator/TV view with match announcements, stats, and operator mode for editing.
 
 ## Running it
 
 Open `index.html` in a browser, or host it as a static page (for example GitHub Pages). There is no build step.
 
+The page loads these from the internet, so it needs a connection:
+
+- Tailwind CSS (CDN)
+- Chart.js 4.4.1 (jsDelivr)
+- Google Fonts (Inter, DM Sans)
+
+## Data
+
+- Everything is saved in the browser's `localStorage` (main key: `foosmanager_v1`). Other `lcfc_*` keys hold UI settings such as operator mode, bonus split, folder open/closed state and TV options.
+- Use **Export all** to download a full backup as JSON, and **Import** to load one.
+- **Member snapshot:** members can load shared data from `data/latest.json` next to the app. To publish it, export a full backup and upload it as `data/latest.json` (for example in the GitHub Pages repo). The **Reload** button on the home page fetches it.
+
 ## Versioning
 
-Update all version stamps in `index.html` on every release: build comment, `lcfc-build` meta, title, `APP_VERSION`, `APP_UPDATED`, `APP_LINES`.
+**Every change gets a version bump.** Update all of the following in `index.html`:
+
+| What | Where |
+| --- | --- |
+| Build comment (version + date) | line 2 |
+| `lcfc-build` meta tag | head |
+| Page `<title>` | head |
+| Home version watermark fallback | `home-version-watermark` |
+| `APP_VERSION` | top of the main script |
+| `APP_UPDATED` | line after `APP_VERSION` |
+| `APP_LINES` (lines-of-code watermark) | near `APP_VERSION` |
+
+Rules for `APP_LINES`:
+
+- Set it to the file's real line count after all other edits.
+- The version also shows on the home page, in the browser tab title and in the page `data-lcfc-build` attribute. These are filled from `APP_VERSION` at load, so a stale value there means the deployed file or the browser cache is old.
 
 ## Changelog
 
-- **7.68** (Dec 16, 2026): Match cards — **Enter Score** is a green pill with white text; coin toss / serve block redesigned as one compact row (no tall H/T stack). Presentation only; flip and scoring logic unchanged.
-- **7.67** / **7.66** (Dec 16, 2026): Split team match cards aligned with Enter Score modal colors.
-- **7.65** (Dec 8, 2026): Desktop nav **Tournaments** → **Events**.
-- **7.64** (Dec 7, 2026): Enter Score modal split team cards.
-- **7.63** (Dec 7, 2026): Stats **Monster form** weekly places grid.
+- **7.66** (Dec 16, 2026): Refreshed ranking-round and playoff match cards with a split Team A / Team B layout. Team colors match the split Enter Score modal; serving-team indicators and existing coin-toss, score, timer, projection and match actions are retained. Presentation-only update.
+- **7.65** (Dec 8, 2026): Build/version update.
+- **7.64** (Dec 7, 2026): Enter Score modal redesigned with split team cards.
+- **7.63** (Dec 7, 2026): Stats tab **Monster form** — full-club grid of ranking-round places by Monster night (avg place, nights played).
+- **7.63** (Dec 4, 2026): **DYP playoffs** use **random (fair) partners**; **Monster DYP** playoffs stay **tiered by ranking standings**.
+- **7.61** (Dec 4, 2026): Home **Recent** events limited to the **current and previous calendar month**; all older finished events stay under **Older events**.
+- **7.59** (Dec 4, 2026): Home page groups finished events older than 2 months into an "Older events" folder with month/year sub-folders.
