@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.66 (Dec 16, 2026)
+**Current version:** 7.67 (Dec 16, 2026)
 
 ## What it does
 
@@ -12,7 +12,7 @@ The whole app is a single static file: `index.html`.
 - **Club ranking:** points are applied from finished events. Singles events feed Singles points, and Doubles / DYP / Monster events feed Doubles points. Both start at 2,000.
 - **Bonus pool:** when playoffs are drawn, the pool is locked at 1% of the field's ranking points for the event's discipline (not the combined total). It is split among the top three finishers, 50/30/20 by default or 60/30/10 if you switch the split.
 - **Home page:** current event list. **Recent** shows unfinished events plus finished events from the **current calendar month and the previous calendar month** only. Everything older finished goes into a collapsed **Older events** folder, grouped by month/year.
-- **Match cards:** split Team A / Team B matchup cards across ranking rounds and playoff match views. Team colors match the Enter Score modal (blue for A, amber for B), with serve status, coin-toss controls, win projections, timers and score actions retained.
+- **Match cards:** split matchup cards without redundant Team A / Team B labels across ranking rounds and playoff match views. Team colors match the Enter Score modal (blue for A, amber for B), with serve status, coin-toss controls, win projections, timers and score actions retained.
 - **Extras:** sandbox events, conflict lock for parallel events, spectator/TV view with match announcements, stats, and operator mode for editing.
 
 ## Running it

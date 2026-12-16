@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.66 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.67 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.66" />
+  <meta name="lcfc-build" content="7.67" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.66 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.67 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2139,7 +2139,7 @@
   </style>
 
   <style id="lcfc-match-card-split-v766">
-    /* v7.66 · Universal split matchup cards. Team colors mirror the score-entry modal. */
+    /* v7.67 · Universal split matchup cards. Team colors mirror the score-entry modal. */
     .lcfc-match-card { --mc-a:#0369a1; --mc-b:#b45309; --mc-a-soft:#e0f2fe; --mc-b-soft:#ffedd5; --mc-a-border:#7dd3fc; --mc-b-border:#fdba74; }
     html[data-mode="dark"] .lcfc-match-card { --mc-a:#38bdf8; --mc-b:#fb923c; --mc-a-soft:rgb(14 165 233 / .12); --mc-b-soft:rgb(249 115 22 / .12); --mc-a-border:rgb(56 189 248 / .4); --mc-b-border:rgb(251 146 60 / .4); }
     .lcfc-match-card .mc-teams { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:.65rem; align-items:stretch; }
@@ -2155,9 +2155,10 @@
     .lcfc-match-card .mc-vs { align-self:center; color:var(--text-muted); font-size:.65rem; font-weight:800; letter-spacing:.08em; }
     .lcfc-match-card .mc-serve { align-self:center; display:inline-flex; align-items:center; gap:.25rem; padding:.2rem .55rem; border-radius:999px; background:var(--raised); color:var(--text); font-size:.65rem; font-weight:750; }
     .lcfc-match-card .mc-serve-dot { width:.4rem; height:.4rem; border-radius:50%; background:currentColor; }
-    .lcfc-match-card .mc-actions-primary { min-height:2.8rem; border-radius:.9rem; background:#0f766e; color:#fff; border:1px solid #0f766e; font-weight:800; letter-spacing:.01em; }
-    .lcfc-match-card .mc-actions-primary:hover { background:#115e59; }
-    html[data-mode="dark"] .lcfc-match-card .mc-actions-primary { background:#0f766e; border-color:#2dd4bf; }
+    .lcfc-match-card .mc-actions-primary { min-height:2.8rem; padding-inline:1.5rem; border-radius:999px; background:#0369a1; color:#fff; border:1px solid #0369a1; font-weight:800; letter-spacing:.015em; box-shadow:0 2px 5px rgb(3 105 161 / .2); }
+    .lcfc-match-card .mc-actions-primary:hover { background:#075985; border-color:#075985; box-shadow:0 3px 8px rgb(3 105 161 / .25); }
+    .lcfc-match-card .mc-actions-primary:active { transform:translateY(1px); }
+    html[data-mode="dark"] .lcfc-match-card .mc-actions-primary { background:#075985; border-color:#38bdf8; color:#fff; }
     .lcfc-match-card .coin-toss-wrap { border-top-color:var(--border) !important; padding-top:.65rem; }
     @media(max-width:520px) { .lcfc-match-card .mc-teams { grid-template-columns:minmax(0,1fr); gap:.45rem; } .lcfc-match-card .mc-vs { line-height:1; } .lcfc-match-card .mc-team { padding:.7rem .65rem; } .lcfc-match-card .mc-team-name { font-size:.88rem; } }
   </style>
@@ -2284,7 +2285,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.66</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.67</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3266,10 +3267,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.66';
+    const APP_VERSION = '7.67';
     const APP_UPDATED = '2026-12-16';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16824;
+    const APP_LINES = 16821;
 
     let state = {
       players: [],
@@ -9061,13 +9062,11 @@ function buildTieredPlayoffTeams(t, standings) {
               <div class="lcfc-match-card">
                 <div class="mc-teams">
                   <div class="mc-team mc-team-a">
-                    <div class="mc-team-label">Team A</div>
                     <div class="mc-team-name">${formatSideNameHtml(m.entityA, (!done && m.crossConflict) ? m.crossConflictPlayerIds : null, winnerA ? 'text-emerald-700 font-semibold' : '')}</div>
                     ${m.coinToss?.serveSide === 'a' ? '<span class="mc-serve"><i class="mc-serve-dot"></i> Serving</span>' : ''}
                   </div>
                   <div class="mc-vs">VS</div>
                   <div class="mc-team mc-team-b">
-                    <div class="mc-team-label">Team B</div>
                     <div class="mc-team-name">${formatSideNameHtml(m.entityB, (!done && m.crossConflict) ? m.crossConflictPlayerIds : null, winnerB ? 'text-emerald-700 font-semibold' : '')}</div>
                     ${m.coinToss?.serveSide === 'b' ? '<span class="mc-serve"><i class="mc-serve-dot"></i> Serving</span>' : ''}
                   </div>
@@ -10655,14 +10654,12 @@ function buildTieredPlayoffTeams(t, standings) {
           <div class="lcfc-match-card">
             <div class="mc-teams">
               <div class="mc-team mc-team-a">
-                <div class="mc-team-label">Team A</div>
                 <div class="mc-team-name">${sideAHtml}</div>
                 ${m.coinToss?.serveSide === 'a' && !m.winner ? '<span class="mc-serve"><i class="mc-serve-dot"></i> Serving</span>' : ''}
                 ${m.winner === 'a' ? '<span class="mc-team-label">Winner</span>' : ''}
               </div>
               <div class="mc-vs">VS</div>
               <div class="mc-team mc-team-b">
-                <div class="mc-team-label">Team B</div>
                 <div class="mc-team-name">${sideBHtml}</div>
                 ${m.coinToss?.serveSide === 'b' && !m.winner ? '<span class="mc-serve"><i class="mc-serve-dot"></i> Serving</span>' : ''}
                 ${m.winner === 'b' ? '<span class="mc-team-label">Winner</span>' : ''}
