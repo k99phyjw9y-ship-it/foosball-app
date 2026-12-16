@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.67 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.68 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.67" />
+  <meta name="lcfc-build" content="7.68" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.67 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.68 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2155,10 +2155,67 @@
     .lcfc-match-card .mc-vs { align-self:center; color:var(--text-muted); font-size:.65rem; font-weight:800; letter-spacing:.08em; }
     .lcfc-match-card .mc-serve { align-self:center; display:inline-flex; align-items:center; gap:.25rem; padding:.2rem .55rem; border-radius:999px; background:var(--raised); color:var(--text); font-size:.65rem; font-weight:750; }
     .lcfc-match-card .mc-serve-dot { width:.4rem; height:.4rem; border-radius:50%; background:currentColor; }
-    .lcfc-match-card .mc-actions-primary { min-height:2.8rem; padding-inline:1.5rem; border-radius:999px; background:#0369a1; color:#fff; border:1px solid #0369a1; font-weight:800; letter-spacing:.015em; box-shadow:0 2px 5px rgb(3 105 161 / .2); }
-    .lcfc-match-card .mc-actions-primary:hover { background:#075985; border-color:#075985; box-shadow:0 3px 8px rgb(3 105 161 / .25); }
-    .lcfc-match-card .mc-actions-primary:active { transform:translateY(1px); }
-    html[data-mode="dark"] .lcfc-match-card .mc-actions-primary { background:#075985; border-color:#38bdf8; color:#fff; }
+    
+    /* v7.68 · compact serve / coin row on match cards */
+    .lcfc-match-card .mc-serve-row {
+      display: flex; align-items: center; gap: 0.4rem 0.55rem; flex-wrap: wrap;
+      padding: 0.4rem 0.55rem; margin-top: 0.5rem;
+      border-radius: 0.65rem;
+      background: rgb(99 102 241 / 0.06);
+      border: 1px solid rgb(99 102 241 / 0.14);
+    }
+    .lcfc-match-card .mc-serve-k {
+      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: rgb(79 70 229);
+    }
+    .lcfc-match-card .mc-serve-v {
+      flex: 1 1 auto; min-width: 0;
+      font-size: 0.78rem; font-weight: 700; color: rgb(55 48 163);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .lcfc-match-card .mc-serve-face {
+      width: 1.35rem; height: 1.35rem; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.6rem; font-weight: 800;
+      background: #fde68a; color: #78350f; border: 1px solid #f59e0b;
+      flex-shrink: 0;
+    }
+    .lcfc-match-card .mc-serve-flip {
+      flex-shrink: 0;
+      padding: 0.2rem 0.55rem; border-radius: 999px;
+      font-size: 0.65rem; font-weight: 700;
+      background: #fff; color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    .lcfc-match-card .mc-serve-flip:hover { background: #fffbeb; }
+    html[data-mode="dark"] .lcfc-match-card .mc-serve-row {
+      background: rgb(99 102 241 / 0.12); border-color: rgb(165 180 252 / 0.22);
+    }
+    html[data-mode="dark"] .lcfc-match-card .mc-serve-k { color: #a5b4fc; }
+    html[data-mode="dark"] .lcfc-match-card .mc-serve-v { color: #e0e7ff; }
+    html[data-mode="dark"] .lcfc-match-card .mc-serve-flip {
+      background: rgb(15 23 42 / 0.35); color: #fde68a; border-color: rgb(251 191 36 / 0.35);
+    }
+
+    .lcfc-match-card .mc-actions-primary {
+      min-height: 2.5rem;
+      padding-inline: 1.35rem;
+      border-radius: 999px;
+      background: #059669;
+      color: #fff !important;
+      border: 1px solid #047857;
+      font-weight: 800;
+      letter-spacing: .015em;
+      box-shadow: 0 2px 6px rgb(5 150 105 / .28);
+    }
+    .lcfc-match-card .mc-actions-primary:hover {
+      background: #047857;
+      border-color: #065f46;
+      box-shadow: 0 3px 10px rgb(5 150 105 / .32);
+      color: #fff !important;
+    }
+    .lcfc-match-card .mc-actions-primary:active { transform: translateY(1px); }
+    html[data-mode="dark"] .lcfc-match-card .mc-actions-primary { background:#10b981; border-color:#34d399; color:#fff; }
     .lcfc-match-card .coin-toss-wrap { border-top-color:var(--border) !important; padding-top:.65rem; }
     @media(max-width:520px) { .lcfc-match-card .mc-teams { grid-template-columns:minmax(0,1fr); gap:.45rem; } .lcfc-match-card .mc-vs { line-height:1; } .lcfc-match-card .mc-team { padding:.7rem .65rem; } .lcfc-match-card .mc-team-name { font-size:.88rem; } }
   </style>
@@ -2285,7 +2342,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.67</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.68</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3267,10 +3324,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.67';
+    const APP_VERSION = '7.68';
     const APP_UPDATED = '2026-12-16';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16821;
+    const APP_LINES = 16870;
 
     let state = {
       players: [],
@@ -6591,7 +6648,7 @@
         function coinTossCompactHtml(match, isBracket, flipFn) {
       if (!match || match.status === 'done' || match.winner) {
         if (match?.coinToss?.serveSide) {
-          return `<div class="mt-2 text-center text-[11px] font-semibold text-indigo-700">Served: ${escapeHtml(coinSideLabel(match, match.coinToss.serveSide, isBracket))}</div>`;
+          return `<div class="mc-serve-row mt-2"><span class="mc-serve-k">Served</span><span class="mc-serve-v">${escapeHtml(coinSideLabel(match, match.coinToss.serveSide, isBracket))}</span></div>`;
         }
         return '';
       }
@@ -6601,33 +6658,25 @@
       if (ghostSide) {
         ct.result = 'ghost-dog';
         ct.serveSide = ghostSide;
-        const ghostName = coinSideLabel(match, ghostSide, isBracket);
-        return `<div class="coin-toss-wrap w-full mt-2 pt-2 border-t border-slate-100">
-          <div class="text-[10px] font-semibold text-emerald-700">🐾 Ghost Dog rule</div>
-          <div class="flex items-center justify-center gap-2 mt-1 flex-wrap">
-            <div class="coin-face" style="width:2rem;height:2rem;font-size:0.65rem">GD</div>
-            ${serveBadgeHtml(match)}
-          </div>
-          <div class="mt-0.5 text-[11px] font-semibold text-indigo-700">Automatic serve awarded to Ghost Dog’s team</div>
+        return `<div class="mc-serve-row mt-2" title="Ghost Dog rule: solo team receives serve">
+          <span class="mc-serve-k">🐾 Serve</span>
+          <span class="mc-serve-v">${escapeHtml(coinSideLabel(match, ghostSide, isBracket))}</span>
         </div>`;
       }
-      const face = ct.result === 'tails' ? 'T' : 'H';
-      const faceClass = ct.result === 'tails' ? 'coin-face tails' : 'coin-face';
-      const resultLine = ct.serveSide
-        ? `<span class="text-[11px] font-semibold text-indigo-700">Serve → ${escapeHtml(coinSideLabel(match, ct.serveSide, isBracket))}</span>`
-        : `<span class="text-[11px] text-slate-500">Tap flip for serve</span>`;
-      return `<div class="coin-toss-wrap w-full mt-2 pt-2 border-t border-slate-100">
-        <div class="text-[10px] text-slate-500">${coinTossAssignText(match, isBracket)}</div>
-        <div class="flex items-center justify-center gap-2 mt-1 flex-wrap">
-          <div class="${faceClass}" style="width:2rem;height:2rem;font-size:0.65rem">${face}</div>
-          <button type="button" onclick="${flipFn}" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">${ct.result ? 'Re-flip' : 'Flip'}</button>
-          ${serveBadgeHtml(match)}
-        </div>
-        <div class="mt-0.5">${resultLine}</div>
+      const serveName = ct.serveSide
+        ? escapeHtml(coinSideLabel(match, ct.serveSide, isBracket))
+        : '';
+      const face = ct.result === 'tails' ? 'T' : (ct.result === 'heads' ? 'H' : '·');
+      return `<div class="mc-serve-row mt-2">
+        <span class="mc-serve-k">Serve</span>
+        <span class="mc-serve-v">${serveName || '— flip to set'}</span>
+        <span class="mc-serve-face" title="${ct.result ? String(ct.result) : 'No toss yet'}">${face}</span>
+        <button type="button" onclick="${flipFn}" class="mc-serve-flip">${ct.result ? 'Re-flip' : 'Flip'}</button>
       </div>`;
     }
 
-function flipRankingMatchCoin(roundNum, matchId) {
+
+    function flipRankingMatchCoin(roundNum, matchId) {
       const t = getCurrentTournament();
       if (!t) return;
       const round = (t.rounds || []).find(r => r.number === parseInt(roundNum, 10));
@@ -10669,7 +10718,7 @@ function buildTieredPlayoffTeams(t, standings) {
           ${metaRow}
           ${score ? `<div class="text-center text-sm font-extrabold text-slate-600 mt-2 font-mono">Final · ${score}</div>` : ''}
           ${canScore ? coinTossCompactHtml(m, true, `flipBracketMatchCoin('${m.id}')`) : (m.coinToss && m.coinToss.serveSide ? `<div class="mt-1.5 text-center text-[11px] font-semibold text-indigo-700">Served: ${escapeHtml(coinSideLabel(m, m.coinToss.serveSide, true))}</div>` : '')}
-          ${canScore ? `<button onclick="openPlayoffScore('${m.id}')" class="mc-actions-primary mt-2 w-full py-2.5 text-xs transition">Enter score</button>` : ''}
+          ${canScore ? `<button onclick="openPlayoffScore('${m.id}')" class="mc-actions-primary mt-2 w-full py-2.5 text-xs transition">Enter Score</button>` : ''}
           ${m.winner && hasBoth && !(m.scoreA === 0 && m.scoreB === 0) ? `
             <button onclick="openPlayoffScore('${m.id}')" class="mt-1.5 w-full py-1 text-[11px] font-semibold text-slate-500 hover:text-slate-700 transition">Edit score</button>
             <button onclick="clearBracketMatch('${m.id}')" class="mt-0.5 w-full py-1 text-[11px] font-semibold text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition">Clear result</button>
