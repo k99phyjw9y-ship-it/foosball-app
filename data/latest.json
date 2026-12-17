@@ -1,7 +1,7 @@
 {
   "app": "LCFC Manager",
   "version": "7.67",
-  "exportedAt": "2026-12-17T03:14:53.230Z",
+  "exportedAt": "2026-12-17T13:21:45.153Z",
   "type": "full",
   "players": [
     {
@@ -424,7 +424,7 @@
   "tournaments": [
     {
       "id": "mxqob6pybpuoh9",
-      "name": "Monster",
+      "name": "12/16/26",
       "type": "monster",
       "format": "swiss",
       "raceTo": 5,
@@ -3963,6 +3963,7 @@
             "flippedAt": 1797475793273
           },
           "table": 1,
+          "onDeck": false,
           "timerStartAt": 1797475823274,
           "games": [
             {
