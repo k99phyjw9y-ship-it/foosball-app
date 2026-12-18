@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.67 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.70 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.67" />
+  <meta name="lcfc-build" content="7.70" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.67 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.70 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -831,101 +831,14 @@
       color: rgb(67 56 202);
     }
     /* Coin toss */
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
     @keyframes lcfc-score-modal-in { from { opacity:0; transform:translateY(14px) scale(.975); } to { opacity:1; transform:translateY(0) scale(1); } }
     @keyframes lcfc-live-dot { 0%,100% { opacity:1; } 50% { opacity:.45; } }
-    
-    
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    
-    
-    
-
-    
     @keyframes lcfc-score-pulse {
       0% { transform: scale(1); text-shadow: 0 0 0 transparent; }
       38% { transform: scale(1.16); text-shadow: 0 0 16px rgb(16 185 129 / 0.35); }
       100% { transform: scale(1); text-shadow: 0 0 0 transparent; }
     }
-    
-    
 
     .coin-toss-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
     .coin-face {
@@ -1365,18 +1278,7 @@
       border: 1px solid var(--border);
     }
 
-    
-    
-    
     /* Readable on light + dark themes (avoid slate-700 on dark surfaces) */
-    
-    
-    
-    
-    
-    
-    
-    
 
     .stats-tab-btn {
       background: rgb(241 245 249);
@@ -1554,59 +1456,6 @@
     @media (prefers-reduced-motion: reduce) {
       #view-tournament .ops-progress-fill { transition:none; }
     }
-
-  
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-
-    
-    
-    
-    
-    
-    
-
-    
-    
-    
-
-    
-    
-    
 
     .ops-bonus-share {
       border-radius: 0.65rem;
@@ -2045,27 +1894,6 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
-  
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
   </style>
 
   <style id="lcfc-score-modal-v764">
@@ -2163,6 +1991,7 @@
     @media(max-width:520px) { .lcfc-match-card .mc-teams { grid-template-columns:minmax(0,1fr); gap:.45rem; } .lcfc-match-card .mc-vs { line-height:1; } .lcfc-match-card .mc-team { padding:.7rem .65rem; } .lcfc-match-card .mc-team-name { font-size:.88rem; } }
   </style>
 </head>
+
 <body class="text-slate-800 antialiased">
   <!-- Toast container -->
   <div id="toast-container" class="fixed bottom-24 sm:bottom-6 right-4 z-[200] space-y-2 max-w-sm pointer-events-none"></div>
@@ -2246,6 +2075,8 @@
             </button>
             <button type="button" id="btn-import-data" onclick="document.getElementById('import-file-input').click()" class="btn-ghost flex-1 sm:flex-none px-3 py-2 rounded-xl font-semibold text-xs sm:text-sm text-slate-700 hidden">Import</button>
             <button type="button" id="btn-export-all" onclick="exportAllData()" class="btn-ghost flex-1 sm:flex-none px-3 py-2 rounded-xl font-semibold text-xs sm:text-sm text-slate-700 hidden">Export all</button>
+            <a href="./index.html" download="index.html" class="btn-ghost flex-1 sm:flex-none px-3 py-2 rounded-xl font-semibold text-xs sm:text-sm text-slate-700 text-center" title="Download index.html">index.html</a>
+            <a href="./README.md" download="README.md" class="btn-ghost flex-1 sm:flex-none px-3 py-2 rounded-xl font-semibold text-xs sm:text-sm text-slate-700 text-center" title="Download README.md">README.md</a>
             <button type="button" onclick="reloadClubSnapshot(true)" class="btn-ghost flex-1 sm:flex-none px-3 py-2 rounded-xl font-semibold text-xs sm:text-sm text-slate-700" title="Fetch data/latest.json from this site">Load club file</button>
             <button type="button" id="btn-operator-mode" onclick="toggleOperatorMode()" class="btn-ghost flex-1 sm:flex-none px-3 py-2 rounded-xl font-semibold text-xs sm:text-sm text-slate-700" title="When on, this device keeps local data and skips auto-load of the club file">Operator mode</button>
           </div>
@@ -2285,7 +2116,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.67</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.70</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3267,10 +3098,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.67';
+    const APP_VERSION = '7.70';
     const APP_UPDATED = '2026-12-16';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16821;
+    const APP_LINES = 16677;
 
     let state = {
       players: [],
@@ -3283,6 +3114,7 @@
       scoreMatchId: null,
       statsEventType: 'singles'
     };
+
 
     function loadState() {
       try {
@@ -3766,6 +3598,7 @@
     }
 
     // ==================== PLAYERS ====================
+
     /** Map skill to 1–6 scale (Beginner…Master). Legacy 1–5 values still work. */
     function normalizeSkill(skill) {
       const n = parseInt(skill, 10);
@@ -5014,6 +4847,7 @@
     }
 
     // ==================== TOURNAMENTS ====================
+
     function startCreateTournament() {
       state.selectedType = null;
       document.getElementById('t-name').value = '';
@@ -6204,7 +6038,6 @@
      * on-deck match club-wide. Tie-break: prefer match already labeled for that
      * table, then alternate events (avoid one event monopolizing).
      */
-
     function isMultiEventTableShare() {
       // Club-wide table queue whenever 2+ active events (independent of player conflict lock)
       const n = (state.tournaments || []).filter(t => t && t.status !== 'finished').length;
@@ -6588,7 +6421,7 @@
       return `<span class="serve-badge" title="Serving team">Serve ${who}</span>`;
     }
 
-        function coinTossCompactHtml(match, isBracket, flipFn) {
+    function coinTossCompactHtml(match, isBracket, flipFn) {
       if (!match || match.status === 'done' || match.winner) {
         if (match?.coinToss?.serveSide) {
           return `<div class="mt-2 text-center text-[11px] font-semibold text-indigo-700">Served: ${escapeHtml(coinSideLabel(match, match.coinToss.serveSide, isBracket))}</div>`;
@@ -6608,7 +6441,7 @@
             <div class="coin-face" style="width:2rem;height:2rem;font-size:0.65rem">GD</div>
             ${serveBadgeHtml(match)}
           </div>
-          <div class="mt-0.5 text-[11px] font-semibold text-indigo-700">Automatic serve awarded to Ghost Dog’s team</div>
+          <div class="mt-0.5 text-[11px] font-semibold text-indigo-700">Automatic serve awarded to Ghost Dog's team</div>
         </div>`;
       }
       const face = ct.result === 'tails' ? 'T' : 'H';
@@ -11355,7 +11188,7 @@ function buildTieredPlayoffTeams(t, standings) {
           // Full backup
           if (data.type === 'full' || (Array.isArray(data.players) && Array.isArray(data.tournaments) && !data.tournament)) {
             const mode = confirm(
-              'Full backup detected.\\n\\nOK = merge into existing data\\nCancel = replace all data (cannot undo)'
+              'Full backup detected.\n\nOK = merge into existing data\nCancel = replace all data (cannot undo)'
             );
             if (mode) {
               const pr = mergePlayers(data.players || []);
@@ -11428,6 +11261,7 @@ function buildTieredPlayoffTeams(t, standings) {
       };
       reader.readAsText(file);
     }
+
 
     // ==================== WEEK-OVER-WEEK STATS ====================
     function getISOWeekKey(date) {
@@ -12439,7 +12273,24 @@ function buildTieredPlayoffTeams(t, standings) {
         }
       });
 
-      return { blitzer, ghost, killer, serveLuck };
+      // Most Serves: most matches served (min 5 serves, same sample rule as Serve Luck)
+      let mostServes = null;
+      // Least Serves: fewest matches served on record (any serve appearance)
+      let leastServes = null;
+      Object.keys(serve).forEach(pid => {
+        const row = serve[pid];
+        if (row.played < 1) return;
+        const cand = { name: row.name, played: row.played, wins: row.wins };
+        if (!leastServes || row.played < leastServes.played || (row.played === leastServes.played && row.name.localeCompare(leastServes.name) < 0)) {
+          leastServes = cand;
+        }
+        if (row.played < 5) return;
+        if (!mostServes || row.played > mostServes.played || (row.played === mostServes.played && row.name.localeCompare(mostServes.name) < 0)) {
+          mostServes = cand;
+        }
+      });
+
+      return { blitzer, ghost, killer, serveLuck, mostServes, leastServes };
     }
 
     function computeCrazyAwards() {
@@ -12454,7 +12305,7 @@ function buildTieredPlayoffTeams(t, standings) {
       const speed = computeSpeedAwards();
       const extra = (typeof computeExtraCrazyAwardHolders === 'function')
         ? computeExtraCrazyAwardHolders()
-        : { blitzer: null, ghost: null, killer: null, serveLuck: null };
+        : { blitzer: null, ghost: null, killer: null, serveLuck: null, mostServes: null, leastServes: null };
 
       const players = state.players.map(p => {
         const s = career[p.id] || emptyPlayerStat();
@@ -12559,6 +12410,8 @@ function buildTieredPlayoffTeams(t, standings) {
         { emoji: '👻', label: 'Table Ghost', desc: 'Best win rate on one table (5+ there)', holder: extra.ghost, detail: p => `T${p.table} · ${(p.wr*100).toFixed(0)}% · ${p.wins}-${p.played - p.wins}`, isMatch: true },
         { emoji: '🗡️', label: 'Giant Killer', desc: 'Most underdog playoff wins', holder: extra.killer, detail: p => `${p.wins} lower-seed wins`, isMatch: true },
         { emoji: '🎲', label: 'Serve Luck', desc: 'Best win rate when serving (5+)', holder: extra.serveLuck, detail: p => `${(p.wr*100).toFixed(0)}% · ${p.wins}-${p.played - p.wins} on serve`, isMatch: true },
+        { emoji: '🪙', label: 'Most Serves', desc: 'Most matches served (5+)', holder: extra.mostServes, detail: p => `${p.played} serves · ${p.wins}W-${p.played - p.wins}L`, isMatch: true },
+        { emoji: '🥄', label: 'Least Serves', desc: 'Fewest matches served on record', holder: extra.leastServes, detail: p => `${p.played} serve${p.played === 1 ? '' : 's'} · ${p.wins}W-${p.played - p.wins}L`, isMatch: true },
       ];
       return awards;
     }
@@ -12761,6 +12614,7 @@ function buildTieredPlayoffTeams(t, standings) {
           </tbody>
         </table>`;
     }
+
 
     // ==================== STATS CHARTS ====================
 
@@ -13430,7 +13284,7 @@ function buildTieredPlayoffTeams(t, standings) {
           : (p.region || p.homeState || '');
         if (!code) return;
         stateTagged++;
-        if (!stateCounts[code]) stateCounts[code] = { code: code, count: 0 };
+        if (!stateCounts[code]) stateCounts[code] = { code, count: 0 };
         stateCounts[code].count++;
       });
       const stateRows = Object.values(stateCounts).sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
@@ -14014,6 +13868,7 @@ function buildTieredPlayoffTeams(t, standings) {
         `).join('');
       }
     }
+
 
     // ==================== UTIL & NAV ====================
     function escapeHtml(str) {
@@ -14971,6 +14826,7 @@ function buildTieredPlayoffTeams(t, standings) {
       const panel = document.getElementById('player-profile-panel');
       if (panel) panel.classList.add('hidden');
     }
+
 
     // ==================== SPECTATOR / TV BOARD ====================
     let spectatorTimer = null;
@@ -16551,6 +16407,7 @@ function buildTieredPlayoffTeams(t, standings) {
             </tr>`).join('')}</tbody></table>`;
       }
     }
+
 
     // ==================== AUTO REFRESH (multi-tab / multi-event) ====================
     const APP_REFRESH_MS = 5000;
