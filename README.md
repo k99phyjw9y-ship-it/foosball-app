@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.70 (Dec 16, 2026)
+**Current version:** 7.71 (Dec 16, 2026)
 
 ## Downloads
 
@@ -22,7 +22,7 @@ The whole app is a single static file: `index.html`.
 
 ## Running it
 
-Open `index.html` in a browser, or host it as a static page (for example GitHub Pages). There is no build step. Use the `index.html` and `README.md` download links on the home page, or use the links above.
+Open `index.html` in a browser, or host it as a static page (for example GitHub Pages). There is no build step. Use the links above to download either file.
 
 The page loads these from the internet, so it needs a connection:
 
@@ -57,6 +57,7 @@ Rules for `APP_LINES`:
 
 ## Changelog
 
+- **7.71** (Dec 16, 2026): Removed the app home-page download links for `index.html` and `README.md`; the README download links remain available here. Updated build/version metadata and line-count watermark.
 - **7.70** (Dec 16, 2026): Made `index.html` and `README.md` explicit download links in the app and README, using the browser download attribute.
 - **7.69** (Dec 16, 2026): Added separate home-page download buttons for `index.html` and `README.md`. Updated build/version metadata and line-count watermark.
 - **7.68** (Dec 16, 2026): Two new Awards in Stats → Awards — **Most Serves** (most matches served, 5+ serve sample) and **Least Serves** (fewest matches served on record). Both read the serve side already recorded by each completed match's coin toss, next to the existing Serve Luck award. Presentation-only: no ranking, bonus pool or history changes. Version/line-count bump.
