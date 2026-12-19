@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.74 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.75 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.74" />
+  <meta name="lcfc-build" content="7.75" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.74 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.75 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2129,7 +2129,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.74</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.75</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3110,10 +3110,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.74';
+    const APP_VERSION = '7.75';
     const APP_UPDATED = '2026-12-16';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16689;
+    const APP_LINES = 16839;
 
     let state = {
       players: [],
@@ -12134,6 +12134,8 @@ function buildTieredPlayoffTeams(t, standings) {
       const tableStats = {}; // pid -> { tableNum: { played, wins } }
       const giant = {}; // pid -> underdog playoff wins
       const serve = {}; // pid -> { played, wins }
+      const shutouts = {}; // pid -> { played, shutouts }
+      const playoffRecords = {}; // pid -> { played, wins }
 
       const bump = (map, pid, name) => {
         if (!map[pid]) map[pid] = { name: name || '?', played: 0, wins: 0 };
@@ -12143,11 +12145,30 @@ function buildTieredPlayoffTeams(t, standings) {
       const sideIds = (t, ent) => {
         let ids = [];
         try {
-          if (typeof entityPlayerIds === 'function') ids = entityPlayerIds(ent) || [];
+          if (typeof resolveMatchPlayerIds === 'function') ids = resolveMatchPlayerIds(t, ent) || [];
+          if (!ids.length && typeof entityPlayerIds === 'function') ids = entityPlayerIds(ent) || [];
         } catch (e) {}
         if (!ids.length && ent && Array.isArray(ent.playerIds)) ids = ent.playerIds.slice();
         if (!ids.length && ent && ent.id && (state.players || []).some(p => p.id === ent.id)) ids = [ent.id];
         return (ids || []).filter(Boolean);
+      };
+
+      const recordShutouts = (ids, conceded, won) => {
+        ids.forEach(pid => {
+          const p = state.players.find(x => x.id === pid);
+          const row = bump(shutouts, pid, p?.name);
+          row.played++;
+          row.shutouts = row.shutouts || 0;
+          if (won && conceded === 0) row.shutouts++;
+        });
+      };
+      const recordPlayoff = (ids, won) => {
+        ids.forEach(pid => {
+          const p = state.players.find(x => x.id === pid);
+          const row = bump(playoffRecords, pid, p?.name);
+          row.played++;
+          if (won) row.wins++;
+        });
       };
 
       const walkMatch = (t, m, isPlayoff) => {
@@ -12160,6 +12181,13 @@ function buildTieredPlayoffTeams(t, standings) {
         const aIds = sideIds(t, entA);
         const bIds = sideIds(t, entB);
         if (!aIds.length || !bIds.length) return;
+
+        recordShutouts(aIds, outcome.gfB, outcome.aWin);
+        recordShutouts(bIds, outcome.gfA, !outcome.aWin);
+        if (isPlayoff) {
+          recordPlayoff(aIds, outcome.aWin);
+          recordPlayoff(bIds, !outcome.aWin);
+        }
 
         // Blitzes: avg timed duration
         const tStart = m.timerStartAt != null ? m.timerStartAt : m.timerStartedAt;
@@ -12302,7 +12330,123 @@ function buildTieredPlayoffTeams(t, standings) {
         }
       });
 
-      return { blitzer, ghost, killer, serveLuck, mostServes, leastServes };
+      let shutoutShield = null;
+      Object.keys(shutouts).forEach(pid => {
+        const row = shutouts[pid];
+        if (row.played < 5 || row.shutouts < 1) return;
+        const cand = { name: row.name, shutouts: row.shutouts, played: row.played };
+        if (!shutoutShield || row.shutouts > shutoutShield.shutouts ||
+            (row.shutouts === shutoutShield.shutouts && row.played > shutoutShield.played) ||
+            (row.shutouts === shutoutShield.shutouts && row.played === shutoutShield.played && row.name.localeCompare(shutoutShield.name) < 0)) {
+          shutoutShield = cand;
+        }
+      });
+
+      let playoffConversion = null;
+      Object.keys(playoffRecords).forEach(pid => {
+        const row = playoffRecords[pid];
+        if (row.played < 5) return;
+        const wr = row.wins / row.played;
+        const cand = { name: row.name, wins: row.wins, played: row.played, wr };
+        if (!playoffConversion || wr > playoffConversion.wr ||
+            (wr === playoffConversion.wr && row.played > playoffConversion.played) ||
+            (wr === playoffConversion.wr && row.played === playoffConversion.played && row.name.localeCompare(playoffConversion.name) < 0)) {
+          playoffConversion = cand;
+        }
+      });
+
+      return { blitzer, ghost, killer, serveLuck, mostServes, leastServes, shutoutShield, playoffConversion };
+    }
+
+    /** Most consistent normalized playoff finish across 5+ completed brackets. */
+    function computeConsistencyAward() {
+      const finishes = {};
+      (state.tournaments || []).forEach(t => {
+        if (!t || t.status !== 'finished' || !t.playoffs || isSandboxTournament(t)) return;
+        let result;
+        try { result = getEventFinishPlaces(t); } catch (e) { return; }
+        const placeOf = result?.placeOf || {};
+        const entries = Object.entries(placeOf).filter(([pid, place]) =>
+          state.players.some(p => p.id === pid) && Number.isFinite(Number(place))
+        );
+        const positions = [...new Set(entries.map(([, place]) => Number(place)))].sort((a, b) => a - b);
+        if (positions.length < 2) return;
+        const rankByPlace = new Map(positions.map((place, index) => [place, index]));
+        const span = positions.length - 1;
+        entries.forEach(([pid, place]) => {
+          const rank = rankByPlace.get(Number(place));
+          if (rank == null) return;
+          if (!finishes[pid]) finishes[pid] = { name: state.players.find(p => p.id === pid)?.name || '?', values: [] };
+          finishes[pid].values.push(rank / span);
+        });
+      });
+
+      let leader = null;
+      Object.keys(finishes).forEach(pid => {
+        const row = finishes[pid];
+        if (row.values.length < 5) return;
+        const avg = row.values.reduce((sum, value) => sum + value, 0) / row.values.length;
+        const variance = row.values.reduce((sum, value) => sum + Math.pow(value - avg, 2), 0) / row.values.length;
+        const spread = Number(Math.sqrt(variance).toFixed(6));
+        const mean = Number(avg.toFixed(6));
+        const cand = { name: row.name, events: row.values.length, avg: mean, spread };
+        if (!leader || spread < leader.spread ||
+            (spread === leader.spread && mean < leader.avg) ||
+            (spread === leader.spread && mean === leader.avg && row.values.length > leader.events) ||
+            (spread === leader.spread && mean === leader.avg && row.values.length === leader.events && row.name.localeCompare(leader.name) < 0)) {
+          leader = cand;
+        }
+      });
+      return leader;
+    }
+
+    /** Attendance proxy from completed match appearances in finished official events. */
+    function computeAttendanceRateAward() {
+      const stats = {};
+      const validIds = new Set((state.players || []).map(p => p.id));
+      (state.tournaments || []).forEach(t => {
+        if (!t || t.status !== 'finished' || isSandboxTournament(t)) return;
+        const entrants = [...new Set((t.playerIds || []).filter(pid => validIds.has(pid)))];
+        if (!entrants.length) return;
+        const attendees = new Set();
+        let hasRecordedMatch = false;
+        const recordMatch = (m, entA, entB) => {
+          const outcome = resolveMatchOutcome(m, t);
+          if (!outcome) return;
+          const aIds = resolveMatchPlayerIds(t, entA);
+          const bIds = resolveMatchPlayerIds(t, entB);
+          if (!aIds.length || !bIds.length) return;
+          hasRecordedMatch = true;
+          aIds.forEach(pid => attendees.add(pid));
+          bIds.forEach(pid => attendees.add(pid));
+        };
+        (t.rounds || []).forEach(round => (round.matches || []).forEach(m => recordMatch(m, m.entityA, m.entityB)));
+        if (t.playoffs && typeof collectBracketMatches === 'function') {
+          try {
+            collectBracketMatches(t.playoffs).forEach(m => recordMatch(m, m.a?.entity || m.entityA, m.b?.entity || m.entityB));
+          } catch (e) {}
+        }
+        if (!hasRecordedMatch) return;
+        entrants.forEach(pid => {
+          if (!stats[pid]) stats[pid] = { name: state.players.find(p => p.id === pid)?.name || '?', events: 0, attended: 0 };
+          stats[pid].events++;
+          if (attendees.has(pid)) stats[pid].attended++;
+        });
+      });
+
+      let leader = null;
+      Object.keys(stats).forEach(pid => {
+        const row = stats[pid];
+        if (row.events < 5) return;
+        const rate = row.attended / row.events;
+        const cand = { name: row.name, events: row.events, attended: row.attended, rate };
+        if (!leader || rate > leader.rate ||
+            (rate === leader.rate && row.events > leader.events) ||
+            (rate === leader.rate && row.events === leader.events && row.name.localeCompare(leader.name) < 0)) {
+          leader = cand;
+        }
+      });
+      return leader;
     }
 
     function computeCrazyAwards() {
@@ -12317,7 +12461,9 @@ function buildTieredPlayoffTeams(t, standings) {
       const speed = computeSpeedAwards();
       const extra = (typeof computeExtraCrazyAwardHolders === 'function')
         ? computeExtraCrazyAwardHolders()
-        : { blitzer: null, ghost: null, killer: null, serveLuck: null, mostServes: null, leastServes: null };
+        : { blitzer: null, ghost: null, killer: null, serveLuck: null, mostServes: null, leastServes: null, shutoutShield: null, playoffConversion: null };
+      const consistency = computeConsistencyAward();
+      const attendanceRate = computeAttendanceRateAward();
 
       const players = state.players.map(p => {
         const s = career[p.id] || emptyPlayerStat();
@@ -12415,6 +12561,10 @@ function buildTieredPlayoffTeams(t, standings) {
         { emoji: '🏃', label: 'Deep Run', desc: 'Most playoffs entered', holder: pick(players.filter(p => p.playoffs > 0), p => p.playoffs), detail: p => `${p.playoffs} playoffs` },
         { emoji: '🤝', label: 'Dynamic Duo', desc: 'Best partner pair (5+ together)', holder: duo, detail: p => `${p.wr.toFixed(0)}% · ${p.wins}-${p.losses}`, isPair: true },
         { emoji: '💀', label: 'Cursed Pair', desc: 'Worst partner pair (5+ together)', holder: cursed, detail: p => `${p.wr.toFixed(0)}% · ${p.wins}-${p.losses}`, isPair: true },
+        { emoji: '🔁', label: 'Consistency', desc: 'Lowest playoff-finish variation (5+ finished events)', holder: consistency, detail: p => `Spread ${(p.spread * 100).toFixed(1)}% · ${p.events} events`, isMatch: true },
+        { emoji: '🏁', label: 'Playoff Conversion', desc: 'Best playoff win rate (5+ matches)', holder: extra.playoffConversion, detail: p => `${(p.wr * 100).toFixed(0)}% · ${p.wins}-${p.played - p.wins}`, isMatch: true },
+        { emoji: '🛡️', label: 'Shutout Shield', desc: 'Most shutout wins (5+ matches)', holder: extra.shutoutShield, detail: p => `${p.shutouts} shutout wins · ${p.played} played`, isMatch: true },
+        { emoji: '📅', label: 'Attendance Rate', desc: 'Highest attendance in finished events (5+)', holder: attendanceRate, detail: p => `${(p.rate * 100).toFixed(0)}% · ${p.attended}/${p.events} events`, isMatch: true },
         // Match clocks (need timerStartAt / timerEndedAt on completed matches)
         { emoji: '🐇', label: 'Hare', desc: 'Shortest timed match', holder: speed.hare, detail: p => `${p.time} · ${p.eventName}`, isMatch: true },
         { emoji: '🐢', label: 'Tortoise', desc: 'Longest timed match', holder: speed.tortoise, detail: p => `${p.time} · ${p.eventName}`, isMatch: true },
