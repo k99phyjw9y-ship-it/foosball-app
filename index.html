@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.73 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.74 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.73" />
+  <meta name="lcfc-build" content="7.74" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.73 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.74 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -1442,6 +1442,7 @@
     #view-tournament .ops-header-setting { min-width:0; border:1px solid #e2e8f0; border-radius:.95rem; padding:.65rem .75rem; background:rgba(255,255,255,.75); }
     #view-tournament .ops-header-setting > label { display:block; color:#64748b; font-size:.68rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
     #view-tournament .ops-header-setting input { display:block; box-sizing:border-box; width:100%; max-width:100%; min-width:0; margin:.35rem auto 0; min-height:2.3rem; }
+    #view-tournament .ops-header-setting input[type="date"] { max-width:20rem; margin-inline:auto; text-align:center; }
     #view-tournament .ops-header-tv { background:rgb(var(--fg-rgb) / .03); border:1px solid var(--border); color:#0369a1; }
     #view-tournament .ops-header-tv:hover { background:rgb(var(--fg-rgb) / .06); border-color:var(--border-strong); }
     #view-tournament .ops-header-setting input[type="number"] { font-variant-numeric:tabular-nums; }
@@ -2128,7 +2129,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.73</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.74</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3109,10 +3110,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.73';
+    const APP_VERSION = '7.74';
     const APP_UPDATED = '2026-12-16';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16688;
+    const APP_LINES = 16689;
 
     let state = {
       players: [],
