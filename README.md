@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.71 (Dec 16, 2026)
+**Current version:** 7.72 (Dec 16, 2026)
 
 ## Downloads
 
@@ -57,6 +57,7 @@ Rules for `APP_LINES`:
 
 ## Changelog
 
+- **7.72** (Dec 16, 2026): Redesigned the tournament event header with clearer title/metadata hierarchy, grouped editable settings, and a more prominent TV Board action. Preserved all existing event controls and handlers.
 - **7.71** (Dec 16, 2026): Removed the app home-page download links for `index.html` and `README.md`; the README download links remain available here. Updated build/version metadata and line-count watermark.
 - **7.70** (Dec 16, 2026): Made `index.html` and `README.md` explicit download links in the app and README, using the browser download attribute.
 - **7.69** (Dec 16, 2026): Added separate home-page download buttons for `index.html` and `README.md`. Updated build/version metadata and line-count watermark.

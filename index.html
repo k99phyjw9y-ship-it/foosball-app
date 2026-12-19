@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.71 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.72 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.71" />
+  <meta name="lcfc-build" content="7.72" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.71 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.72 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -1437,7 +1437,19 @@
     #player-profile-body .profile-form-chip span:first-child { display:inline-flex; align-items:center; justify-content:center; width:2.35rem; height:2.35rem; border-radius:.75rem; font-size:.75rem; font-weight:850; }
     #player-profile-body .profile-form-chip small { font-size:.58rem; color:#94a3b8; font-weight:700; }
     #player-profile-body .profile-empty { border:1px dashed #cbd5e1; border-radius:1rem; padding:1rem; color:#64748b; font-size:.82rem; background:#f8fafc; }
-    #view-tournament .ops-header { padding:1rem; border:1px solid #dbe4ef; border-radius:1.35rem; background:linear-gradient(135deg,#fff 0%,#f8fafc 70%,#f0fdf4 130%); box-shadow:0 16px 40px -34px rgba(15,23,42,.48); }
+    #view-tournament .ops-header { padding:1rem; border:1px solid #dbe4ef; border-radius:1.35rem; background:linear-gradient(145deg,#fff 0%,#f8fafc 100%); box-shadow:0 12px 30px -28px rgba(15,23,42,.42); }
+    #view-tournament .ops-header-settings { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(6.25rem,.75fr); gap:.65rem; }
+    #view-tournament .ops-header-setting { min-width:0; border:1px solid #e2e8f0; border-radius:.95rem; padding:.65rem .75rem; background:rgba(255,255,255,.75); }
+    #view-tournament .ops-header-setting > label { display:block; color:#64748b; font-size:.68rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
+    #view-tournament .ops-header-setting input { width:100%; max-width:100%; margin-top:.35rem; min-height:2.3rem; }
+    #view-tournament .ops-header-setting input[type="number"] { font-variant-numeric:tabular-nums; }
+    #view-tournament .ops-header-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+    #view-tournament .ops-header-actions > button { min-height:2.75rem; }
+    #view-tournament .ops-header-delete { grid-column:1/-1; }
+    @media (min-width:768px) {
+      #view-tournament .ops-header-actions { grid-template-columns:repeat(4,minmax(0,1fr)) auto; align-items:center; }
+      #view-tournament .ops-header-delete { grid-column:auto; justify-self:end; }
+    }
     #view-tournament .ops-back { background:#fff; border-color:#dbe4ef; }
     #view-tournament .ops-overview { border-radius:1.25rem; border:1px solid #1e293b; padding:1rem; color:#f8fafc; background:radial-gradient(ellipse at 100% 0%,rgba(16,185,129,.22),transparent 40%),linear-gradient(120deg,#0f172a,#172554 78%,#064e3b); box-shadow:0 18px 36px -28px rgba(15,23,42,.65); }
     #view-tournament .ops-kpi { min-width:0; border:1px solid rgba(148,163,184,.2); border-radius:.9rem; background:rgba(255,255,255,.055); padding:.75rem; }
@@ -2114,7 +2126,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.71</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.72</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -2748,40 +2760,39 @@
 
     <!-- TOURNAMENT DETAIL -->
     <div id="view-tournament" class="hidden space-y-5">
-      <div class="ops-header flex flex-wrap items-start justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <button onclick="showView('home')" class="ops-back btn-ghost w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-900 shrink-0">
+      <div class="ops-header space-y-4">
+        <div class="ops-header-main flex items-start gap-3">
+          <button type="button" onclick="showView('home')" aria-label="Back to tournaments" title="Back to tournaments" class="ops-back btn-ghost w-11 h-11 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-900 shrink-0 mt-0.5">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
           </button>
-          <div class="min-w-0">
-            <input type="text" id="td-name" onchange="setTournamentName(this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" class="w-full text-xl font-bold tracking-tight text-slate-900 bg-transparent border border-transparent hover:border-slate-200 focus:border-emerald-300 rounded-lg px-1.5 py-0.5 -ml-1.5 outline-none transition" title="Click to edit name" />
-            <p class="text-xs text-slate-500 mt-0.5 truncate" id="td-meta"></p>
-            <div id="td-sandbox-badge" class="hidden mt-1.5">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">Sandbox · not in official stats</span>
-            </div>
-            <div id="td-conflict-lock" class="mt-1.5"></div>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-1.5">
-              <div class="flex items-center gap-2">
-                <label class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider shrink-0" for="td-event-date">Event date</label>
-                <input type="date" id="td-event-date" onchange="setTournamentDate(this.value)" class="input-field rounded-lg px-2 py-1 text-xs text-slate-800 max-w-[11rem]" />
-              </div>
-              <div class="flex items-center gap-2">
-                <label class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider shrink-0" for="td-tables">Tables</label>
-                <input type="number" id="td-tables" min="1" max="20" step="1" onchange="setTournamentTables(this.value)" class="input-field rounded-lg px-2 py-1 text-xs text-slate-800 w-16" title="Number of tables — labels concurrent play; extra matches rotate T1, T2, T1… Sit-outs only when field is not a multiple of 4" />
-              </div>
-              <label id="td-positions-wrap" class="hidden items-center gap-2 cursor-pointer rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1" title="Monster ranking rounds: random Forward/Goalie each draw">
-                <input type="checkbox" id="td-monster-positions" onchange="setMonsterPositions(this.checked)" class="accent-emerald-600 w-4 h-4" />
-                <span class="text-[11px] font-bold text-emerald-800">Random F/G</span>
-              </label>
-            </div>
+          <div class="min-w-0 flex-1">
+            <input type="text" id="td-name" aria-label="Event name" onchange="setTournamentName(this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" class="w-full text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 bg-transparent border border-transparent hover:border-slate-200 focus:border-emerald-300 rounded-lg px-1.5 py-0.5 -ml-1.5 outline-none transition" title="Click to edit name" />
+            <p class="text-sm text-slate-500 mt-1 leading-relaxed" id="td-meta"></p>
+            <div id="td-sandbox-badge" class="hidden mt-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">Sandbox · not in official stats</span></div>
+            <div id="td-conflict-lock" class="mt-2"></div>
           </div>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="td-finish-btn" onclick="toggleTournamentFinished()" class="btn-ghost px-3 py-1.5 text-sm rounded-xl text-slate-700" title="Mark ranking-only night as finished (no bracket required)">Mark finished</button>
-          <button type="button" onclick="state.spectatorSource='event'; openSpectator(state.currentTournamentId)" class="btn-ghost px-3 py-1.5 text-sm rounded-xl text-emerald-700" title="Read-only live board for TVs">TV Board</button>
-          <button onclick="exportTournamentJson()" class="btn-ghost px-3 py-1.5 text-sm rounded-xl text-slate-700" title="Download this event as JSON">Export event</button>
-          <button onclick="exportStandings()" class="btn-ghost px-3 py-1.5 text-sm rounded-xl text-slate-700" title="CSV standings">CSV</button>
-          <button onclick="confirmDeleteTournament()" class="px-3 py-1.5 text-sm rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 transition">Delete</button>
+        <div class="ops-header-settings">
+          <div class="ops-header-setting">
+            <label for="td-event-date">Event date</label>
+            <input type="date" id="td-event-date" onchange="setTournamentDate(this.value)" class="input-field rounded-lg px-2 py-1 text-sm text-slate-800" />
+          </div>
+          <div class="ops-header-setting">
+            <label for="td-tables">Tables</label>
+            <input type="number" id="td-tables" min="1" max="20" step="1" onchange="setTournamentTables(this.value)" class="input-field rounded-lg px-2 py-1 text-sm text-slate-800" title="Number of tables — labels concurrent play; extra matches rotate T1, T2, T1… Sit-outs only when field is not a multiple of 4" />
+          </div>
+          <label id="td-positions-wrap" class="hidden col-span-2 items-center gap-2 cursor-pointer rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2" title="Monster ranking rounds: random Forward/Goalie each draw">
+            <input type="checkbox" id="td-monster-positions" onchange="setMonsterPositions(this.checked)" class="accent-emerald-600 w-4 h-4" />
+            <span class="text-[11px] font-bold text-emerald-800">Random F/G</span>
+          </label>
+        </div>
+        <div class="ops-header-actions" role="group" aria-label="Event actions">
+          <button type="button" id="td-finish-btn" onclick="toggleTournamentFinished()" class="btn-ghost px-3 py-2.5 text-sm rounded-xl font-semibold text-slate-700" title="Mark ranking-only night as finished (no bracket required)">Mark finished</button>
+          <button type="button" onclick="state.spectatorSource='event'; openSpectator(state.currentTournamentId)" class="px-3 py-2.5 text-sm rounded-xl font-semibold text-white bg-sky-700 border border-sky-700 hover:bg-sky-800 transition" title="Read-only live board for TVs">TV Board</button>
+          <button type="button" onclick="exportTournamentJson()" class="btn-ghost px-3 py-2.5 text-sm rounded-xl font-semibold text-slate-700" title="Download this event as JSON">Export event</button>
+          <button type="button" onclick="exportStandings()" class="btn-ghost px-3 py-2.5 text-sm rounded-xl font-semibold text-slate-700" title="CSV standings">CSV</button>
+          <button type="button" onclick="confirmDeleteTournament()" class="ops-header-delete px-3 py-2.5 text-sm rounded-xl font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition">Delete</button>
         </div>
       </div>
 
@@ -3096,10 +3107,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.71';
+    const APP_VERSION = '7.72';
     const APP_UPDATED = '2026-12-16';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16675;
+    const APP_LINES = 16686;
 
     let state = {
       players: [],
