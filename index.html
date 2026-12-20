@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.75 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.67 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.75" />
+  <meta name="lcfc-build" content="7.67" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.75 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.67 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -831,14 +831,101 @@
       color: rgb(67 56 202);
     }
     /* Coin toss */
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     @keyframes lcfc-score-modal-in { from { opacity:0; transform:translateY(14px) scale(.975); } to { opacity:1; transform:translateY(0) scale(1); } }
     @keyframes lcfc-live-dot { 0%,100% { opacity:1; } 50% { opacity:.45; } }
+    
+    
 
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+
+    
     @keyframes lcfc-score-pulse {
       0% { transform: scale(1); text-shadow: 0 0 0 transparent; }
       38% { transform: scale(1.16); text-shadow: 0 0 16px rgb(16 185 129 / 0.35); }
       100% { transform: scale(1); text-shadow: 0 0 0 transparent; }
     }
+    
+    
 
     .coin-toss-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
     .coin-face {
@@ -1278,7 +1365,18 @@
       border: 1px solid var(--border);
     }
 
+    
+    
+    
     /* Readable on light + dark themes (avoid slate-700 on dark surfaces) */
+    
+    
+    
+    
+    
+    
+    
+    
 
     .stats-tab-btn {
       background: rgb(241 245 249);
@@ -1437,22 +1535,7 @@
     #player-profile-body .profile-form-chip span:first-child { display:inline-flex; align-items:center; justify-content:center; width:2.35rem; height:2.35rem; border-radius:.75rem; font-size:.75rem; font-weight:850; }
     #player-profile-body .profile-form-chip small { font-size:.58rem; color:#94a3b8; font-weight:700; }
     #player-profile-body .profile-empty { border:1px dashed #cbd5e1; border-radius:1rem; padding:1rem; color:#64748b; font-size:.82rem; background:#f8fafc; }
-    #view-tournament .ops-header { padding:1rem; border:1px solid #dbe4ef; border-radius:1.35rem; background:linear-gradient(145deg,#fff 0%,#f8fafc 100%); box-shadow:0 12px 30px -28px rgba(15,23,42,.42); }
-    #view-tournament .ops-header-settings { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(6.25rem,.75fr); gap:.65rem; }
-    #view-tournament .ops-header-setting { min-width:0; border:1px solid #e2e8f0; border-radius:.95rem; padding:.65rem .75rem; background:rgba(255,255,255,.75); }
-    #view-tournament .ops-header-setting > label { display:block; color:#64748b; font-size:.68rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
-    #view-tournament .ops-header-setting input { display:block; box-sizing:border-box; width:100%; max-width:100%; min-width:0; margin:.35rem auto 0; min-height:2.3rem; }
-    #view-tournament .ops-header-setting input[type="date"] { max-width:20rem; margin-inline:auto; text-align:center; }
-    #view-tournament .ops-header-tv { background:rgb(var(--fg-rgb) / .03); border:1px solid var(--border); color:#0369a1; }
-    #view-tournament .ops-header-tv:hover { background:rgb(var(--fg-rgb) / .06); border-color:var(--border-strong); }
-    #view-tournament .ops-header-setting input[type="number"] { font-variant-numeric:tabular-nums; }
-    #view-tournament .ops-header-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
-    #view-tournament .ops-header-actions > button { min-height:2.75rem; }
-    #view-tournament .ops-header-delete { grid-column:1/-1; }
-    @media (min-width:768px) {
-      #view-tournament .ops-header-actions { grid-template-columns:repeat(4,minmax(0,1fr)) auto; align-items:center; }
-      #view-tournament .ops-header-delete { grid-column:auto; justify-self:end; }
-    }
+    #view-tournament .ops-header { padding:1rem; border:1px solid #dbe4ef; border-radius:1.35rem; background:linear-gradient(135deg,#fff 0%,#f8fafc 70%,#f0fdf4 130%); box-shadow:0 16px 40px -34px rgba(15,23,42,.48); }
     #view-tournament .ops-back { background:#fff; border-color:#dbe4ef; }
     #view-tournament .ops-overview { border-radius:1.25rem; border:1px solid #1e293b; padding:1rem; color:#f8fafc; background:radial-gradient(ellipse at 100% 0%,rgba(16,185,129,.22),transparent 40%),linear-gradient(120deg,#0f172a,#172554 78%,#064e3b); box-shadow:0 18px 36px -28px rgba(15,23,42,.65); }
     #view-tournament .ops-kpi { min-width:0; border:1px solid rgba(148,163,184,.2); border-radius:.9rem; background:rgba(255,255,255,.055); padding:.75rem; }
@@ -1471,6 +1554,59 @@
     @media (prefers-reduced-motion: reduce) {
       #view-tournament .ops-progress-fill { transition:none; }
     }
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
 
     .ops-bonus-share {
       border-radius: 0.65rem;
@@ -1909,6 +2045,27 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
+  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
   </style>
 
   <style id="lcfc-score-modal-v764">
@@ -2006,7 +2163,6 @@
     @media(max-width:520px) { .lcfc-match-card .mc-teams { grid-template-columns:minmax(0,1fr); gap:.45rem; } .lcfc-match-card .mc-vs { line-height:1; } .lcfc-match-card .mc-team { padding:.7rem .65rem; } .lcfc-match-card .mc-team-name { font-size:.88rem; } }
   </style>
 </head>
-
 <body class="text-slate-800 antialiased">
   <!-- Toast container -->
   <div id="toast-container" class="fixed bottom-24 sm:bottom-6 right-4 z-[200] space-y-2 max-w-sm pointer-events-none"></div>
@@ -2129,7 +2285,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.75</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.67</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -2763,39 +2919,40 @@
 
     <!-- TOURNAMENT DETAIL -->
     <div id="view-tournament" class="hidden space-y-5">
-      <div class="ops-header space-y-4">
-        <div class="ops-header-main flex items-start gap-3">
-          <button type="button" onclick="showView('home')" aria-label="Back to tournaments" title="Back to tournaments" class="ops-back btn-ghost w-11 h-11 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-900 shrink-0 mt-0.5">
+      <div class="ops-header flex flex-wrap items-start justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="showView('home')" class="ops-back btn-ghost w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-900 shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
           </button>
-          <div class="min-w-0 flex-1">
-            <input type="text" id="td-name" aria-label="Event name" onchange="setTournamentName(this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" class="w-full text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 bg-transparent border border-transparent hover:border-slate-200 focus:border-emerald-300 rounded-lg px-1.5 py-0.5 -ml-1.5 outline-none transition" title="Click to edit name" />
-            <p class="text-sm text-slate-500 mt-1 leading-relaxed" id="td-meta"></p>
-            <div id="td-sandbox-badge" class="hidden mt-2">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">Sandbox · not in official stats</span></div>
-            <div id="td-conflict-lock" class="mt-2"></div>
+          <div class="min-w-0">
+            <input type="text" id="td-name" onchange="setTournamentName(this.value)" onkeydown="if(event.key==='Enter'){this.blur();}" class="w-full text-xl font-bold tracking-tight text-slate-900 bg-transparent border border-transparent hover:border-slate-200 focus:border-emerald-300 rounded-lg px-1.5 py-0.5 -ml-1.5 outline-none transition" title="Click to edit name" />
+            <p class="text-xs text-slate-500 mt-0.5 truncate" id="td-meta"></p>
+            <div id="td-sandbox-badge" class="hidden mt-1.5">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">Sandbox · not in official stats</span>
+            </div>
+            <div id="td-conflict-lock" class="mt-1.5"></div>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-1.5">
+              <div class="flex items-center gap-2">
+                <label class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider shrink-0" for="td-event-date">Event date</label>
+                <input type="date" id="td-event-date" onchange="setTournamentDate(this.value)" class="input-field rounded-lg px-2 py-1 text-xs text-slate-800 max-w-[11rem]" />
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider shrink-0" for="td-tables">Tables</label>
+                <input type="number" id="td-tables" min="1" max="20" step="1" onchange="setTournamentTables(this.value)" class="input-field rounded-lg px-2 py-1 text-xs text-slate-800 w-16" title="Number of tables — labels concurrent play; extra matches rotate T1, T2, T1… Sit-outs only when field is not a multiple of 4" />
+              </div>
+              <label id="td-positions-wrap" class="hidden items-center gap-2 cursor-pointer rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1" title="Monster ranking rounds: random Forward/Goalie each draw">
+                <input type="checkbox" id="td-monster-positions" onchange="setMonsterPositions(this.checked)" class="accent-emerald-600 w-4 h-4" />
+                <span class="text-[11px] font-bold text-emerald-800">Random F/G</span>
+              </label>
+            </div>
           </div>
         </div>
-        <div class="ops-header-settings">
-          <div class="ops-header-setting">
-            <label for="td-event-date">Event date</label>
-            <input type="date" id="td-event-date" onchange="setTournamentDate(this.value)" class="input-field rounded-lg px-2 py-1 text-sm text-slate-800" />
-          </div>
-          <div class="ops-header-setting">
-            <label for="td-tables">Tables</label>
-            <input type="number" id="td-tables" min="1" max="20" step="1" onchange="setTournamentTables(this.value)" class="input-field rounded-lg px-2 py-1 text-sm text-slate-800" title="Number of tables — labels concurrent play; extra matches rotate T1, T2, T1… Sit-outs only when field is not a multiple of 4" />
-          </div>
-          <label id="td-positions-wrap" class="hidden col-span-2 items-center gap-2 cursor-pointer rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2" title="Monster ranking rounds: random Forward/Goalie each draw">
-            <input type="checkbox" id="td-monster-positions" onchange="setMonsterPositions(this.checked)" class="accent-emerald-600 w-4 h-4" />
-            <span class="text-[11px] font-bold text-emerald-800">Random F/G</span>
-          </label>
-        </div>
-        <div class="ops-header-actions" role="group" aria-label="Event actions">
-          <button type="button" id="td-finish-btn" onclick="toggleTournamentFinished()" class="btn-ghost px-3 py-2.5 text-sm rounded-xl font-semibold text-slate-700" title="Mark ranking-only night as finished (no bracket required)">Mark finished</button>
-          <button type="button" onclick="state.spectatorSource='event'; openSpectator(state.currentTournamentId)" class="ops-header-tv btn-ghost px-3 py-2.5 text-sm rounded-xl font-semibold transition" title="Read-only live board for TVs">TV Board</button>
-          <button type="button" onclick="exportTournamentJson()" class="btn-ghost px-3 py-2.5 text-sm rounded-xl font-semibold text-slate-700" title="Download this event as JSON">Export event</button>
-          <button type="button" onclick="exportStandings()" class="btn-ghost px-3 py-2.5 text-sm rounded-xl font-semibold text-slate-700" title="CSV standings">CSV</button>
-          <button type="button" onclick="confirmDeleteTournament()" class="ops-header-delete px-3 py-2.5 text-sm rounded-xl font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition">Delete</button>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="td-finish-btn" onclick="toggleTournamentFinished()" class="btn-ghost px-3 py-1.5 text-sm rounded-xl text-slate-700" title="Mark ranking-only night as finished (no bracket required)">Mark finished</button>
+          <button type="button" onclick="state.spectatorSource='event'; openSpectator(state.currentTournamentId)" class="btn-ghost px-3 py-1.5 text-sm rounded-xl text-emerald-700" title="Read-only live board for TVs">TV Board</button>
+          <button onclick="exportTournamentJson()" class="btn-ghost px-3 py-1.5 text-sm rounded-xl text-slate-700" title="Download this event as JSON">Export event</button>
+          <button onclick="exportStandings()" class="btn-ghost px-3 py-1.5 text-sm rounded-xl text-slate-700" title="CSV standings">CSV</button>
+          <button onclick="confirmDeleteTournament()" class="px-3 py-1.5 text-sm rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 transition">Delete</button>
         </div>
       </div>
 
@@ -3110,10 +3267,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.75';
+    const APP_VERSION = '7.67';
     const APP_UPDATED = '2026-12-16';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16839;
+    const APP_LINES = 16821;
 
     let state = {
       players: [],
@@ -3126,7 +3283,6 @@
       scoreMatchId: null,
       statsEventType: 'singles'
     };
-
 
     function loadState() {
       try {
@@ -3610,7 +3766,6 @@
     }
 
     // ==================== PLAYERS ====================
-
     /** Map skill to 1–6 scale (Beginner…Master). Legacy 1–5 values still work. */
     function normalizeSkill(skill) {
       const n = parseInt(skill, 10);
@@ -4859,7 +5014,6 @@
     }
 
     // ==================== TOURNAMENTS ====================
-
     function startCreateTournament() {
       state.selectedType = null;
       document.getElementById('t-name').value = '';
@@ -6050,6 +6204,7 @@
      * on-deck match club-wide. Tie-break: prefer match already labeled for that
      * table, then alternate events (avoid one event monopolizing).
      */
+
     function isMultiEventTableShare() {
       // Club-wide table queue whenever 2+ active events (independent of player conflict lock)
       const n = (state.tournaments || []).filter(t => t && t.status !== 'finished').length;
@@ -6433,7 +6588,7 @@
       return `<span class="serve-badge" title="Serving team">Serve ${who}</span>`;
     }
 
-    function coinTossCompactHtml(match, isBracket, flipFn) {
+        function coinTossCompactHtml(match, isBracket, flipFn) {
       if (!match || match.status === 'done' || match.winner) {
         if (match?.coinToss?.serveSide) {
           return `<div class="mt-2 text-center text-[11px] font-semibold text-indigo-700">Served: ${escapeHtml(coinSideLabel(match, match.coinToss.serveSide, isBracket))}</div>`;
@@ -6453,7 +6608,7 @@
             <div class="coin-face" style="width:2rem;height:2rem;font-size:0.65rem">GD</div>
             ${serveBadgeHtml(match)}
           </div>
-          <div class="mt-0.5 text-[11px] font-semibold text-indigo-700">Automatic serve awarded to Ghost Dog's team</div>
+          <div class="mt-0.5 text-[11px] font-semibold text-indigo-700">Automatic serve awarded to Ghost Dog’s team</div>
         </div>`;
       }
       const face = ct.result === 'tails' ? 'T' : 'H';
@@ -11200,7 +11355,7 @@ function buildTieredPlayoffTeams(t, standings) {
           // Full backup
           if (data.type === 'full' || (Array.isArray(data.players) && Array.isArray(data.tournaments) && !data.tournament)) {
             const mode = confirm(
-              'Full backup detected.\n\nOK = merge into existing data\nCancel = replace all data (cannot undo)'
+              'Full backup detected.\\n\\nOK = merge into existing data\\nCancel = replace all data (cannot undo)'
             );
             if (mode) {
               const pr = mergePlayers(data.players || []);
@@ -11273,7 +11428,6 @@ function buildTieredPlayoffTeams(t, standings) {
       };
       reader.readAsText(file);
     }
-
 
     // ==================== WEEK-OVER-WEEK STATS ====================
     function getISOWeekKey(date) {
@@ -12134,8 +12288,6 @@ function buildTieredPlayoffTeams(t, standings) {
       const tableStats = {}; // pid -> { tableNum: { played, wins } }
       const giant = {}; // pid -> underdog playoff wins
       const serve = {}; // pid -> { played, wins }
-      const shutouts = {}; // pid -> { played, shutouts }
-      const playoffRecords = {}; // pid -> { played, wins }
 
       const bump = (map, pid, name) => {
         if (!map[pid]) map[pid] = { name: name || '?', played: 0, wins: 0 };
@@ -12145,30 +12297,11 @@ function buildTieredPlayoffTeams(t, standings) {
       const sideIds = (t, ent) => {
         let ids = [];
         try {
-          if (typeof resolveMatchPlayerIds === 'function') ids = resolveMatchPlayerIds(t, ent) || [];
-          if (!ids.length && typeof entityPlayerIds === 'function') ids = entityPlayerIds(ent) || [];
+          if (typeof entityPlayerIds === 'function') ids = entityPlayerIds(ent) || [];
         } catch (e) {}
         if (!ids.length && ent && Array.isArray(ent.playerIds)) ids = ent.playerIds.slice();
         if (!ids.length && ent && ent.id && (state.players || []).some(p => p.id === ent.id)) ids = [ent.id];
         return (ids || []).filter(Boolean);
-      };
-
-      const recordShutouts = (ids, conceded, won) => {
-        ids.forEach(pid => {
-          const p = state.players.find(x => x.id === pid);
-          const row = bump(shutouts, pid, p?.name);
-          row.played++;
-          row.shutouts = row.shutouts || 0;
-          if (won && conceded === 0) row.shutouts++;
-        });
-      };
-      const recordPlayoff = (ids, won) => {
-        ids.forEach(pid => {
-          const p = state.players.find(x => x.id === pid);
-          const row = bump(playoffRecords, pid, p?.name);
-          row.played++;
-          if (won) row.wins++;
-        });
       };
 
       const walkMatch = (t, m, isPlayoff) => {
@@ -12181,13 +12314,6 @@ function buildTieredPlayoffTeams(t, standings) {
         const aIds = sideIds(t, entA);
         const bIds = sideIds(t, entB);
         if (!aIds.length || !bIds.length) return;
-
-        recordShutouts(aIds, outcome.gfB, outcome.aWin);
-        recordShutouts(bIds, outcome.gfA, !outcome.aWin);
-        if (isPlayoff) {
-          recordPlayoff(aIds, outcome.aWin);
-          recordPlayoff(bIds, !outcome.aWin);
-        }
 
         // Blitzes: avg timed duration
         const tStart = m.timerStartAt != null ? m.timerStartAt : m.timerStartedAt;
@@ -12313,140 +12439,7 @@ function buildTieredPlayoffTeams(t, standings) {
         }
       });
 
-      // Most Serves: most matches served (min 5 serves, same sample rule as Serve Luck)
-      let mostServes = null;
-      // Least Serves: fewest matches served on record (any serve appearance)
-      let leastServes = null;
-      Object.keys(serve).forEach(pid => {
-        const row = serve[pid];
-        if (row.played < 1) return;
-        const cand = { name: row.name, played: row.played, wins: row.wins };
-        if (!leastServes || row.played < leastServes.played || (row.played === leastServes.played && row.name.localeCompare(leastServes.name) < 0)) {
-          leastServes = cand;
-        }
-        if (row.played < 5) return;
-        if (!mostServes || row.played > mostServes.played || (row.played === mostServes.played && row.name.localeCompare(mostServes.name) < 0)) {
-          mostServes = cand;
-        }
-      });
-
-      let shutoutShield = null;
-      Object.keys(shutouts).forEach(pid => {
-        const row = shutouts[pid];
-        if (row.played < 5 || row.shutouts < 1) return;
-        const cand = { name: row.name, shutouts: row.shutouts, played: row.played };
-        if (!shutoutShield || row.shutouts > shutoutShield.shutouts ||
-            (row.shutouts === shutoutShield.shutouts && row.played > shutoutShield.played) ||
-            (row.shutouts === shutoutShield.shutouts && row.played === shutoutShield.played && row.name.localeCompare(shutoutShield.name) < 0)) {
-          shutoutShield = cand;
-        }
-      });
-
-      let playoffConversion = null;
-      Object.keys(playoffRecords).forEach(pid => {
-        const row = playoffRecords[pid];
-        if (row.played < 5) return;
-        const wr = row.wins / row.played;
-        const cand = { name: row.name, wins: row.wins, played: row.played, wr };
-        if (!playoffConversion || wr > playoffConversion.wr ||
-            (wr === playoffConversion.wr && row.played > playoffConversion.played) ||
-            (wr === playoffConversion.wr && row.played === playoffConversion.played && row.name.localeCompare(playoffConversion.name) < 0)) {
-          playoffConversion = cand;
-        }
-      });
-
-      return { blitzer, ghost, killer, serveLuck, mostServes, leastServes, shutoutShield, playoffConversion };
-    }
-
-    /** Most consistent normalized playoff finish across 5+ completed brackets. */
-    function computeConsistencyAward() {
-      const finishes = {};
-      (state.tournaments || []).forEach(t => {
-        if (!t || t.status !== 'finished' || !t.playoffs || isSandboxTournament(t)) return;
-        let result;
-        try { result = getEventFinishPlaces(t); } catch (e) { return; }
-        const placeOf = result?.placeOf || {};
-        const entries = Object.entries(placeOf).filter(([pid, place]) =>
-          state.players.some(p => p.id === pid) && Number.isFinite(Number(place))
-        );
-        const positions = [...new Set(entries.map(([, place]) => Number(place)))].sort((a, b) => a - b);
-        if (positions.length < 2) return;
-        const rankByPlace = new Map(positions.map((place, index) => [place, index]));
-        const span = positions.length - 1;
-        entries.forEach(([pid, place]) => {
-          const rank = rankByPlace.get(Number(place));
-          if (rank == null) return;
-          if (!finishes[pid]) finishes[pid] = { name: state.players.find(p => p.id === pid)?.name || '?', values: [] };
-          finishes[pid].values.push(rank / span);
-        });
-      });
-
-      let leader = null;
-      Object.keys(finishes).forEach(pid => {
-        const row = finishes[pid];
-        if (row.values.length < 5) return;
-        const avg = row.values.reduce((sum, value) => sum + value, 0) / row.values.length;
-        const variance = row.values.reduce((sum, value) => sum + Math.pow(value - avg, 2), 0) / row.values.length;
-        const spread = Number(Math.sqrt(variance).toFixed(6));
-        const mean = Number(avg.toFixed(6));
-        const cand = { name: row.name, events: row.values.length, avg: mean, spread };
-        if (!leader || spread < leader.spread ||
-            (spread === leader.spread && mean < leader.avg) ||
-            (spread === leader.spread && mean === leader.avg && row.values.length > leader.events) ||
-            (spread === leader.spread && mean === leader.avg && row.values.length === leader.events && row.name.localeCompare(leader.name) < 0)) {
-          leader = cand;
-        }
-      });
-      return leader;
-    }
-
-    /** Attendance proxy from completed match appearances in finished official events. */
-    function computeAttendanceRateAward() {
-      const stats = {};
-      const validIds = new Set((state.players || []).map(p => p.id));
-      (state.tournaments || []).forEach(t => {
-        if (!t || t.status !== 'finished' || isSandboxTournament(t)) return;
-        const entrants = [...new Set((t.playerIds || []).filter(pid => validIds.has(pid)))];
-        if (!entrants.length) return;
-        const attendees = new Set();
-        let hasRecordedMatch = false;
-        const recordMatch = (m, entA, entB) => {
-          const outcome = resolveMatchOutcome(m, t);
-          if (!outcome) return;
-          const aIds = resolveMatchPlayerIds(t, entA);
-          const bIds = resolveMatchPlayerIds(t, entB);
-          if (!aIds.length || !bIds.length) return;
-          hasRecordedMatch = true;
-          aIds.forEach(pid => attendees.add(pid));
-          bIds.forEach(pid => attendees.add(pid));
-        };
-        (t.rounds || []).forEach(round => (round.matches || []).forEach(m => recordMatch(m, m.entityA, m.entityB)));
-        if (t.playoffs && typeof collectBracketMatches === 'function') {
-          try {
-            collectBracketMatches(t.playoffs).forEach(m => recordMatch(m, m.a?.entity || m.entityA, m.b?.entity || m.entityB));
-          } catch (e) {}
-        }
-        if (!hasRecordedMatch) return;
-        entrants.forEach(pid => {
-          if (!stats[pid]) stats[pid] = { name: state.players.find(p => p.id === pid)?.name || '?', events: 0, attended: 0 };
-          stats[pid].events++;
-          if (attendees.has(pid)) stats[pid].attended++;
-        });
-      });
-
-      let leader = null;
-      Object.keys(stats).forEach(pid => {
-        const row = stats[pid];
-        if (row.events < 5) return;
-        const rate = row.attended / row.events;
-        const cand = { name: row.name, events: row.events, attended: row.attended, rate };
-        if (!leader || rate > leader.rate ||
-            (rate === leader.rate && row.events > leader.events) ||
-            (rate === leader.rate && row.events === leader.events && row.name.localeCompare(leader.name) < 0)) {
-          leader = cand;
-        }
-      });
-      return leader;
+      return { blitzer, ghost, killer, serveLuck };
     }
 
     function computeCrazyAwards() {
@@ -12461,9 +12454,7 @@ function buildTieredPlayoffTeams(t, standings) {
       const speed = computeSpeedAwards();
       const extra = (typeof computeExtraCrazyAwardHolders === 'function')
         ? computeExtraCrazyAwardHolders()
-        : { blitzer: null, ghost: null, killer: null, serveLuck: null, mostServes: null, leastServes: null, shutoutShield: null, playoffConversion: null };
-      const consistency = computeConsistencyAward();
-      const attendanceRate = computeAttendanceRateAward();
+        : { blitzer: null, ghost: null, killer: null, serveLuck: null };
 
       const players = state.players.map(p => {
         const s = career[p.id] || emptyPlayerStat();
@@ -12561,10 +12552,6 @@ function buildTieredPlayoffTeams(t, standings) {
         { emoji: '🏃', label: 'Deep Run', desc: 'Most playoffs entered', holder: pick(players.filter(p => p.playoffs > 0), p => p.playoffs), detail: p => `${p.playoffs} playoffs` },
         { emoji: '🤝', label: 'Dynamic Duo', desc: 'Best partner pair (5+ together)', holder: duo, detail: p => `${p.wr.toFixed(0)}% · ${p.wins}-${p.losses}`, isPair: true },
         { emoji: '💀', label: 'Cursed Pair', desc: 'Worst partner pair (5+ together)', holder: cursed, detail: p => `${p.wr.toFixed(0)}% · ${p.wins}-${p.losses}`, isPair: true },
-        { emoji: '🔁', label: 'Consistency', desc: 'Lowest playoff-finish variation (5+ finished events)', holder: consistency, detail: p => `Spread ${(p.spread * 100).toFixed(1)}% · ${p.events} events`, isMatch: true },
-        { emoji: '🏁', label: 'Playoff Conversion', desc: 'Best playoff win rate (5+ matches)', holder: extra.playoffConversion, detail: p => `${(p.wr * 100).toFixed(0)}% · ${p.wins}-${p.played - p.wins}`, isMatch: true },
-        { emoji: '🛡️', label: 'Shutout Shield', desc: 'Most shutout wins (5+ matches)', holder: extra.shutoutShield, detail: p => `${p.shutouts} shutout wins · ${p.played} played`, isMatch: true },
-        { emoji: '📅', label: 'Attendance Rate', desc: 'Highest attendance in finished events (5+)', holder: attendanceRate, detail: p => `${(p.rate * 100).toFixed(0)}% · ${p.attended}/${p.events} events`, isMatch: true },
         // Match clocks (need timerStartAt / timerEndedAt on completed matches)
         { emoji: '🐇', label: 'Hare', desc: 'Shortest timed match', holder: speed.hare, detail: p => `${p.time} · ${p.eventName}`, isMatch: true },
         { emoji: '🐢', label: 'Tortoise', desc: 'Longest timed match', holder: speed.tortoise, detail: p => `${p.time} · ${p.eventName}`, isMatch: true },
@@ -12572,8 +12559,6 @@ function buildTieredPlayoffTeams(t, standings) {
         { emoji: '👻', label: 'Table Ghost', desc: 'Best win rate on one table (5+ there)', holder: extra.ghost, detail: p => `T${p.table} · ${(p.wr*100).toFixed(0)}% · ${p.wins}-${p.played - p.wins}`, isMatch: true },
         { emoji: '🗡️', label: 'Giant Killer', desc: 'Most underdog playoff wins', holder: extra.killer, detail: p => `${p.wins} lower-seed wins`, isMatch: true },
         { emoji: '🎲', label: 'Serve Luck', desc: 'Best win rate when serving (5+)', holder: extra.serveLuck, detail: p => `${(p.wr*100).toFixed(0)}% · ${p.wins}-${p.played - p.wins} on serve`, isMatch: true },
-        { emoji: '🪙', label: 'Most Serves', desc: 'Most matches served (5+)', holder: extra.mostServes, detail: p => `${p.played} serves · ${p.wins}W-${p.played - p.wins}L`, isMatch: true },
-        { emoji: '🥄', label: 'Least Serves', desc: 'Fewest matches served on record', holder: extra.leastServes, detail: p => `${p.played} serve${p.played === 1 ? '' : 's'} · ${p.wins}W-${p.played - p.wins}L`, isMatch: true },
       ];
       return awards;
     }
@@ -12776,7 +12761,6 @@ function buildTieredPlayoffTeams(t, standings) {
           </tbody>
         </table>`;
     }
-
 
     // ==================== STATS CHARTS ====================
 
@@ -13446,7 +13430,7 @@ function buildTieredPlayoffTeams(t, standings) {
           : (p.region || p.homeState || '');
         if (!code) return;
         stateTagged++;
-        if (!stateCounts[code]) stateCounts[code] = { code, count: 0 };
+        if (!stateCounts[code]) stateCounts[code] = { code: code, count: 0 };
         stateCounts[code].count++;
       });
       const stateRows = Object.values(stateCounts).sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
@@ -14030,7 +14014,6 @@ function buildTieredPlayoffTeams(t, standings) {
         `).join('');
       }
     }
-
 
     // ==================== UTIL & NAV ====================
     function escapeHtml(str) {
@@ -14988,7 +14971,6 @@ function buildTieredPlayoffTeams(t, standings) {
       const panel = document.getElementById('player-profile-panel');
       if (panel) panel.classList.add('hidden');
     }
-
 
     // ==================== SPECTATOR / TV BOARD ====================
     let spectatorTimer = null;
@@ -16569,7 +16551,6 @@ function buildTieredPlayoffTeams(t, standings) {
             </tr>`).join('')}</tbody></table>`;
       }
     }
-
 
     // ==================== AUTO REFRESH (multi-tab / multi-event) ====================
     const APP_REFRESH_MS = 5000;

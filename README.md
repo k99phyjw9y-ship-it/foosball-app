@@ -3,11 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.75 (Dec 16, 2026)
-
-## Downloads
-
-<a href="./index.html" download="index.html">Download index.html</a> · <a href="./README.md" download="README.md">Download README.md</a>
+**Current version:** 7.67 (Dec 16, 2026)
 
 ## What it does
 
@@ -17,12 +13,11 @@ The whole app is a single static file: `index.html`.
 - **Bonus pool:** when playoffs are drawn, the pool is locked at 1% of the field's ranking points for the event's discipline (not the combined total). It is split among the top three finishers, 50/30/20 by default or 60/30/10 if you switch the split.
 - **Home page:** current event list. **Recent** shows unfinished events plus finished events from the **current calendar month and the previous calendar month** only. Everything older finished goes into a collapsed **Older events** folder, grouped by month/year.
 - **Match cards:** split matchup cards without redundant Team A / Team B labels across ranking rounds and playoff match views. Team colors match the Enter Score modal (blue for A, amber for B), with serve status, coin-toss controls, win projections, timers and score actions retained.
-- **Awards:** career leaders, form/drama, playoff and match-clock awards in the Stats tab. Includes **Serve Luck** (best win rate when serving, 5+ serve matches), **Most Serves** (most matches served, 5+), **Least Serves** (fewest matches served on record), **Shutout Shield** (most shutout wins, 5+ matches), **Consistency** (lowest normalized finish variation across 5+ completed playoffs), and **Playoff Conversion** (best playoff win rate, 5+ matches). **Attendance Rate** compares roster entries with completed-match appearances across finished events with recorded matches (5+ events); this is a participation proxy, not a check-in record. Serve data comes from each match's recorded coin toss.
 - **Extras:** sandbox events, conflict lock for parallel events, spectator/TV view with match announcements, stats, and operator mode for editing.
 
 ## Running it
 
-Open `index.html` in a browser, or host it as a static page (for example GitHub Pages). There is no build step. Use the links above to download either file.
+Open `index.html` in a browser, or host it as a static page (for example GitHub Pages). There is no build step.
 
 The page loads these from the internet, so it needs a connection:
 
@@ -57,14 +52,6 @@ Rules for `APP_LINES`:
 
 ## Changelog
 
-- **7.75** (Dec 16, 2026): Added Stats → Awards for Shutout Shield, Consistency, Playoff Conversion and Attendance Rate, with minimum sample requirements and documented participation-proxy semantics.
-- **7.74** (Dec 16, 2026): Constrained the event date input and centered it within its card, including centered date text.
-- **7.73** (Dec 16, 2026): Fixed the event date field sizing/alignment and removed the solid blue fill from TV Board while retaining its accent text and action.
-- **7.72** (Dec 16, 2026): Redesigned the tournament event header with clearer title/metadata hierarchy, grouped editable settings, and a more prominent TV Board action. Preserved all existing event controls and handlers.
-- **7.71** (Dec 16, 2026): Removed the app home-page download links for `index.html` and `README.md`; the README download links remain available here. Updated build/version metadata and line-count watermark.
-- **7.70** (Dec 16, 2026): Made `index.html` and `README.md` explicit download links in the app and README, using the browser download attribute.
-- **7.69** (Dec 16, 2026): Added separate home-page download buttons for `index.html` and `README.md`. Updated build/version metadata and line-count watermark.
-- **7.68** (Dec 16, 2026): Two new Awards in Stats → Awards — **Most Serves** (most matches served, 5+ serve sample) and **Least Serves** (fewest matches served on record). Both read the serve side already recorded by each completed match's coin toss, next to the existing Serve Luck award. Presentation-only: no ranking, bonus pool or history changes. Version/line-count bump.
 - **7.66** (Dec 16, 2026): Refreshed ranking-round and playoff match cards with a split Team A / Team B layout. Team colors match the split Enter Score modal; serving-team indicators and existing coin-toss, score, timer, projection and match actions are retained. Presentation-only update.
 - **7.65** (Dec 8, 2026): Build/version update.
 - **7.64** (Dec 7, 2026): Enter Score modal redesigned with split team cards.
