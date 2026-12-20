@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.77 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.78 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.77" />
+  <meta name="lcfc-build" content="7.78" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.77 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.78 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -1386,20 +1386,20 @@
       display:block; height:100%; border-radius:9999px;
       background: linear-gradient(90deg, #34d399, #10b981);
     }
-    .profile-tabs {
-      display:grid; grid-template-columns: repeat(4, minmax(0,1fr));
-      gap: 0.25rem; padding: 0.25rem; border-radius: 0.9rem;
-      background: rgb(var(--fg-rgb) / 0.04); border: 1px solid var(--border);
+    .profile-jump-nav {
+      display:flex; align-items:center; flex-wrap:wrap; gap:.4rem;
+      padding:.35rem; border:1px solid var(--border); border-radius:.9rem;
+      background:rgb(var(--fg-rgb) / .03);
     }
-    .profile-tab {
-      border: 0; background: transparent; border-radius: 0.7rem;
-      padding: 0.45rem 0.25rem; font-size: 0.72rem; font-weight: 700;
-      color: rgb(var(--c-slate-500)); cursor: pointer;
+    .profile-jump-label { color:rgb(var(--c-slate-500)); font-size:.65rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; padding:0 .25rem; }
+    .profile-jump-btn {
+      border:1px solid var(--border); border-radius:.65rem; padding:.35rem .55rem;
+      background:var(--raised); color:var(--text); font-size:.68rem; font-weight:700;
     }
-    .profile-tab.active {
-      background: var(--raised); color: var(--accent);
-      box-shadow: 0 1px 3px rgb(var(--ink) / 0.08);
-    }
+    .profile-dashboard-section { scroll-margin-top:1rem; }
+    .profile-dashboard-heading { color:#475569; font-size:.7rem; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
+    .profile-season-filter { display:flex; align-items:center; gap:.45rem; color:#64748b; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+    .profile-season-filter select { min-width:5.5rem; border:1px solid #cbd5e1; border-radius:.7rem; background:#fff; color:#0f172a; padding:.45rem .65rem; font-size:.85rem; font-weight:750; letter-spacing:0; text-transform:none; }
     .profile-stat-pill {
       border-radius: 0.9rem; border: 1px solid var(--border);
       background: var(--raised); padding: 0.75rem 0.85rem;
@@ -2129,7 +2129,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.77</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.78</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3110,10 +3110,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.77';
+    const APP_VERSION = '7.78';
     const APP_UPDATED = '2026-12-16';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16849;
+    const APP_LINES = 16916;
 
     let state = {
       players: [],
@@ -14075,6 +14075,20 @@ function buildTieredPlayoffTeams(t, standings) {
     }
 
     // ==================== PLAYER PROFILE & LAST 10 FORM ====================
+    /** Resolve an event's calendar year from its scheduled date, falling back to its creation timestamp. */
+    function getTournamentSeasonYear(t) {
+      const values = [t && t.date, t && t.createdAt];
+      for (const value of values) {
+        if (value == null || value === '') continue;
+        const raw = String(value).trim();
+        const yearPrefix = raw.match(/^(\d{4})(?:[-/]|$)/);
+        if (yearPrefix) return Number(yearPrefix[1]);
+        const date = new Date(value);
+        if (!Number.isNaN(date.getTime())) return date.getFullYear();
+      }
+      return null;
+    }
+
     /** Chronological scored matches for a player (oldest → newest). */
     function getPlayerMatchHistory(playerId) {
       const list = [];
@@ -14087,6 +14101,7 @@ function buildTieredPlayoffTeams(t, standings) {
           tId: t.id,
           tName: t.name,
           createdAt: t.createdAt || 0,
+          year: getTournamentSeasonYear(t),
           won,
           scoreFor: onA ? scoreA : scoreB,
           scoreAgainst: onA ? scoreB : scoreA
@@ -14331,6 +14346,35 @@ function buildTieredPlayoffTeams(t, standings) {
       const podium = computePodiumStats()[playerId] || { playoffs: 0, first: 0, second: 0, third: 0 };
       const form = getLast10Form(playerId);
       const hist = typeof getPlayerMatchHistory === 'function' ? getPlayerMatchHistory(playerId) : form;
+      const playerKey = String(playerId);
+      const seasonYearsSet = new Set(hist.map(m => m.year).filter(y => y != null && Number.isFinite(Number(y))).map(Number));
+      (state.tournaments || []).forEach(t => {
+        if (!t || isSandboxTournament(t)) return;
+        const entered = (t.playerIds || []).some(id => String(id) === playerKey);
+        if (!entered) return;
+        const year = getTournamentSeasonYear(t);
+        if (year != null && Number.isFinite(year)) seasonYearsSet.add(year);
+      });
+      const seasonYears = Array.from(seasonYearsSet).sort((a, b) => b - a);
+      const seasonYearKey = String(playerId);
+      const rememberedSeasonYear = Number(state.profileSeasonYears?.[seasonYearKey]);
+      const seasonYear = seasonYears.includes(rememberedSeasonYear)
+        ? rememberedSeasonYear
+        : (seasonYears[0] || new Date().getFullYear());
+      state.profileSeasonYears = state.profileSeasonYears || {};
+      state.profileSeasonYears[seasonYearKey] = seasonYear;
+      const seasonMatches = hist.filter(m => Number(m.year) === seasonYear);
+      const seasonStat = seasonMatches.reduce((total, match) => {
+        total.played++;
+        total.gf += Number(match.scoreFor) || 0;
+        total.ga += Number(match.scoreAgainst) || 0;
+        if (match.won) { total.wins++; total.pts += 3; }
+        else total.losses++;
+        return total;
+      }, { played: 0, wins: 0, losses: 0, gf: 0, ga: 0, gd: 0, pts: 0 });
+      seasonStat.gd = seasonStat.gf - seasonStat.ga;
+      const seasonWr = seasonStat.played ? Math.round(seasonStat.wins / seasonStat.played * 100) : 0;
+      const seasonYearOptions = seasonYears.length ? seasonYears : [seasonYear];
 
       const formDots = form.length
         ? form.map(r => `<span class="profile-form-dot ${r.won ? 'win' : 'loss'}" title="${r.won ? 'Win' : 'Loss'}"></span>`).join('')
@@ -14441,8 +14485,6 @@ function buildTieredPlayoffTeams(t, standings) {
       const rankMin = rankHistory.length ? Math.min(...rankHistory.map(h => h.pts)) : 0;
       const rankMax = rankHistory.length ? Math.max(...rankHistory.map(h => h.pts)) : 0;
 
-      const tab = state.profileTab || 'recent';
-
       body.innerHTML = `
         <div class="flex items-center justify-between gap-2">
           <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Last 10</div>
@@ -14466,14 +14508,15 @@ function buildTieredPlayoffTeams(t, standings) {
           <div class="mt-1 text-[10px] text-slate-500">${nextBandMin != null ? `${Math.max(0, nextBandMin - pts)} pts to ${escapeHtml(nextBandLabel)}` : 'Top ranking band'}</div>
         </div>
 
-        <div class="profile-tabs" role="tablist" aria-label="Profile sections">
-          ${['recent','season','career','story','dna'].map(k => {
-            const label = k === 'dna' ? 'DNA' : k.charAt(0).toUpperCase() + k.slice(1);
-            return `<button type="button" role="tab" class="profile-tab${tab === k ? ' active' : ''}" data-profile-tab="${k}" onclick="setPlayerProfileTab('${k}')">${label}</button>`;
-          }).join('')}
-        </div>
+        <nav class="profile-jump-nav" aria-label="Jump to player profile section">
+          <span class="profile-jump-label">Jump to</span>
+          ${[['recent','Recent'],['season','Season'],['career','Career'],['story','Story'],['dna','DNA']].map(([id,label]) =>
+            `<button type="button" class="profile-jump-btn" onclick="jumpToPlayerProfileSection('profile-section-${id}')">${label}</button>`
+          ).join('')}
+        </nav>
 
-        <div data-profile-pane="recent" class="${tab === 'recent' ? '' : 'hidden'} space-y-3">
+        <div id="profile-section-recent" class="profile-dashboard-section space-y-3">
+          <div class="profile-dashboard-heading">Recent</div>
           <div class="profile-stat-pill">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
@@ -14505,17 +14548,29 @@ function buildTieredPlayoffTeams(t, standings) {
           </div>
         </div>
 
-        <div data-profile-pane="season" class="${tab === 'season' ? '' : 'hidden'} space-y-3">
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div class="profile-stat-pill text-center"><div class="text-[10px] text-slate-500 uppercase">Played</div><div class="text-lg font-extrabold tabular-nums">${s.played}</div></div>
-            <div class="profile-stat-pill text-center"><div class="text-[10px] text-slate-500 uppercase">Win %</div><div class="text-lg font-extrabold tabular-nums">${wr}%</div></div>
-            <div class="profile-stat-pill text-center"><div class="text-[10px] text-slate-500 uppercase">GD</div><div class="text-lg font-extrabold tabular-nums">${s.gd > 0 ? '+' : ''}${s.gd}</div></div>
-            <div class="profile-stat-pill text-center"><div class="text-[10px] text-slate-500 uppercase">Pts</div><div class="text-lg font-extrabold tabular-nums">${s.pts}</div></div>
+        <div id="profile-section-season" class="profile-dashboard-section space-y-3">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <div class="profile-dashboard-heading">Season</div>
+              <p class="text-[11px] text-slate-500 mt-1">Official completed-match stats</p>
+            </div>
+            <label class="profile-season-filter">Year
+              <select aria-label="Season year" onchange="setPlayerProfileSeasonYear(this.value)">
+                ${seasonYearOptions.map(year => `<option value="${year}"${year === seasonYear ? ' selected' : ''}>${year}</option>`).join('')}
+              </select>
+            </label>
           </div>
-          <p class="text-[11px] text-slate-500">Season view uses the same career totals currently tracked in Stats (all scored matches). Weekly filters stay on the Stats page.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="profile-stat-pill text-center"><div class="text-[10px] text-slate-500 uppercase">Played</div><div class="text-lg font-extrabold tabular-nums">${seasonStat.played}</div></div>
+            <div class="profile-stat-pill text-center"><div class="text-[10px] text-slate-500 uppercase">Win %</div><div class="text-lg font-extrabold tabular-nums">${seasonWr}%</div></div>
+            <div class="profile-stat-pill text-center"><div class="text-[10px] text-slate-500 uppercase">GD</div><div class="text-lg font-extrabold tabular-nums">${seasonStat.gd > 0 ? '+' : ''}${seasonStat.gd}</div></div>
+            <div class="profile-stat-pill text-center"><div class="text-[10px] text-slate-500 uppercase">Pts</div><div class="text-lg font-extrabold tabular-nums">${seasonStat.pts}</div></div>
+          </div>
+          <p class="text-[11px] text-slate-500">${seasonStat.wins}W–${seasonStat.losses}L · ${seasonStat.gf} goals for, ${seasonStat.ga} against · 3 points per win. Events use their scheduled date, falling back to creation date.</p>
         </div>
 
-        <div data-profile-pane="career" class="${tab === 'career' ? '' : 'hidden'} space-y-3">
+        <div id="profile-section-career" class="profile-dashboard-section space-y-3">
+          <div class="profile-dashboard-heading">Career</div>
           <div class="grid grid-cols-2 gap-2">
             <div class="profile-stat-pill"><div class="text-[10px] text-slate-500 uppercase">Record</div><div class="text-base font-extrabold">${s.wins}W – ${s.losses}L</div><div class="text-[11px] text-slate-500">${s.played} matches · ${wr}% WR</div></div>
             <div class="profile-stat-pill"><div class="text-[10px] text-slate-500 uppercase">Goals</div><div class="text-base font-extrabold">${s.gf} – ${s.ga}</div><div class="text-[11px] text-slate-500">GD ${s.gd > 0 ? '+' : ''}${s.gd}</div></div>
@@ -14528,7 +14583,8 @@ function buildTieredPlayoffTeams(t, standings) {
           </div>
         </div>
 
-        <div data-profile-pane="story" class="${tab === 'story' ? '' : 'hidden'} space-y-3">
+        <div id="profile-section-story" class="profile-dashboard-section space-y-3">
+          <div class="profile-dashboard-heading">Story</div>
           <div>
             <div class="flex items-center justify-between mb-2">
               <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Podium wall</div>
@@ -14554,7 +14610,8 @@ function buildTieredPlayoffTeams(t, standings) {
           ${stLabel ? `<div class="profile-stat-pill text-sm"><span class="text-slate-500">Home · </span><span class="font-semibold">${escapeHtml(stLabel)}</span></div>` : ''}
         </div>
 
-        <div data-profile-pane="dna" class="${tab === 'dna' ? '' : 'hidden'} space-y-3">
+        <div id="profile-section-dna" class="profile-dashboard-section space-y-3">
+          <div class="profile-dashboard-heading">Player DNA</div>
           <div class="rounded-2xl overflow-hidden border border-cyan-400/30 text-slate-100" style="background:radial-gradient(ellipse at top right,rgba(8,145,178,.22),transparent 45%),linear-gradient(145deg,#071426,#0b1d36 60%,#071426);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)">
             <div class="p-4 sm:p-5">
               <div class="flex items-start justify-between gap-3 mb-4">
@@ -14602,9 +14659,19 @@ function buildTieredPlayoffTeams(t, standings) {
       if (!soft) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function setPlayerProfileTab(tab) {
-      state.profileTab = tab || 'recent';
-      if (state.profilePlayerId) openPlayerProfile(state.profilePlayerId, true);
+    function setPlayerProfileSeasonYear(yearValue) {
+      const playerId = state.profilePlayerId;
+      const year = Number(yearValue);
+      if (!playerId || !Number.isInteger(year)) return;
+      state.profileSeasonYears = state.profileSeasonYears || {};
+      state.profileSeasonYears[String(playerId)] = year;
+      openPlayerProfile(playerId, true);
+    }
+
+    function jumpToPlayerProfileSection(sectionId) {
+      if (!/^profile-section-(recent|season|career|story|dna)$/.test(String(sectionId || ''))) return;
+      const section = document.getElementById(sectionId);
+      if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function getPlayerRankHistory(playerId) {
