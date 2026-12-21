@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.78 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.79 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.78" />
+  <meta name="lcfc-build" content="7.79" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.78 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.79 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2129,7 +2129,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.78</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.79</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3110,10 +3110,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.78';
+    const APP_VERSION = '7.79';
     const APP_UPDATED = '2026-12-16';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16916;
+    const APP_LINES = 16901;
 
     let state = {
       players: [],
@@ -14128,7 +14128,7 @@ function buildTieredPlayoffTeams(t, standings) {
       }</span>`;
     }
 
-    // Player DNA is descriptive, data-backed feedback, not a ranking formula.
+    // Archetype is descriptive, data-backed feedback, not a ranking formula.
     function computePlayerDNA(playerId, careerStat, history, partnerRows) {
       const s = careerStat || emptyPlayerStat();
       const matches = history || [];
@@ -14146,22 +14146,12 @@ function buildTieredPlayoffTeams(t, standings) {
       const careerWR = played ? wins / played : 0;
       const goalDiff = matches.reduce((n,m)=>n+(Number(m.scoreFor)||0)-(Number(m.scoreAgainst)||0),0);
       const shutoutWins = matches.filter(m=>m.won && Number(m.scoreAgainst)===0).length;
-      const heavyLosses = matches.filter(m=>!m.won && (Number(m.scoreAgainst||0)-Number(m.scoreFor||0))>=3).length;
-      const oneGoalWins = matches.filter(m=>m.won && Math.abs((Number(m.scoreFor)||0)-(Number(m.scoreAgainst)||0))===1).length;
       const avgMargin = played ? goalDiff / played : 0;
-      const margins = matches.map(m => (Number(m.scoreFor)||0) - (Number(m.scoreAgainst)||0));
-      const marginMean = margins.length ? margins.reduce((a,b)=>a+b,0)/margins.length : 0;
-      const marginSD = margins.length ? Math.sqrt(margins.reduce((n,v)=>n+Math.pow(v-marginMean,2),0)/margins.length) : 0;
       const last5 = matches.slice(-5), prior5 = matches.slice(-10,-5);
       const last5WR = last5.length ? last5.filter(m=>m.won).length/last5.length : 0;
       const prior5WR = prior5.length ? prior5.filter(m=>m.won).length/prior5.length : 0;
       const momentumDelta = last5.length && prior5.length ? last5WR-prior5WR : null;
-      const eventMap = new Map();
-      matches.forEach(m=>{ const k=String(m.tId); if(!eventMap.has(k)) eventMap.set(k,{w:0,n:0,gd:0}); const e=eventMap.get(k); e.n++; e.w+=m.won?1:0; e.gd+=(Number(m.scoreFor)||0)-(Number(m.scoreAgainst)||0); });
-      const eventRows = Array.from(eventMap.values());
-      const dominantEvent = eventRows.length ? eventRows.slice().sort((a,b)=>(b.w/Math.max(1,b.n))-(a.w/Math.max(1,a.n)))[0] : null;
-      const sessionWR = eventRows.length ? eventRows.reduce((n,e)=>n+e.w,0)/Math.max(1,eventRows.reduce((n,e)=>n+e.n,0)) : 0;
-      // Core DNA traits only (profile radar + index). Extra metrics stay in career stats.
+      // Existing trait scores still choose the archetype; the card presents their measurable evidence directly.
       const traits = [
         { key:'Offense', icon:'⚡', score: played ? Math.round(Math.min(100, avgFor / 5 * 100)) : null, detail: played ? `${avgFor.toFixed(2)} goals scored per match` : 'Needs scored matches' },
         { key:'Defense', icon:'🛡️', score: played ? Math.round(Math.max(0, Math.min(100, (1 - avgAgainst / 5) * 100))) : null, detail: played ? `${avgAgainst.toFixed(2)} goals allowed per match` : 'Needs scored matches' },
@@ -14173,7 +14163,6 @@ function buildTieredPlayoffTeams(t, standings) {
       const valid = traits.filter(t => t.score != null).sort((a,b)=>b.score-a.score);
       const leader = valid[0] || null;
       const runnerUp = valid[1] || null;
-      const overall = valid.length ? Math.round(valid.reduce((n,t)=>n+t.score,0)/valid.length) : null;
       // Archetypes describe the strongest observed pattern, with sample-size safeguards.
       // The copy deliberately uses the player's own recorded numbers, not generic praise.
       let identity = 'DNA Building';
@@ -14197,11 +14186,13 @@ function buildTieredPlayoffTeams(t, standings) {
           identity = uniquePartners >= 4 ? 'Flexible Doubles Link' : 'Partner Chemistry Builder';
           identityDescription = `Doubles history covers ${uniquePartners} distinct partner${uniquePartners===1?'':'s'} and ${partnerPlayed} partner-match records. This reflects recorded team results, not proof that one player caused them.`;
         } else if (leader.key === 'Form' && leader.score >= 60) {
-          identity = recentWR > careerWR + 10 ? 'Recent Form Riser' : recentWR + 10 < careerWR ? 'Form-Seeking Veteran' : 'Steady-Form Competitor';
-          identityDescription = `Last 10 (or fewer) matches: ${recentWR}% wins versus ${careerWR}% career win rate. The label reflects how recent results compare with the longer record.`;
+          identity = recentWR > careerWR + 0.1 ? 'Recent Form Riser' : recentWR + 0.1 < careerWR ? 'Form-Seeking Veteran' : 'Steady-Form Competitor';
+          identityDescription = `Last 10 (or fewer) matches: ${Math.round(recentWR * 100)}% wins versus ${Math.round(careerWR * 100)}% career win rate. The label reflects how recent results compare with the longer record.`;
         } else if (leader.key === 'Momentum' && leader.score >= 60) {
           identity = (momentumDelta != null && momentumDelta > 0.05) ? 'Hot Streak' : (momentumDelta != null && momentumDelta < -0.05) ? 'Cooling Off' : 'Even Momentum';
-          identityDescription = `Has appeared across ${events} event${events===1?'':'s'} with ${uniquePartners} distinct partner${uniquePartners===1?'':'s'}, suggesting variety in recorded event/partner experience.`;
+          const last5Wins = last5.filter(m => m.won).length;
+          const prior5Wins = prior5.filter(m => m.won).length;
+          identityDescription = `Last ${last5.length}: ${last5Wins} wins (${Math.round(last5WR * 100)}%) vs previous ${prior5.length}: ${prior5Wins} wins (${Math.round(prior5WR * 100)}%). A recent-results pattern, not a forecast.`;
         } else if (valid.length >= 3 && valid[0].score - valid[2].score <= 12) {
           identity = 'Balanced Toolkit';
           identityDescription = `Top measured traits sit within ${valid[0].score-valid[2].score} points of each other. No single available metric dominates this profile.`;
@@ -14213,92 +14204,41 @@ function buildTieredPlayoffTeams(t, standings) {
           identityDescription = leader ? `${leader.key} is currently the highest available signal at ${leader.score}/100${runnerUp ? `, with ${runnerUp.key} at ${runnerUp.score}/100` : ''}. These are descriptive indicators based on recorded results, not scouting grades.` : 'More completed match data is needed to identify a meaningful pattern.';
         }
       }
-      // Data-led report categories with stable per-player wording variation.
-      const reportOptions = !played ? [
-        {title:'The scouting department has no tape', text:'Zero recorded matches. Right now this is a mystery novel with the first 40 pages missing.'},
-        {title:'Unscouted territory', text:'No match history, no verdict. Give the scoreboard something to work with before asking for a hot take.'},
-        {title:'All reputation, no receipts', text:'There are no recorded results to inspect yet. The scouts refuse to grade a blank page.'}
-      ] : played < 5 ? [
-        {title:'Tiny sample, loud opinions', text:`${played} match${played===1?'':'es'} logged. Anyone declaring a legacy from this is selling snake oil.`},
-        {title:'The jury is still warming up', text:`Only ${played} match${played===1?'':'es'} on file. There are hints, not a verdict. Get more games in.`},
-        {title:'Early days, easy headlines', text:`${played} result${played===1?'':'s'} is not a trend. The scouting report is keeping its mouth shut until the evidence shows up.`}
-      ] : recent.length >= 5 && recentWR + .2 <= careerWR ? [
-        {title:'The old highlights are doing overtime', text:`Recent win rate: ${Math.round(recentWR*100)}%. Career: ${Math.round(careerWR*100)}%. Nostalgia is not a game plan; the latest results need to catch up.`},
-        {title:'Form has left the group chat', text:`The last ${recent.length} are at ${Math.round(recentWR*100)}%, against ${Math.round(careerWR*100)}% for the career. Whatever used to work is not showing up lately.`},
-        {title:'The sequel needs a rewrite', text:`Recent results are ${Math.round(recentWR*100)}% wins, down from a ${Math.round(careerWR*100)}% career rate. No panic, but the current chapter is not the best one.`}
-      ] : close.length >= 3 && closeWins/close.length < .4 ? [
-        {title:'Close games: premium stress, basic results', text:`${closeWins}/${close.length} close matches won. The finish is not finishing. Find a reliable last-goal plan.`},
-        {title:'Crunch time called. It wants a refund.', text:`Only ${closeWins} wins from ${close.length} one-goal-or-less games. These are the points where composure needs to cash the check.`},
-        {title:'Too close for comfort, too few wins', text:`A ${Math.round(closeWins/close.length*100)}% win rate in close matches is the blunt part. Tight scorelines are happening; closing them is the missing bit.`}
-      ] : heavyLosses >= 3 ? [
-        {title:'Stop donating goal difference', text:`${heavyLosses} losses by 3+ goals. Some defeats are not coin flips. Find what keeps turning a game into a runaway.`},
-        {title:'The scoreline has filed a complaint', text:`There are ${heavyLosses} heavy losses on record. Before chasing spectacular wins, make the ugly losses less ugly.`},
-        {title:'Less blowout, more fight', text:`${heavyLosses} defeats by at least three. The first target is simple: stay in the match long enough to make the other side earn it.`}
-      ] : avgFor < 2.5 && played >= 5 ? [
-        {title:'Possession of the ball is not a goal', text:`${avgFor.toFixed(2)} goals per match. The attack needs an end product, not a longer preamble.`},
-        {title:'The goal is not a decorative feature', text:`Scoring average: ${avgFor.toFixed(2)}. Something needs to turn chances into actual numbers on the board.`},
-        {title:'More threat, fewer almosts', text:`${avgFor.toFixed(2)} goals per match is a light return. Aim for more pressure that ends with the ball in the net.`}
-      ] : avgAgainst > 3.2 && played >= 5 ? [
-        {title:'The back door is wide open', text:`${avgAgainst.toFixed(2)} goals allowed per match. The scoreboard keeps finding the same problem. Make opponents work harder for every goal.`},
-        {title:'Defense by hopeful thinking', text:`Conceding ${avgAgainst.toFixed(2)} per match is expensive. The numbers suggest tightening things up, not blaming bad luck every time.`},
-        {title:'Opponents are getting comfortable', text:`Average goals allowed: ${avgAgainst.toFixed(2)}. Make the other team solve a problem instead of offering an open invitation.`}
-      ] : recentWR > careerWR + .2 && recent.length >= 5 ? [
-        {title:'A hot streak has entered the chat', text:`Recent win rate: ${Math.round(recentWR*100)}%, versus ${Math.round(careerWR*100)}% career. The form is real enough to notice. Now make it last.`},
-        {title:'Receipts are looking better lately', text:`The last ${recent.length} are at ${Math.round(recentWR*100)}%, ahead of the ${Math.round(careerWR*100)}% career rate. Keep stacking results before ordering the statue.`},
-        {title:'Current form: actually convincing', text:`Recent results have climbed to ${Math.round(recentWR*100)}% wins. That is a proper upswing, provided it survives the next club night.`}
-      ] : uniquePartners >= 4 && partnerPlayed >= 5 ? [
-        {title:'A lot of partners, now show the chemistry', text:`${uniquePartners} partners and ${partnerPlayed} partner-match records. Adaptability is useful; turn that range into more reliable team results.`},
-        {title:'Doubles dating profile is stacked', text:`You have played with ${uniquePartners} partners. Good range. The next question is which combinations actually deliver.`},
-        {title:'Chemistry cannot stay theoretical', text:`${uniquePartners} different partners in the book. The experiment phase is covered; start identifying the pairings that get results.`}
-      ] : shutoutWins >= 3 ? [
-        {title:'Somebody brought a lock for the goal', text:`${shutoutWins} shutout wins. That is a real result, not just a pretty stat. Keep making clean sheets uncomfortable for opponents.`},
-        {title:'Zero is a very rude number', text:`${shutoutWins} wins without conceding. On those nights, the other side got absolutely no return on investment.`},
-        {title:'Clean sheets, dirty work', text:`${shutoutWins} shutout wins on file. Whatever clicked in those matches deserves a repeat performance.`}
-      ] : avgMargin > 1 ? [
-        {title:'Winning with a little breathing room', text:`Average goal margin: +${avgMargin.toFixed(2)}. The results have some cushion. Keep the foot on the gas and skip the victory speeches.`},
-        {title:'The scoreboard is doing the talking', text:`A +${avgMargin.toFixed(2)} average margin is solid work. Not invincible, just making opponents climb uphill.`},
-        {title:'Comfortable wins. Stay humble.', text:`Average margin: +${avgMargin.toFixed(2)}. The numbers look good; the next job is proving it was not a one-night rental.`}
-      ] : avgMargin < -1 ? [
-        {title:'The goal difference needs adult supervision', text:`Average margin: ${avgMargin.toFixed(2)}. The numbers are not subtle. Pick one change to test next session and see if the gap shrinks.`},
-        {title:'Currently losing the arithmetic', text:`A ${avgMargin.toFixed(2)} average margin means too many matches are going the wrong way. Start by making the scorelines competitive.`},
-        {title:'The scoreboard is not your publicist', text:`Average margin: ${avgMargin.toFixed(2)}. No spin needed: results have room to improve. Find a repeatable adjustment and measure it.`}
-      ] : goalDiff > 0 ? [
-        {title:'Winning the margins, not the headlines', text:`Goal difference is +${goalDiff}, but the average margin is only ${avgMargin.toFixed(2)}. Good work, mostly close work. Keep closing the door.`},
-        {title:'A small edge is still an edge', text:`Net goal difference: +${goalDiff}. The record is on the right side of zero, though there is not much room for coasting.`},
-        {title:'Not flashy, just getting it done', text:`A +${goalDiff} goal difference says the results lean your way. Keep building the advantage instead of living on narrow escapes.`}
-      ] : goalDiff < 0 ? [
-        {title:'The margins are telling on you', text:`Goal difference: ${goalDiff}. Wins and losses aside, the total score says there is ground to make up.`},
-        {title:'A few goals would change the story', text:`Net goal difference is ${goalDiff}. Find the matches where the gap gets away and stop those from snowballing.`},
-        {title:'Not a disaster, not a victory lap', text:`Goal difference: ${goalDiff}. The profile is still taking shape, but the scoreboard says the next step is reducing the deficit.`}
-      ] : [
-        {title:'The numbers refuse to pick a side', text:`Goal difference is ${goalDiff}, with a ${Math.round(careerWR*100)}% career win rate. No dramatic claim fits yet; the next batch of matches can change that.`},
-        {title:'A perfectly annoying middle ground', text:`The margin is ${avgMargin.toFixed(2)} per match. No obvious smoking gun, no free pass. Keep collecting results and watch what moves.`},
-        {title:'The scouts want a bigger sample', text:`So far the margin sits at ${avgMargin.toFixed(2)} per match. There is a pattern trying to emerge, but it has not earned a confident headline.`}
-      ];
-      const playerKey = String(playerId ?? 'unknown');
-      const playerHash = Array.from(playerKey).reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
-      const growth = reportOptions[playerHash % reportOptions.length];
-      return { traits, overall, identity, identityDescription, played, wins, losses: played-wins, recentWR: Math.round(recentWR*100), careerWR: Math.round(careerWR*100), avgFor, avgAgainst, closeCount: close.length, events, uniquePartners, partnerPlayed, goalDiff, avgMargin, shutoutWins, heavyLosses, oneGoalWins, marginSD, momentumDelta, eventCount:eventRows.length, dominantEvent, growth, leader };
+      return {
+        identity,
+        identityDescription,
+        played,
+        wins,
+        losses: played - wins,
+        recentWR: Math.round(recentWR * 100),
+        careerWR: Math.round(careerWR * 100),
+        avgFor,
+        avgAgainst,
+        closeCount: close.length,
+        closeWins,
+        events,
+        uniquePartners,
+        partnerPlayed,
+        goalDiff,
+        avgMargin,
+        shutoutWins,
+        momentumDelta
+      };
     }
 
-    function buildPlayerDNARadar(traits) {
-      // Space every trait evenly. The original fixed 60-degree increment only fit six traits,
-      // so newer DNA traits were drawn on top of one another.
-      const cx=180, cy=154, maxR=78;
-      const shortLabels = {
-        'Lockdown Defense':'Lockdown', 'Finishing Power':'Finishing',
-        'Consistency Index':'Consistency', 'Session Dominance':'Session',
-        'Partner Chemistry':'Partner', 'Scoreline Volatility':'Volatility',
-        'Adaptability':'Adaptability', 'Teamwork':'Teamwork', 'Offense':'Offense',
-        'Defense':'Defense', 'Clutch':'Clutch', 'Momentum':'Momentum', 'Consistency':'Consist.'
-      };
-      const axes=traits.map((t,i)=>({ ...t, angle:(-90+i*(360/Math.max(1,traits.length)))*Math.PI/180 }));
-      const rings=[20,40,60,80,100].map(v=>`<polygon points="${axes.map(a=>`${(cx+Math.cos(a.angle)*maxR*v/100).toFixed(1)},${(cy+Math.sin(a.angle)*maxR*v/100).toFixed(1)}`).join(' ')}" fill="none" stroke="rgba(125,211,252,.18)" stroke-width="1"/>`).join('');
-      const spokes=axes.map(a=>`<line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(a.angle)*maxR).toFixed(1)}" y2="${(cy+Math.sin(a.angle)*maxR).toFixed(1)}" stroke="rgba(125,211,252,.25)"/>`).join('');
-      const points=axes.map(a=>{const v=a.score==null?0:a.score;return `${(cx+Math.cos(a.angle)*maxR*v/100).toFixed(1)},${(cy+Math.sin(a.angle)*maxR*v/100).toFixed(1)}`}).join(' ');
-      const dots=axes.map(a=>{if(a.score==null)return '';const x=(cx+Math.cos(a.angle)*maxR*a.score/100).toFixed(1),y=(cy+Math.sin(a.angle)*maxR*a.score/100).toFixed(1);return `<circle cx="${x}" cy="${y}" r="3.5" fill="#67e8f9" stroke="#082f49" stroke-width="2"/>`}).join('');
-      const labels=axes.map(a=>{const r=maxR+24,x=cx+Math.cos(a.angle)*r,y=cy+Math.sin(a.angle)*r;const anchor=Math.cos(a.angle)>.25?'start':Math.cos(a.angle)<-.25?'end':'middle';return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="#cbd5e1" font-size="8" text-anchor="${anchor}" dominant-baseline="middle">${shortLabels[a.key]||a.key}</text>`}).join('');
-      return `<svg viewBox="0 0 360 308" role="img" aria-label="Player DNA radar chart" class="w-full max-w-sm mx-auto">${rings}${spokes}<polygon points="${points}" fill="rgba(34,211,238,.22)" stroke="#67e8f9" stroke-width="2.5" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+    function buildPlayerScorelineShape(history) {
+      const bands = [
+        { label: '0–1', wins: 0, losses: 0 },
+        { label: '2–3', wins: 0, losses: 0 },
+        { label: '4+', wins: 0, losses: 0 }
+      ];
+      (history || []).forEach(match => {
+        const margin = Math.abs((Number(match.scoreFor) || 0) - (Number(match.scoreAgainst) || 0));
+        const band = margin <= 1 ? bands[0] : (margin <= 3 ? bands[1] : bands[2]);
+        if (match.won) band.wins++;
+        else band.losses++;
+      });
+      return bands;
     }
 
     function openPlayerProfile(playerId, soft = false) {
@@ -14400,7 +14340,19 @@ function buildTieredPlayoffTeams(t, standings) {
       }).filter(x => x.played >= 2).sort((a, b) => b.wr - a.wr || b.played - a.played);
       const bestPartner = partners[0] || null;
       const dna = computePlayerDNA(playerId, s, hist, partners);
-      const dnaRadar = buildPlayerDNARadar(dna.traits);
+      const scorelineShape = buildPlayerScorelineShape(hist);
+      const scorelineMaxCount = Math.max(1, ...scorelineShape.flatMap(row => [row.wins, row.losses]));
+      const closeMatches = hist.filter(match => Math.abs((Number(match.scoreFor) || 0) - (Number(match.scoreAgainst) || 0)) <= 1);
+      const closeWins = closeMatches.filter(match => match.won).length;
+      const scoutLastFive = hist.slice(-5);
+      const scoutPreviousFive = hist.slice(-10, -5);
+      const scoutLastFiveWins = scoutLastFive.filter(match => match.won).length;
+      const scoutPreviousFiveWins = scoutPreviousFive.filter(match => match.won).length;
+      const hasFullTrendSample = scoutLastFive.length === 5 && scoutPreviousFive.length === 5;
+      const trendDeltaPoints = hasFullTrendSample
+        ? Math.round((scoutLastFiveWins / 5 - scoutPreviousFiveWins / 5) * 100)
+        : null;
+      const closeRecord = closeMatches.length ? `${closeWins}W–${closeMatches.length - closeWins}L` : 'No close matches';
 
       // Ranking rival: player immediately below in club standings (next rank down).
       // Gap = points ahead of that player (always >= 0 when a rival exists).
@@ -14510,7 +14462,7 @@ function buildTieredPlayoffTeams(t, standings) {
 
         <nav class="profile-jump-nav" aria-label="Jump to player profile section">
           <span class="profile-jump-label">Jump to</span>
-          ${[['recent','Recent'],['season','Season'],['career','Career'],['story','Story'],['dna','DNA']].map(([id,label]) =>
+          ${[['recent','Recent'],['season','Season'],['career','Career'],['story','Story'],['dna','Insights']].map(([id,label]) =>
             `<button type="button" class="profile-jump-btn" onclick="jumpToPlayerProfileSection('profile-section-${id}')">${label}</button>`
           ).join('')}
         </nav>
@@ -14611,40 +14563,73 @@ function buildTieredPlayoffTeams(t, standings) {
         </div>
 
         <div id="profile-section-dna" class="profile-dashboard-section space-y-3">
-          <div class="profile-dashboard-heading">Player DNA</div>
-          <div class="rounded-2xl overflow-hidden border border-cyan-400/30 text-slate-100" style="background:radial-gradient(ellipse at top right,rgba(8,145,178,.22),transparent 45%),linear-gradient(145deg,#071426,#0b1d36 60%,#071426);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)">
-            <div class="p-4 sm:p-5">
-              <div class="flex items-start justify-between gap-3 mb-4">
-                <div><div class="text-[10px] uppercase tracking-[.22em] text-cyan-300 font-bold">LCFC · PLAYER INTELLIGENCE</div><h4 class="text-xl sm:text-2xl font-black tracking-tight mt-1">DNA <span class="text-cyan-300">//</span></h4><p class="text-xs text-slate-400 mt-1">A match-data fingerprint, updated from completed results</p></div>
-                <div class="rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-3 py-2 text-right shrink-0"><div class="text-[9px] uppercase tracking-wider text-cyan-200">DNA Index</div><div class="text-2xl font-black text-cyan-300 tabular-nums">${dna.overall == null ? '—' : dna.overall}<span class="text-xs text-slate-400"> /100</span></div></div>
+          <div class="profile-dashboard-heading">Scout report</div>
+          <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <div class="p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div class="text-[10px] uppercase tracking-[.18em] text-emerald-700 font-extrabold">LCFC · MATCH REPORT</div>
+                  <h4 class="text-xl sm:text-2xl font-black tracking-tight mt-1 text-slate-900">Player insights</h4>
+                  <p class="text-xs text-slate-500 mt-1">Evidence from official completed matches</p>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-right shrink-0">
+                  <div class="text-[10px] uppercase tracking-wider text-slate-500">Sample</div>
+                  <div class="text-sm font-extrabold text-slate-800 tabular-nums">${dna.played} matches</div>
+                  <div class="text-[11px] text-slate-500">${dna.events} events</div>
+                </div>
               </div>
-              <div class="grid md:grid-cols-2 gap-3 items-start">
-                <div class="rounded-xl border border-white/10 bg-slate-950/40 p-2">${dnaRadar}<div class="text-center text-[10px] text-slate-500 mt-1">6 core traits · unrated axes hide until enough matches</div></div>
+
+              <div class="grid md:grid-cols-2 gap-3 items-stretch">
+                <div class="rounded-xl border border-emerald-200/20 p-4 text-slate-100" style="background:radial-gradient(ellipse at top right,rgba(16,185,129,.2),transparent 45%),linear-gradient(145deg,#10251c,#172e24 70%,#10221a)">
+                  <div class="text-[10px] uppercase tracking-widest text-emerald-300 font-bold">Archetype</div>
+                  <div class="text-lg font-extrabold mt-1">${escapeHtml(dna.identity)}</div>
+                  <div class="text-xs text-slate-300 mt-1 leading-relaxed">${escapeHtml(dna.identityDescription)}</div>
+                  <div class="text-[11px] text-slate-400 mt-3">Descriptive label from recorded results, not a ranking grade.</div>
+                </div>
                 <div class="space-y-2">
-                  <div class="rounded-xl border border-cyan-300/25 bg-cyan-300/10 p-3">
-                    <div class="text-[10px] uppercase tracking-widest text-cyan-200">Archetype</div>
-                    <div class="text-lg font-extrabold mt-1">${escapeHtml(dna.identity)}</div>
-                    <div class="text-xs text-slate-300 mt-1 line-clamp-3">${escapeHtml(dna.identityDescription)}</div>
-                    <div class="text-[10px] text-slate-500 mt-2">${dna.played ? `${dna.played} matches · ${dna.eventCount || 0} events` : 'Play scored matches to build your profile'}</div>
+                  <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <div class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Scout report · recent form</div>
+                    <div class="text-base font-extrabold text-slate-900 mt-1">${scoutLastFive.length ? `${scoutLastFiveWins}W–${scoutLastFive.length - scoutLastFiveWins}L` : 'No completed matches yet'}</div>
+                    <div class="text-[11px] text-slate-600 mt-1">${hasFullTrendSample ? `Previous 5: ${scoutPreviousFiveWins}W–${5 - scoutPreviousFiveWins}L · ${trendDeltaPoints > 0 ? '+' : ''}${trendDeltaPoints} percentage points` : `Need 10 completed matches for a full five-vs-five comparison (${hist.length} recorded).`}</div>
                   </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <div class="rounded-xl border border-white/10 bg-white/5 p-3"><div class="text-[10px] uppercase text-slate-400">Career WR</div><div class="text-xl font-bold text-emerald-300">${dna.played ? dna.careerWR+'%' : '—'}</div></div>
-                    <div class="rounded-xl border border-white/10 bg-white/5 p-3"><div class="text-[10px] uppercase text-slate-400">Last 10</div><div class="text-xl font-bold text-cyan-300">${hist.length ? dna.recentWR+'%' : '—'}</div></div>
-                    <div class="rounded-xl border border-white/10 bg-white/5 p-3"><div class="text-[10px] uppercase text-slate-400">GD / match</div><div class="text-xl font-bold">${dna.played ? ((dna.avgMargin>0?'+':'')+dna.avgMargin.toFixed(2)) : '—'}</div></div>
-                    <div class="rounded-xl border border-white/10 bg-white/5 p-3"><div class="text-[10px] uppercase text-slate-400">Shutouts</div><div class="text-xl font-bold text-cyan-200">${dna.shutoutWins != null ? dna.shutoutWins : '—'}</div></div>
-                  </div>
-                  <div class="space-y-1.5 pt-1">
-                    ${(dna.traits || []).filter(t => t.score != null).sort((a,b)=>b.score-a.score).slice(0,6).map(t => `
-                      <div class="flex items-center gap-2 text-xs">
-                        <span class="w-20 shrink-0 text-slate-400">${t.icon} ${t.key}</span>
-                        <div class="flex-1 h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-cyan-400/90" style="width:${t.score}%"></div></div>
-                        <span class="w-8 text-right tabular-nums text-cyan-200 font-semibold">${t.score}</span>
-                      </div>`).join('') || '<div class="text-xs text-slate-500">Not enough matches for trait scores yet</div>'}
+                  <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                    <div class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Scout report · close results</div>
+                    <div class="text-base font-extrabold text-slate-900 mt-1">${closeRecord}</div>
+                    <div class="text-[11px] text-slate-600 mt-1">${closeMatches.length >= 3 ? `${closeMatches.length} matches with a 0–1 total-goal margin` : `Small sample · ${closeMatches.length} close match${closeMatches.length === 1 ? '' : 'es'} recorded; 3 needed for comparison.`}</div>
                   </div>
                 </div>
               </div>
-              ${dna.growth && dna.growth.title ? `<div class="mt-3 rounded-xl border border-amber-300/20 bg-amber-300/5 px-3 py-2"><div class="text-sm font-extrabold text-amber-100">${escapeHtml(dna.growth.title)}</div><div class="text-xs text-slate-300 mt-0.5">${escapeHtml(dna.growth.text || '')}</div></div>` : ''}
-            </div>
+
+              <div class="rounded-xl border border-slate-200 p-3">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">Scoreline shape</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Matches by difference in total goals</div>
+                  </div>
+                  <div class="text-[10px] text-slate-500"><span class="text-emerald-600 font-bold">Wins</span> · <span class="text-rose-500 font-bold">Losses</span></div>
+                </div>
+                <div class="mt-3 space-y-2">
+                  ${dna.played ? scorelineShape.map(row => `
+                    <div class="text-[11px]" style="display:grid;grid-template-columns:minmax(3.5rem,.72fr) minmax(0,1fr) 1.1rem minmax(0,1fr) 1.1rem;align-items:center;gap:.4rem">
+                      <span class="font-semibold text-slate-600">${row.label} goals</span>
+                      <div class="h-2 rounded-full bg-emerald-100 overflow-hidden"><div class="h-full rounded-full bg-emerald-500" style="width:${Math.round(row.wins / scorelineMaxCount * 100)}%"></div></div>
+                      <span class="text-right tabular-nums text-emerald-700 font-bold">${row.wins}</span>
+                      <div class="h-2 rounded-full bg-rose-100 overflow-hidden"><div class="h-full rounded-full bg-rose-400" style="width:${Math.round(row.losses / scorelineMaxCount * 100)}%"></div></div>
+                      <span class="text-right tabular-nums text-rose-600 font-bold">${row.losses}</span>
+                    </div>`).join('') : '<div class="text-xs text-slate-500 py-2">Scoreline breakdown appears after completed matches are recorded.</div>'}
+                </div>
+                ${dna.played ? '<div class="text-[10px] text-slate-500 mt-2">Bars compare win and loss counts within each margin band; W/L follows the recorded match result.</div>' : ''}
+              </div>
+
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-2">Core match measures</div>
+                <div class="profile-stat-grid">
+                  <div class="profile-stat-card"><div class="profile-stat-label">Goals scored</div><div class="profile-stat-value">${dna.played ? dna.avgFor.toFixed(2) : '—'}</div><div class="text-[11px] text-slate-500 mt-1">Per match · ${s.gf} total</div></div>
+                  <div class="profile-stat-card"><div class="profile-stat-label">Goals allowed</div><div class="profile-stat-value">${dna.played ? dna.avgAgainst.toFixed(2) : '—'}</div><div class="text-[11px] text-slate-500 mt-1">Per match · ${s.ga} total · ${dna.shutoutWins} shutout wins</div></div>
+                  <div class="profile-stat-card"><div class="profile-stat-label">Close-game record</div><div class="profile-stat-value">${closeRecord}</div><div class="text-[11px] text-slate-500 mt-1">0–1 total-goal margin · n=${closeMatches.length}</div></div>
+                  <div class="profile-stat-card"><div class="profile-stat-label">Partner sample</div><div class="profile-stat-value">${dna.uniquePartners} partners</div><div class="text-[11px] text-slate-500 mt-1">${dna.partnerPlayed} partner-match records · pairs with 2+ matches</div></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

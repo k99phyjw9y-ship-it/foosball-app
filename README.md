@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.78 (Dec 16, 2026)
+**Current version:** 7.79 (Dec 16, 2026)
 
 ## Downloads
 
@@ -57,6 +57,7 @@ Rules for `APP_LINES`:
 
 ## Changelog
 
+- **7.79** (Dec 16, 2026): Replaced the Player DNA radar/index with an evidence-based scout report and scoreline-margin breakdown, retained the archetype, and surfaced raw match measures with sample sizes.
 - **7.78** (Dec 16, 2026): Reworked the player profile into one scrollable dashboard with quick-jump controls, and made Season stats year-specific using official completed matches, event date with creation-date fallback, and 3 points per win.
 - **7.77** (Dec 16, 2026): Applied event-step rendering to both the profile rank chart and the exported player card, removing the remaining smooth-line renderer.
 - **7.76** (Dec 16, 2026): Changed the player profile's rank-over-time sparkline to a step chart that shows rating changes at event checkpoints.
