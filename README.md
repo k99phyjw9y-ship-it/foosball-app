@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.87 (Dec 30, 2026)
+**Current version:** 7.88 (Dec 30, 2026)
 
 ## Downloads
 
@@ -12,6 +12,7 @@ The whole app is a single static file: `index.html`.
 ## What it does
 
 - **Events:** Singles, Doubles, DYP and Monster DYP, with single or double elimination playoffs.
+- **Event Control Center:** collapsible operations overview with its open/closed preference saved per event.
 - **Monster DYP dashboards:** collapsible fairness compares actual sit-outs with attendance-adjusted expectations; draw transparency shows the latest verifiable round's eligible players, sit-outs and pairings. The shared DYP/Monster sit-out picker prioritizes attendance-adjusted expected-minus-actual sit debt, protects a player's first match when experienced players can fill seats, and favors mixing sit-out groups when candidates are otherwise equally due. Incomplete rounds are excluded from fairness calculations; new rounds record their eligible roster.
 - **Players:** a club roster with a Singles and a Doubles ranking for each player.
 - **Club ranking:** points are applied from finished events. Singles events feed Singles points, and Doubles / DYP / Monster events feed Doubles points. Both start at 2,000.
@@ -33,7 +34,7 @@ The page loads these from the internet, so it needs a connection:
 
 ## Data
 
-- Everything is saved in the browser's `localStorage` (main key: `foosmanager_v1`). Other `lcfc_*` keys hold UI settings such as operator mode, bonus split, folder open/closed state, TV options and per-event Monster DYP dashboard collapse state.
+- Everything is saved in the browser's `localStorage` (main key: `foosmanager_v1`). Other `lcfc_*` keys hold UI settings such as operator mode, bonus split, folder open/closed state, TV options and per-event Event Control Center / Monster DYP dashboard collapse state.
 - Use **Export all** to download a full backup as JSON, and **Import** to load one.
 - **Member snapshot:** members can load shared data from `data/latest.json` next to the app. To publish it, export a full backup and upload it as `data/latest.json` (for example in the GitHub Pages repo). The **Reload** button on the home page fetches it.
 
@@ -58,6 +59,7 @@ Rules for `APP_LINES`:
 
 ## Changelog
 
+- **7.88** (Dec 30, 2026): Added a per-event collapse button to the Event Control Center; its open/closed state persists across event renders.
 - **7.87** (Dec 30, 2026): Added sit-out group rotation as a tie-breaker: among equally due candidates after recent-sit checks, the picker prefers combinations with fewer prior co-sits.
 - **7.86** (Dec 17, 2026): Changed DYP/Monster ranking-round sit selection to attendance-adjusted expected-minus-actual sit debt, added eligible-player snapshots to new rounds, and retained first-match newcomer protection with recent-sit tie-breaks.
 - **7.85** (Dec 17, 2026): Added independently collapsible Monster DYP fairness and draw-transparency dashboards to event details. Attendance-adjusted sit expectations exclude incomplete rounds; draw transparency shows saved eligible players, sit-outs and matchups while disclosing that seeds and operator-change history are not recorded.

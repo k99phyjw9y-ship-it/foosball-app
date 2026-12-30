@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.87 | 2026-12-30 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.88 | 2026-12-30 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.87" />
+  <meta name="lcfc-build" content="7.88" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.87 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.88 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2141,7 +2141,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.87</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.88</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -2818,26 +2818,31 @@
             <h3 class="text-base sm:text-lg font-bold text-white mt-1">Event control center</h3>
             <p id="td-ops-status" class="text-xs text-slate-300 mt-1">Live event summary</p>
           </div>
-          <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-bold text-slate-100"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="td-ops-round-label">Round —</span></span>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="td-ops-kpis">
-          <div class="ops-kpi"><div class="ops-kpi-label">Roster</div><div class="ops-kpi-value">0</div></div>
-          <div class="ops-kpi"><div class="ops-kpi-label">Completed</div><div class="ops-kpi-value">0</div></div>
-          <div class="ops-kpi"><div class="ops-kpi-label">Remaining</div><div class="ops-kpi-value">0</div></div>
-          <div class="ops-kpi"><div class="ops-kpi-label">Tables</div><div class="ops-kpi-value">0</div></div>
-        </div>
-        <div class="mt-4">
-          <div class="flex items-center justify-between gap-3 text-[11px] text-slate-300 mb-2"><span>Match completion</span><span id="td-ops-progress-label" class="font-bold text-white">0%</span></div>
-          <div class="ops-progress-track" role="progressbar" aria-label="Match completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="td-ops-progress"><div class="ops-progress-fill" id="td-ops-progress-fill" style="width:0%"></div></div>
-        </div>
-        <div id="td-ops-bonus-pool" class="ops-bonus-pool hidden mt-4 rounded-xl border border-amber-400/30 bg-amber-500/10 px-3.5 py-3" aria-live="polite">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <div class="text-[10px] font-extrabold uppercase tracking-[.14em] text-amber-200">Bonus point pool</div>
-            <div id="td-ops-bonus-split" class="text-[10px] font-bold text-amber-100/90">50/30/20</div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-bold text-slate-100"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="td-ops-round-label">Round —</span></span>
+            <button type="button" id="td-ops-overview-toggle" onclick="toggleTournamentOperationsOverview()" aria-controls="td-ops-overview-body" aria-expanded="true" class="inline-flex items-center rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-bold text-slate-100 transition hover:bg-white/10">Collapse</button>
           </div>
-          <div id="td-ops-bonus-total" class="text-lg font-black text-white tabular-nums">—</div>
-          <div id="td-ops-bonus-meta" class="text-[11px] text-slate-300 mt-0.5">Shown when playoffs start</div>
-          <div id="td-ops-bonus-shares" class="mt-2.5 grid grid-cols-3 gap-2"></div>
+        </div>
+        <div id="td-ops-overview-body">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="td-ops-kpis">
+            <div class="ops-kpi"><div class="ops-kpi-label">Roster</div><div class="ops-kpi-value">0</div></div>
+            <div class="ops-kpi"><div class="ops-kpi-label">Completed</div><div class="ops-kpi-value">0</div></div>
+            <div class="ops-kpi"><div class="ops-kpi-label">Remaining</div><div class="ops-kpi-value">0</div></div>
+            <div class="ops-kpi"><div class="ops-kpi-label">Tables</div><div class="ops-kpi-value">0</div></div>
+          </div>
+          <div class="mt-4">
+            <div class="flex items-center justify-between gap-3 text-[11px] text-slate-300 mb-2"><span>Match completion</span><span id="td-ops-progress-label" class="font-bold text-white">0%</span></div>
+            <div class="ops-progress-track" role="progressbar" aria-label="Match completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="td-ops-progress"><div class="ops-progress-fill" id="td-ops-progress-fill" style="width:0%"></div></div>
+          </div>
+          <div id="td-ops-bonus-pool" class="ops-bonus-pool hidden mt-4 rounded-xl border border-amber-400/30 bg-amber-500/10 px-3.5 py-3" aria-live="polite">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="text-[10px] font-extrabold uppercase tracking-[.14em] text-amber-200">Bonus point pool</div>
+              <div id="td-ops-bonus-split" class="text-[10px] font-bold text-amber-100/90">50/30/20</div>
+            </div>
+            <div id="td-ops-bonus-total" class="text-lg font-black text-white tabular-nums">—</div>
+            <div id="td-ops-bonus-meta" class="text-[11px] text-slate-300 mt-0.5">Shown when playoffs start</div>
+            <div id="td-ops-bonus-shares" class="mt-2.5 grid grid-cols-3 gap-2"></div>
+          </div>
         </div>
       </section>
 
@@ -3138,10 +3143,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.87';
+    const APP_VERSION = '7.88';
     const APP_UPDATED = '2026-12-30';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 17208;
+    const APP_LINES = 17245;
 
     let state = {
       players: [],
@@ -5652,7 +5657,39 @@
       };
     }
 
+    function tournamentOperationsOverviewStorageKey(t) {
+      return 'lcfc_ops_overview_collapsed_v1:' + encodeURIComponent(String((t && (t.id || t.name)) || 'event'));
+    }
+
+    function setTournamentOperationsOverviewCollapsed(collapsed) {
+      const body = document.getElementById('td-ops-overview-body');
+      const button = document.getElementById('td-ops-overview-toggle');
+      if (!body || !button) return;
+      body.classList.toggle('hidden', !!collapsed);
+      button.textContent = collapsed ? 'Expand' : 'Collapse';
+      button.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      button.setAttribute('aria-label', collapsed ? 'Expand event control center' : 'Collapse event control center');
+    }
+
+    function toggleTournamentOperationsOverview() {
+      const body = document.getElementById('td-ops-overview-body');
+      if (!body) return;
+      const collapsed = !body.classList.contains('hidden');
+      setTournamentOperationsOverviewCollapsed(collapsed);
+      const t = getCurrentTournament();
+      if (t) {
+        try { localStorage.setItem(tournamentOperationsOverviewStorageKey(t), collapsed ? '1' : '0'); } catch (e) {}
+      }
+    }
+
+    function syncTournamentOperationsOverview(t) {
+      let collapsed = false;
+      try { collapsed = localStorage.getItem(tournamentOperationsOverviewStorageKey(t)) === '1'; } catch (e) {}
+      setTournamentOperationsOverviewCollapsed(collapsed);
+    }
+
     function renderTournamentOperationsOverview(t) {
+      syncTournamentOperationsOverview(t);
       const kpis = document.getElementById('td-ops-kpis');
       if (!kpis || !t) return;
       const rounds = Array.isArray(t.rounds) ? t.rounds : [];
@@ -5689,13 +5726,13 @@
       // Bonus pool breakdown once playoffs/bracket exist
       let bonusEl = document.getElementById('td-ops-bonus-pool');
       if (!bonusEl) {
-        const ops = document.getElementById('td-ops-overview');
-        if (ops) {
+        const opsBody = document.getElementById('td-ops-overview-body');
+        if (opsBody) {
           bonusEl = document.createElement('div');
           bonusEl.id = 'td-ops-bonus-pool';
           bonusEl.className = 'ops-bonus-pool hidden mt-4 rounded-xl border border-amber-400/30 bg-amber-500/10 px-3.5 py-3';
           bonusEl.innerHTML = '<div class="flex items-center justify-between gap-2 mb-2"><div class="text-[10px] font-extrabold uppercase tracking-[.14em] text-amber-200">Bonus point pool</div><div id="td-ops-bonus-split" class="text-[10px] font-bold text-amber-100/90">50/30/20</div></div><div id="td-ops-bonus-total" class="text-lg font-black text-white tabular-nums">—</div><div id="td-ops-bonus-meta" class="text-[11px] text-slate-300 mt-0.5"></div><div id="td-ops-bonus-shares" class="mt-2.5 grid grid-cols-3 gap-2"></div>';
-          ops.appendChild(bonusEl);
+          opsBody.appendChild(bonusEl);
         }
       }
       if (bonusEl) {
