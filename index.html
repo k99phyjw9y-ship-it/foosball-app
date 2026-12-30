@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.88 | 2026-12-30 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.89 | 2026-12-30 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.88" />
+  <meta name="lcfc-build" content="7.89" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.88 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.89 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2141,7 +2141,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.88</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.89</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3143,10 +3143,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.88';
+    const APP_VERSION = '7.89';
     const APP_UPDATED = '2026-12-30';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 17245;
+    const APP_LINES = 17256;
 
     let state = {
       players: [],
@@ -5927,7 +5927,7 @@
         ? `<p class="mt-3 text-[11px] text-amber-200">Excluded incomplete round record${roundData.excluded.length === 1 ? '' : 's'}: ${roundData.excluded.map(item => 'R' + item.roundNumber).join(', ')}.</p>`
         : '';
       body.innerHTML = `${metricsHtml}
-        <p class="mt-3 text-[11px] leading-relaxed text-slate-300">Expected sits add each recorded round’s sit-out rate for every player present in that round. Spread is the range of actual-minus-expected sits. The picker uses this same attendance-adjusted sit debt, with first-match newcomer protection and tie-breaks that avoid recent sits and repeated sit-out groups.</p>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-300">Expected sits add each recorded round’s sit-out rate for every player present in that round. Spread is the range of actual-minus-expected sits. The picker uses this same attendance-adjusted sit debt, protects first-time players when possible, and avoids recent sits. If an equally due draw would create a third co-sit, it can rotate in a player within one sit of debt.</p>
         ${rows.length ? `<div class="overflow-x-auto mt-3"><div class="min-w-[22rem]"><div class="grid grid-cols-[minmax(0,1fr)_5.5rem_5.5rem] gap-2 px-1 pb-1 text-[9px] font-extrabold uppercase tracking-wider text-slate-400"><span>Player</span><span>Actual / expected</span><span>Balance</span></div>${rowsHtml}</div></div>` : '<p class="mt-3 text-sm text-slate-300">No players are recorded for this event.</p>'}
         ${roundData.valid.length ? '' : '<p class="mt-3 text-sm text-slate-300">No rounds with recorded matchups are available yet, so no fairness comparison can be calculated.</p>'}
         ${excludedHtml}`;
@@ -5977,7 +5977,7 @@
         </div>
         <div class="mt-4"><div class="mb-2 text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Recorded matchups · ${latest.matches.length}</div>${matchesHtml || '<p class="text-xs text-slate-400">No matchup entries are available.</p>'}</div>` : '<p class="mt-3 text-sm text-slate-300">No round with saved matchups and player data is available yet.</p>';
       const rules = [
-        ['Sit-outs', 'Highest attendance-adjusted sit debt first. A first-match grace applies when experienced players can fill the seats; ties avoid recent sits, then favor combinations with fewer prior co-sits before queue order.'],
+        ['Sit-outs', 'Highest attendance-adjusted sit debt first. A first-match grace applies when experienced players can fill the seats; ties avoid recent sits and repeat groups. If the exact debt tier would create a third co-sit, the picker may rotate in someone within one sit of debt before queue order.'],
         ['Partners', partnerRule],
         ['Opponents', 'Matchups minimize overlap with completed prior opponents; random choice breaks ties.'],
         ['Audit limits', 'The app does not store a random seed or post-draw operator-change history, so it cannot certify whether a saved draw was edited.']
@@ -7032,9 +7032,9 @@ function flipRankingMatchCoin(roundNum, matchId) {
             html += `<div class="surface-card rounded-xl px-4 py-3 mb-3 border border-amber-200 bg-amber-50/60">
               <div class="text-[11px] font-semibold text-amber-700 uppercase tracking-wider mb-1">Sit-out rotation</div>
               <p class="text-sm text-slate-700">${playing} play (${matchN} match${matchN === 1 ? '' : 'es'}) · <span class="font-semibold">${need} sit out</span> · ${tables} table${tables > 1 ? 's' : ''} rotate for extras (${activeN} active).</p>
-              <p class="text-xs text-slate-600 mt-1">The picker balances attendance-adjusted sit debt, protects first-time players when possible, and mixes sit-out groups when debt is tied.</p>
+              <p class="text-xs text-slate-600 mt-1">The picker balances attendance-adjusted sit debt, protects first-time players when possible, avoids recent sits, and can rotate in someone within one sit of debt to prevent a third co-sit.</p>
               ${current.length ? `<p class="text-sm mt-1"><span class="font-semibold text-amber-700">This draw:</span> ${escapeHtml(current.join(', '))}</p>` : ''}
-              <p class="text-xs text-slate-500 mt-1">Top sit priority (${debtLabel}; recent sits and queue break ties): ${escapeHtml(waiting.map(r => r.name).join(', ') || '—')}</p>
+              <p class="text-xs text-slate-500 mt-1">Highest debt candidates (${debtLabel}; recent sits and group-rotation rules can adjust selections): ${escapeHtml(waiting.map(r => r.name).join(', ') || '—')}</p>
             </div>`;
           }
         }
@@ -7186,19 +7186,30 @@ function flipRankingMatchCoin(roundNum, matchId) {
       const pickOneFrom = (pool) => {
         if (!pool.length) return null;
         const maxDebt = Math.max.apply(null, pool.map(sitDebt));
-        let tier = pool.filter(p => Math.abs(sitDebt(p) - maxDebt) < 1e-9);
-        // Avoid a back-to-back sit when an equally due candidate did not sit last round
-        const notLast = tier.filter(p => !lastSit.has(p.id));
-        if (notLast.length) tier = notLast;
-        // Soft: avoid sitting in 2 of last 3 rounds
-        const notRecent = tier.filter(p => !prevSit.has(p.id));
-        if (notRecent.length) tier = notRecent;
-        // Mix sit-out groups when the remaining candidates have equal sit debt.
-        if (chosen.length > 0 && tier.length > 1) {
+        const applyRecentSitPreferences = candidates => {
+          let preferred = candidates;
+          const notLast = preferred.filter(p => !lastSit.has(p.id));
+          if (notLast.length) preferred = notLast;
+          const notRecent = preferred.filter(p => !prevSit.has(p.id));
+          if (notRecent.length) preferred = notRecent;
+          return preferred;
+        };
+        let tier = applyRecentSitPreferences(pool.filter(p => Math.abs(sitDebt(p) - maxDebt) < 1e-9));
+        if (chosen.length > 0 && tier.length) {
           const sharedSitCount = player => chosen.reduce((total, other) => total + (coSitCounts.get(sitOutPairKey(player.id, other.id)) || 0), 0);
+          const maxPairRepeat = player => chosen.reduce((max, other) => Math.max(max, coSitCounts.get(sitOutPairKey(player.id, other.id)) || 0), 0);
+          const minPairRepeat = Math.min(...tier.map(maxPairRepeat));
+          if (minPairRepeat >= 2) {
+            // Prevent a third co-sit when a candidate within one sit of debt can rotate in.
+            const rotationPool = pool.filter(p => maxDebt - sitDebt(p) <= 1 + 1e-9);
+            const rotationTier = applyRecentSitPreferences(rotationPool);
+            const rotationMinRepeat = Math.min(...rotationTier.map(maxPairRepeat));
+            if (rotationMinRepeat < minPairRepeat) {
+              tier = rotationTier.filter(player => maxPairRepeat(player) === rotationMinRepeat);
+            }
+          }
           const minShared = Math.min(...tier.map(sharedSitCount));
-          const lessRepeated = tier.filter(player => sharedSitCount(player) === minShared);
-          if (lessRepeated.length) tier = lessRepeated;
+          tier = tier.filter(player => sharedSitCount(player) === minShared);
         }
         // Ring order: earlier in queue sits first
         tier.sort((a, b) => {

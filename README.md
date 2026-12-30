@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.88 (Dec 30, 2026)
+**Current version:** 7.89 (Dec 30, 2026)
 
 ## Downloads
 
@@ -13,7 +13,7 @@ The whole app is a single static file: `index.html`.
 
 - **Events:** Singles, Doubles, DYP and Monster DYP, with single or double elimination playoffs.
 - **Event Control Center:** collapsible operations overview with its open/closed preference saved per event.
-- **Monster DYP dashboards:** collapsible fairness compares actual sit-outs with attendance-adjusted expectations; draw transparency shows the latest verifiable round's eligible players, sit-outs and pairings. The shared DYP/Monster sit-out picker prioritizes attendance-adjusted expected-minus-actual sit debt, protects a player's first match when experienced players can fill seats, and favors mixing sit-out groups when candidates are otherwise equally due. Incomplete rounds are excluded from fairness calculations; new rounds record their eligible roster.
+- **Monster DYP dashboards:** collapsible fairness compares actual sit-outs with attendance-adjusted expectations; draw transparency shows the latest verifiable round's eligible players, sit-outs and pairings. The shared DYP/Monster sit-out picker prioritizes attendance-adjusted expected-minus-actual sit debt and protects a player's first match when experienced players can fill seats. It avoids recent sits and repeat sit-out groups; when an exact debt tie would create a third co-sit, it can rotate in someone within one sit of debt. Incomplete rounds are excluded from fairness calculations; new rounds record their eligible roster.
 - **Players:** a club roster with a Singles and a Doubles ranking for each player.
 - **Club ranking:** points are applied from finished events. Singles events feed Singles points, and Doubles / DYP / Monster events feed Doubles points. Both start at 2,000.
 - **Bonus pool:** when playoffs are drawn, the pool is locked at 1% of the field's ranking points for the event's discipline (not the combined total). It is split among the top three finishers, 50/30/20 by default or 60/30/10 if you switch the split.
@@ -59,6 +59,7 @@ Rules for `APP_LINES`:
 
 ## Changelog
 
+- **7.89** (Dec 30, 2026): Adds a one-sit debt fallback to avoid a third co-sit when a less-repeated option remains after recent-sit preferences, while retaining attendance-adjusted sit-debt priority.
 - **7.88** (Dec 30, 2026): Added a per-event collapse button to the Event Control Center; its open/closed state persists across event renders.
 - **7.87** (Dec 30, 2026): Added sit-out group rotation as a tie-breaker: among equally due candidates after recent-sit checks, the picker prefers combinations with fewer prior co-sits.
 - **7.86** (Dec 17, 2026): Changed DYP/Monster ranking-round sit selection to attendance-adjusted expected-minus-actual sit debt, added eligible-player snapshots to new rounds, and retained first-match newcomer protection with recent-sit tie-breaks.
