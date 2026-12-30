@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.79 | 2026-12-16 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.81 | 2026-12-17 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.79" />
+  <meta name="lcfc-build" content="7.81" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.79 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.81 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2129,7 +2129,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.79</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.81</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3110,10 +3110,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.79';
-    const APP_UPDATED = '2026-12-16';
+    const APP_VERSION = '7.81';
+    const APP_UPDATED = '2026-12-17';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16901;
+    const APP_LINES = 16932;
 
     let state = {
       players: [],
@@ -3358,9 +3358,11 @@
     }
 
     function clubSnapshotUrl() {
-      // Relative to current page so GitHub Pages project sites work ( /repo/data/latest.json )
-      const base = (typeof location !== 'undefined' && location.href) ? location.href : '';
+      // Normalize slashless GitHub Pages project URLs so snapshots stay under that repo path.
       try {
+        const base = new URL(location.href);
+        const lastSegment = base.pathname.split('/').pop() || '';
+        if (!base.pathname.endsWith('/') && !/\.[^/]+$/.test(lastSegment)) base.pathname += '/';
         const u = new URL(CLUB_SNAPSHOT_PATH, base);
         u.searchParams.set('v', String(Date.now())); // cache-bust
         return u.toString();
@@ -12070,19 +12072,22 @@ function buildTieredPlayoffTeams(t, standings) {
      * Completed matches with a recorded clock (timerStartAt → timerEndedAt).
      * Duration is elapsed match time after the 30s grace (timerStartAt is when the clock starts).
      */
-    function collectTimedCompletedMatches() {
+    function collectTimedCompletedMatches({ includeSandbox = false } = {}) {
       const out = [];
       const push = (t, m, nameA, nameB, entA, entB) => {
         if (!m || m.void) return;
         const done = m.status === 'done' || m.winner ||
           (m.scoreA != null && m.scoreB != null && !(m.scoreA === 0 && m.scoreB === 0) && m.scoreA !== m.scoreB);
         if (!done) return;
-        if (m.timerStartAt == null || m.timerEndedAt == null) return;
-        const ms = m.timerEndedAt - m.timerStartAt;
+        const startedAt = m.timerStartAt != null ? m.timerStartAt : m.timerStartedAt;
+        const ms = m.timerEndedAt != null && startedAt != null
+          ? Number(m.timerEndedAt) - Number(startedAt)
+          : (m.durationMs != null ? Number(m.durationMs) : null);
+        if (ms == null) return;
         // Ignore negative / absurd (>3h) clocks
         if (!(ms >= 0) || ms > 3 * 60 * 60 * 1000) return;
-        const aIds = (typeof entityPlayerIds === 'function') ? entityPlayerIds(entA) : [];
-        const bIds = (typeof entityPlayerIds === 'function') ? entityPlayerIds(entB) : [];
+        const aIds = (typeof resolveMatchPlayerIds === 'function') ? resolveMatchPlayerIds(t, entA) : [];
+        const bIds = (typeof resolveMatchPlayerIds === 'function') ? resolveMatchPlayerIds(t, entB) : [];
         out.push({
           ms,
           nameA: nameA || 'TBD',
@@ -12093,7 +12098,7 @@ function buildTieredPlayoffTeams(t, standings) {
         });
       };
       (state.tournaments || []).forEach(t => {
-        if (typeof isSandboxTournament === 'function' && isSandboxTournament(t)) return;
+        if (!includeSandbox && typeof isSandboxTournament === 'function' && isSandboxTournament(t)) return;
         (t.rounds || []).forEach(r => {
           (r.matches || []).forEach(m => {
             push(t, m, m.entityA?.name, m.entityB?.name, m.entityA, m.entityB);
@@ -12128,6 +12133,28 @@ function buildTieredPlayoffTeams(t, standings) {
     }
 
     
+    /** Total elapsed match-clock time per player across all completed timed events. */
+    function computePlayingMinutesAwards() {
+      const totals = new Map();
+      const playerById = new Map((state.players || []).map(p => [p.id, p]));
+      collectTimedCompletedMatches({ includeSandbox: true }).forEach(match => {
+        new Set(match.playerIds || []).forEach(pid => {
+          const player = playerById.get(pid);
+          if (!player) return;
+          const row = totals.get(pid) || { name: player.name || '?', ms: 0, matches: 0 };
+          row.ms += match.ms;
+          row.matches++;
+          totals.set(pid, row);
+        });
+      });
+      const rows = [...totals.values()];
+      if (!rows.length) return { most: null, least: null };
+      const byMost = rows.slice().sort((a, b) => b.ms - a.ms || a.name.localeCompare(b.name));
+      const byLeast = rows.slice().sort((a, b) => a.ms - b.ms || a.name.localeCompare(b.name));
+      const pack = row => ({ name: row.name, ms: row.ms, minutes: Math.round(row.ms / 6000) / 10, matches: row.matches });
+      return { most: pack(byMost[0]), least: pack(byLeast[0]) };
+    }
+
     /** Extra crazy awards: Blitzes, Table Ghost, Giant Killer, Serve Luck (display only). */
     function computeExtraCrazyAwardHolders() {
       const blitz = {}; // pid -> { sumMs, n, name }
@@ -12459,6 +12486,7 @@ function buildTieredPlayoffTeams(t, standings) {
       const drama = computeDramaAndStreakStats();
       const playoffWins = computePlayoffWinCounts();
       const speed = computeSpeedAwards();
+      const playingMinutes = computePlayingMinutesAwards();
       const extra = (typeof computeExtraCrazyAwardHolders === 'function')
         ? computeExtraCrazyAwardHolders()
         : { blitzer: null, ghost: null, killer: null, serveLuck: null, mostServes: null, leastServes: null, shutoutShield: null, playoffConversion: null };
@@ -12565,10 +12593,12 @@ function buildTieredPlayoffTeams(t, standings) {
         { emoji: '🏁', label: 'Playoff Conversion', desc: 'Best playoff win rate (5+ matches)', holder: extra.playoffConversion, detail: p => `${(p.wr * 100).toFixed(0)}% · ${p.wins}-${p.played - p.wins}`, isMatch: true },
         { emoji: '🛡️', label: 'Shutout Shield', desc: 'Most shutout wins (5+ matches)', holder: extra.shutoutShield, detail: p => `${p.shutouts} shutout wins · ${p.played} played`, isMatch: true },
         { emoji: '📅', label: 'Attendance Rate', desc: 'Highest attendance in finished events (5+)', holder: attendanceRate, detail: p => `${(p.rate * 100).toFixed(0)}% · ${p.attended}/${p.events} events`, isMatch: true },
-        // Match clocks (need timerStartAt / timerEndedAt on completed matches)
+        // Match clocks (completed timed matches across all event types)
         { emoji: '🐇', label: 'Hare', desc: 'Shortest timed match', holder: speed.hare, detail: p => `${p.time} · ${p.eventName}`, isMatch: true },
         { emoji: '🐢', label: 'Tortoise', desc: 'Longest timed match', holder: speed.tortoise, detail: p => `${p.time} · ${p.eventName}`, isMatch: true },
-        { emoji: '⚡', label: 'Blitzes', desc: 'Fastest average match (3+ timed)', holder: extra.blitzer, detail: p => `${p.avgLabel} avg · ${p.n} timed`, isMatch: true },
+        { emoji: '⌛', label: 'Most Playing Minutes', desc: 'Most total time in completed timed matches (all events)', holder: playingMinutes.most, detail: p => `${p.minutes.toFixed(1)} min · ${p.matches} timed match${p.matches === 1 ? '' : 'es'}`, isMatch: true },
+        { emoji: '⏳', label: 'Least Playing Minutes', desc: 'Least total time in completed timed matches (1+ timed match)', holder: playingMinutes.least, detail: p => `${p.minutes.toFixed(1)} min · ${p.matches} timed match${p.matches === 1 ? '' : 'es'}`, isMatch: true },
+        { emoji: '⚡', label: 'Blitzes', desc: 'Fastest average match (3+ timed)', holder: extra.blitzer, detail: p => `${p.avgLabel} avg · ${p.n} timed`, isMatch: true }
         { emoji: '👻', label: 'Table Ghost', desc: 'Best win rate on one table (5+ there)', holder: extra.ghost, detail: p => `T${p.table} · ${(p.wr*100).toFixed(0)}% · ${p.wins}-${p.played - p.wins}`, isMatch: true },
         { emoji: '🗡️', label: 'Giant Killer', desc: 'Most underdog playoff wins', holder: extra.killer, detail: p => `${p.wins} lower-seed wins`, isMatch: true },
         { emoji: '🎲', label: 'Serve Luck', desc: 'Best win rate when serving (5+)', holder: extra.serveLuck, detail: p => `${(p.wr*100).toFixed(0)}% · ${p.wins}-${p.played - p.wins} on serve`, isMatch: true },

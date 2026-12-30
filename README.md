@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.79 (Dec 16, 2026)
+**Current version:** 7.81 (Dec 17, 2026)
 
 ## Downloads
 
@@ -17,7 +17,7 @@ The whole app is a single static file: `index.html`.
 - **Bonus pool:** when playoffs are drawn, the pool is locked at 1% of the field's ranking points for the event's discipline (not the combined total). It is split among the top three finishers, 50/30/20 by default or 60/30/10 if you switch the split.
 - **Home page:** current event list. **Recent** shows unfinished events plus finished events from the **current calendar month and the previous calendar month** only. Everything older finished goes into a collapsed **Older events** folder, grouped by month/year.
 - **Match cards:** split matchup cards without redundant Team A / Team B labels across ranking rounds and playoff match views. Team colors match the Enter Score modal (blue for A, amber for B), with serve status, coin-toss controls, win projections, timers and score actions retained.
-- **Awards:** career leaders, form/drama, playoff and match-clock awards in the Stats tab. Includes **Serve Luck** (best win rate when serving, 5+ serve matches), **Most Serves** (most matches served, 5+), **Least Serves** (fewest matches served on record), **Shutout Shield** (most shutout wins, 5+ matches), **Consistency** (lowest normalized finish variation across 5+ completed playoffs), and **Playoff Conversion** (best playoff win rate, 5+ matches). **Attendance Rate** compares roster entries with completed-match appearances across finished events with recorded matches (5+ events); this is a participation proxy, not a check-in record. Serve data comes from each match's recorded coin toss.
+- **Awards:** career leaders, form/drama, playoff and match-clock awards in the Stats tab. Includes **Serve Luck** (best win rate when serving, 5+ serve matches), **Most Serves** (most matches served, 5+), **Least Serves** (fewest matches served on record), **Most Playing Minutes** and **Least Playing Minutes** (cumulative time in completed timed matches across all events, including sandbox events; at least one timed match), **Shutout Shield** (most shutout wins, 5+ matches), **Consistency** (lowest normalized finish variation across 5+ completed playoffs), and **Playoff Conversion** (best playoff win rate, 5+ matches). **Attendance Rate** compares roster entries with completed-match appearances across finished events with recorded matches (5+ events); this is a participation proxy, not a check-in record. Serve data comes from each match's recorded coin toss.
 - **Extras:** sandbox events, conflict lock for parallel events, spectator/TV view with match announcements, stats, and operator mode for editing.
 
 ## Running it
@@ -57,6 +57,8 @@ Rules for `APP_LINES`:
 
 ## Changelog
 
+- **7.81** (Dec 17, 2026): Added Most/Least Playing Minutes Awards, aggregating completed timed matches across all events, including sandbox events.
+- **7.80** (Dec 16, 2026): Normalized snapshot URL resolution for slashless GitHub Pages project URLs so `data/latest.json` stays under the deployed project path.
 - **7.79** (Dec 16, 2026): Replaced the Player DNA radar/index with an evidence-based scout report and scoreline-margin breakdown, retained the archetype, and surfaced raw match measures with sample sizes.
 - **7.78** (Dec 16, 2026): Reworked the player profile into one scrollable dashboard with quick-jump controls, and made Season stats year-specific using official completed matches, event date with creation-date fallback, and 3 points per win.
 - **7.77** (Dec 16, 2026): Applied event-step rendering to both the profile rank chart and the exported player card, removing the remaining smooth-line renderer.
