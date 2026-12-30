@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.89 | 2026-12-30 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.90 | 2026-12-30 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.89" />
+  <meta name="lcfc-build" content="7.90" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.89 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.90 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2141,7 +2141,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.89</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.90</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3143,10 +3143,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.89';
+    const APP_VERSION = '7.90';
     const APP_UPDATED = '2026-12-30';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 17256;
+    const APP_LINES = 17336;
 
     let state = {
       players: [],
@@ -5927,7 +5927,7 @@
         ? `<p class="mt-3 text-[11px] text-amber-200">Excluded incomplete round record${roundData.excluded.length === 1 ? '' : 's'}: ${roundData.excluded.map(item => 'R' + item.roundNumber).join(', ')}.</p>`
         : '';
       body.innerHTML = `${metricsHtml}
-        <p class="mt-3 text-[11px] leading-relaxed text-slate-300">Expected sits add each recorded round’s sit-out rate for every player present in that round. Spread is the range of actual-minus-expected sits. The picker uses this same attendance-adjusted sit debt, protects first-time players when possible, and avoids recent sits. If an equally due draw would create a third co-sit, it can rotate in a player within one sit of debt.</p>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-300">Expected sits add each recorded round’s sit-out rate for every player present in that round. Spread is the range of actual-minus-expected sits. Sit-outs follow a persistent round-robin queue that advances only when a round is recorded. First-match players are protected when experienced sitters can fill the slots; recent sits and repeat co-sitters are avoided using up to a one-sit debt window when possible.</p>
         ${rows.length ? `<div class="overflow-x-auto mt-3"><div class="min-w-[22rem]"><div class="grid grid-cols-[minmax(0,1fr)_5.5rem_5.5rem] gap-2 px-1 pb-1 text-[9px] font-extrabold uppercase tracking-wider text-slate-400"><span>Player</span><span>Actual / expected</span><span>Balance</span></div>${rowsHtml}</div></div>` : '<p class="mt-3 text-sm text-slate-300">No players are recorded for this event.</p>'}
         ${roundData.valid.length ? '' : '<p class="mt-3 text-sm text-slate-300">No rounds with recorded matchups are available yet, so no fairness comparison can be calculated.</p>'}
         ${excludedHtml}`;
@@ -5977,9 +5977,9 @@
         </div>
         <div class="mt-4"><div class="mb-2 text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Recorded matchups · ${latest.matches.length}</div>${matchesHtml || '<p class="text-xs text-slate-400">No matchup entries are available.</p>'}</div>` : '<p class="mt-3 text-sm text-slate-300">No round with saved matchups and player data is available yet.</p>';
       const rules = [
-        ['Sit-outs', 'Highest attendance-adjusted sit debt first. A first-match grace applies when experienced players can fill the seats; ties avoid recent sits and repeat groups. If the exact debt tier would create a third co-sit, the picker may rotate in someone within one sit of debt before queue order.'],
+        ['Sit-outs', 'Persistent round-robin order with attendance-adjusted sit debt. New players get a first-match grace when experienced players can fill the seats; recent sits and repeat co-sitters are avoided using up to a one-sit debt window when possible. The ring advances only when a ranking round is saved.'],
         ['Partners', partnerRule],
-        ['Opponents', 'Matchups minimize overlap with completed prior opponents; random choice breaks ties.'],
+        ['Opponents', 'Avoid direct rematches from the immediately previous round when possible, then minimize lifetime overlap with completed prior opponents.'],
         ['Audit limits', 'The app does not store a random seed or post-draw operator-change history, so it cannot certify whether a saved draw was edited.']
       ];
       body.innerHTML = `${warningHtml}${drawHtml}
@@ -7032,7 +7032,7 @@ function flipRankingMatchCoin(roundNum, matchId) {
             html += `<div class="surface-card rounded-xl px-4 py-3 mb-3 border border-amber-200 bg-amber-50/60">
               <div class="text-[11px] font-semibold text-amber-700 uppercase tracking-wider mb-1">Sit-out rotation</div>
               <p class="text-sm text-slate-700">${playing} play (${matchN} match${matchN === 1 ? '' : 'es'}) · <span class="font-semibold">${need} sit out</span> · ${tables} table${tables > 1 ? 's' : ''} rotate for extras (${activeN} active).</p>
-              <p class="text-xs text-slate-600 mt-1">The picker balances attendance-adjusted sit debt, protects first-time players when possible, avoids recent sits, and can rotate in someone within one sit of debt to prevent a third co-sit.</p>
+              <p class="text-xs text-slate-600 mt-1">A persistent round-robin queue advances only when a round is created. The picker protects first-time players and avoids recent sits or repeat co-sitters, using up to a one-sit debt window when possible.</p>
               ${current.length ? `<p class="text-sm mt-1"><span class="font-semibold text-amber-700">This draw:</span> ${escapeHtml(current.join(', '))}</p>` : ''}
               <p class="text-xs text-slate-500 mt-1">Highest debt candidates (${debtLabel}; recent sits and group-rotation rules can adjust selections): ${escapeHtml(waiting.map(r => r.name).join(', ') || '—')}</p>
             </div>`;
@@ -7130,8 +7130,8 @@ function flipRankingMatchCoin(roundNum, matchId) {
     }
 
     /**
-     * Attendance-adjusted sit-debt picker.
-     * Protect a player's first match when experienced players can fill the seats; avoid repeat sit-out groups and recent sits on ties.
+     * Attendance-adjusted sit-debt picker with a persistent, round-advanced rotation ring.
+     * Protect first-match players; use a one-sit debt window to avoid recent sits and repeat sit-out groups when possible.
      */
     function pickFairSitOuts(t, players, needed) {
       if (needed <= 0 || !players.length) return [];
@@ -7155,28 +7155,22 @@ function flipRankingMatchCoin(roundNum, matchId) {
       if (prevRound && prevRound.sitOutIds && prevRound.sitOutIds.length) {
         prevRound.sitOutIds.forEach(id => prevSit.add(id));
       }
-      // Sit ring: stable while active set unchanged; rebuild when join/leave
+      // Keep a persistent ring order; add new entrants at the tail instead of re-sorting by name.
       const activeIds = new Set(players.map(p => p.id));
-      const ringKey = players.map(p => p.id).slice().sort().join('|');
-      if (!Array.isArray(t.sitOutQueue)) t.sitOutQueue = [];
-      if (t._sitRingKey !== ringKey) {
-        t._sitRingKey = ringKey;
-        // Rebuild ring: fewest sits first, then prior queue order, then name
-        const prevQ = t.sitOutQueue.filter(id => activeIds.has(id));
-        const ordered = players.slice().sort((a, b) => {
-          const debtA = sitDebt(a), debtB = sitDebt(b);
-          if (Math.abs(debtA - debtB) > 1e-9) return debtB - debtA;
-          const ia = prevQ.indexOf(a.id), ib = prevQ.indexOf(b.id);
-          const ra = ia < 0 ? 9999 : ia, rb = ib < 0 ? 9999 : ib;
-          if (ra !== rb) return ra - rb;
-          return String(a.name || '').localeCompare(String(b.name || ''));
-        });
-        t.sitOutQueue = ordered.map(p => p.id);
+      if (t.sitOutQueueVersion !== 2) {
+        t.sitOutQueue = shuffle(players.slice()).map(player => player.id);
+        t.sitOutQueueVersion = 2;
       } else {
-        t.sitOutQueue = t.sitOutQueue.filter(id => activeIds.has(id));
-        players.forEach(p => {
-          if (!t.sitOutQueue.includes(p.id)) t.sitOutQueue.push(p.id);
+        const queueIds = [];
+        const queuedIds = new Set();
+        (Array.isArray(t.sitOutQueue) ? t.sitOutQueue : []).forEach(id => {
+          if (activeIds.has(id) && !queuedIds.has(id)) {
+            queueIds.push(id);
+            queuedIds.add(id);
+          }
         });
+        const newIds = shuffle(players.filter(player => !queuedIds.has(player.id))).map(player => player.id);
+        t.sitOutQueue = queueIds.concat(newIds);
       }
       const queueIds = t.sitOutQueue.slice();
 
@@ -7186,62 +7180,82 @@ function flipRankingMatchCoin(roundNum, matchId) {
       const pickOneFrom = (pool) => {
         if (!pool.length) return null;
         const maxDebt = Math.max.apply(null, pool.map(sitDebt));
-        const applyRecentSitPreferences = candidates => {
-          let preferred = candidates;
-          const notLast = preferred.filter(p => !lastSit.has(p.id));
-          if (notLast.length) preferred = notLast;
-          const notRecent = preferred.filter(p => !prevSit.has(p.id));
-          if (notRecent.length) preferred = notRecent;
-          return preferred;
-        };
-        let tier = applyRecentSitPreferences(pool.filter(p => Math.abs(sitDebt(p) - maxDebt) < 1e-9));
+        const recentSitPenalty = player => (lastSit.has(player.id) ? 2 : 0) + (prevSit.has(player.id) ? 1 : 0);
+        const maxDebtTier = pool.filter(player => Math.abs(sitDebt(player) - maxDebt) < 1e-9);
+        let bestRecentPenalty = Math.min(...maxDebtTier.map(recentSitPenalty));
+        let tier = maxDebtTier.filter(player => recentSitPenalty(player) === bestRecentPenalty);
+
+        // If the due tier only offers recent sitters, use the one-sit fairness band to avoid a repeat sit.
+        if (bestRecentPenalty > 0) {
+          const rotationPool = pool.filter(player => maxDebt - sitDebt(player) <= 1 + 1e-9 && recentSitPenalty(player) < bestRecentPenalty);
+          if (rotationPool.length) {
+            bestRecentPenalty = Math.min(...rotationPool.map(recentSitPenalty));
+            const bestRotationDebt = Math.max(...rotationPool.filter(player => recentSitPenalty(player) === bestRecentPenalty).map(sitDebt));
+            tier = rotationPool.filter(player => recentSitPenalty(player) === bestRecentPenalty && Math.abs(sitDebt(player) - bestRotationDebt) < 1e-9);
+          }
+        }
+
         if (chosen.length > 0 && tier.length) {
           const sharedSitCount = player => chosen.reduce((total, other) => total + (coSitCounts.get(sitOutPairKey(player.id, other.id)) || 0), 0);
           const maxPairRepeat = player => chosen.reduce((max, other) => Math.max(max, coSitCounts.get(sitOutPairKey(player.id, other.id)) || 0), 0);
           const minPairRepeat = Math.min(...tier.map(maxPairRepeat));
-          if (minPairRepeat >= 2) {
-            // Prevent a third co-sit when a candidate within one sit of debt can rotate in.
-            const rotationPool = pool.filter(p => maxDebt - sitDebt(p) <= 1 + 1e-9);
-            const rotationTier = applyRecentSitPreferences(rotationPool);
-            const rotationMinRepeat = Math.min(...rotationTier.map(maxPairRepeat));
-            if (rotationMinRepeat < minPairRepeat) {
-              tier = rotationTier.filter(player => maxPairRepeat(player) === rotationMinRepeat);
+          if (minPairRepeat >= 1) {
+            // Avoid repeating any sit-out pair when a similarly due, equally recent player is available.
+            const rotationPool = pool.filter(player => maxDebt - sitDebt(player) <= 1 + 1e-9 && recentSitPenalty(player) <= bestRecentPenalty);
+            if (rotationPool.length) {
+              const rotationRecentPenalty = Math.min(...rotationPool.map(recentSitPenalty));
+              const recentRotationPool = rotationPool.filter(player => recentSitPenalty(player) === rotationRecentPenalty);
+              const rotationMinRepeat = Math.min(...recentRotationPool.map(maxPairRepeat));
+              if (rotationMinRepeat < minPairRepeat) {
+                const leastRepeated = recentRotationPool.filter(player => maxPairRepeat(player) === rotationMinRepeat);
+                const bestRotationDebt = Math.max(...leastRepeated.map(sitDebt));
+                tier = leastRepeated.filter(player => Math.abs(sitDebt(player) - bestRotationDebt) < 1e-9);
+                bestRecentPenalty = rotationRecentPenalty;
+              }
             }
           }
           const minShared = Math.min(...tier.map(sharedSitCount));
           tier = tier.filter(player => sharedSitCount(player) === minShared);
         }
-        // Ring order: earlier in queue sits first
-        tier.sort((a, b) => {
-          const ia = queueIds.indexOf(a.id);
-          const ib = queueIds.indexOf(b.id);
-          const ra = ia < 0 ? 9999 : ia;
-          const rb = ib < 0 ? 9999 : ib;
-          if (ra !== rb) return ra - rb;
-          return Math.random() - 0.5;
-        });
+
+        // Ring order: earlier in queue sits first.
+        tier.sort((a, b) => queueIds.indexOf(a.id) - queueIds.indexOf(b.id));
         return tier[0] || null;
       };
 
-      // 1) Veterans (played ≥1 ranking match) fill sit slots first
-      // 2) Rookies (never played — e.g. just added) only sit if still short of needed
+      // Keep first-match protection: experienced players fill sit slots before first-time players.
       while (chosen.length < needed && remaining.length) {
-        const veterans = remaining.filter(p => (played[p.id] || 0) > 0);
-        const rookies = remaining.filter(p => (played[p.id] || 0) === 0);
+        const veterans = remaining.filter(player => (played[player.id] || 0) > 0);
+        const rookies = remaining.filter(player => (played[player.id] || 0) === 0);
         const pool = veterans.length ? veterans : rookies;
         const pick = pickOneFrom(pool);
         if (!pick) break;
         chosen.push(pick);
-        const idx = remaining.findIndex(p => p.id === pick.id);
+        const idx = remaining.findIndex(player => player.id === pick.id);
         if (idx >= 0) remaining.splice(idx, 1);
       }
 
-      const chosenIds = chosen.map(p => p.id);
-      const restQ = queueIds.filter(id => !chosenIds.includes(id) && activeIds.has(id));
-      const notInQueue = players.map(p => p.id).filter(id => !restQ.includes(id) && !chosenIds.includes(id));
-      // Rotate: unchosen keep order, new active players, then those who just sat (end of ring)
-      t.sitOutQueue = restQ.concat(notInQueue).concat(chosenIds);
       return chosen;
+    }
+
+    function advanceSitOutQueue(t, eligiblePlayerIds, sitOutIds) {
+      const eligibleIds = new Set(eligiblePlayerIds || []);
+      const queueIds = [];
+      const queuedIds = new Set();
+      const priorQueue = t.sitOutQueueVersion === 2 && Array.isArray(t.sitOutQueue)
+        ? t.sitOutQueue
+        : shuffle((eligiblePlayerIds || []).slice());
+      priorQueue.forEach(id => {
+        if (eligibleIds.has(id) && !queuedIds.has(id)) {
+          queueIds.push(id);
+          queuedIds.add(id);
+        }
+      });
+      const newIds = shuffle((eligiblePlayerIds || []).filter(id => !queuedIds.has(id)));
+      const chosenIds = (sitOutIds || []).filter(id => eligibleIds.has(id));
+      const chosenSet = new Set(chosenIds);
+      t.sitOutQueue = queueIds.concat(newIds).filter(id => !chosenSet.has(id)).concat(chosenIds);
+      t.sitOutQueueVersion = 2;
     }
 
     function pairKey(idA, idB) {
@@ -7764,43 +7778,108 @@ function flipRankingMatchCoin(roundNum, matchId) {
       return score;
     }
 
+    /** Opponent overlap from the immediately previous saved ranking round, even if its scores are pending. */
+    function rankingRecentOpponentOverlap(t, entA, entB) {
+      const setA = (typeof entityPlayerIds === 'function') ? entityPlayerIds(entA) : [];
+      const setB = (typeof entityPlayerIds === 'function') ? entityPlayerIds(entB) : [];
+      const rounds = Array.isArray(t.rounds) ? t.rounds : [];
+      const lastRound = rounds[rounds.length - 1];
+      const matches = lastRound && Array.isArray(lastRound.matches) ? lastRound.matches : [];
+      if (!setA.length || !setB.length || !matches.length) return 0;
+      let score = 0;
+      matches.forEach(match => {
+        if (!match || match.void) return;
+        const sideA = entityPlayerIds(match.entityA || match.a?.entity);
+        const sideB = entityPlayerIds(match.entityB || match.b?.entity);
+        setA.forEach(idA => setB.forEach(idB => {
+          if ((sideA.includes(idA) && sideB.includes(idB)) || (sideB.includes(idA) && sideA.includes(idB))) score += 1;
+        }));
+      });
+      return score;
+    }
+
     /**
-     * Build ranking matches: Swiss-ish — prefer opponents not faced recently.
+     * Build ranking matches: minimize last-round rematches first, then lifetime opponent overlap.
      */
     function pairRankingEntities(t, ranked) {
       const tableCount = Math.max(1, parseInt(t.tables, 10) || 3);
-      const remaining = ranked.slice();
-      const matches = [];
-      while (remaining.length >= 2) {
-        const a = remaining.shift();
-        // Prefer lowest opponent overlap; shuffle among equals
-        let best = null;
-        let bestScore = Infinity;
-        const candidates = [];
-        for (let i = 0; i < remaining.length; i++) {
-          const sc = rankingOpponentOverlap(t, a, remaining[i]);
-          if (sc < bestScore) {
-            bestScore = sc;
-            candidates.length = 0;
-            candidates.push(i);
-          } else if (sc === bestScore) {
-            candidates.push(i);
+      const pairs = [];
+      if (ranked.length >= 2 && ranked.length <= 12 && ranked.length % 2 === 0) {
+        const scoreCache = new Map();
+        const pairScores = (a, b) => {
+          const key = pairKey(a.id, b.id);
+          if (!scoreCache.has(key)) {
+            scoreCache.set(key, {
+              recent: rankingRecentOpponentOverlap(t, a, b),
+              total: rankingOpponentOverlap(t, a, b)
+            });
           }
+          return scoreCache.get(key);
+        };
+        let bestRecent = Infinity;
+        let bestTotal = Infinity;
+        let bestPairs = null;
+        let bestCount = 0;
+        const searchPairings = (remaining, chosen, recentTotal, totalOverlap) => {
+          if (recentTotal > bestRecent || (recentTotal === bestRecent && totalOverlap > bestTotal)) return;
+          if (!remaining.length) {
+            const better = recentTotal < bestRecent || (recentTotal === bestRecent && totalOverlap < bestTotal);
+            if (better) {
+              bestRecent = recentTotal;
+              bestTotal = totalOverlap;
+              bestPairs = chosen;
+              bestCount = 1;
+            } else if (recentTotal === bestRecent && totalOverlap === bestTotal) {
+              bestCount += 1;
+              if (Math.random() < 1 / bestCount) bestPairs = chosen;
+            }
+            return;
+          }
+          const first = remaining[0];
+          const candidateIndexes = shuffle(Array.from({ length: remaining.length - 1 }, (_, index) => index + 1));
+          candidateIndexes.forEach(index => {
+            const opponent = remaining[index];
+            const score = pairScores(first, opponent);
+            const next = remaining.slice(1);
+            next.splice(index - 1, 1);
+            searchPairings(next, chosen.concat([[first, opponent]]), recentTotal + score.recent, totalOverlap + score.total);
+          });
+        };
+        searchPairings(ranked.slice(), [], 0, 0);
+        pairs.push(...(bestPairs || []));
+      } else {
+        const remaining = ranked.slice();
+        while (remaining.length >= 2) {
+          const a = remaining.shift();
+          let bestRecent = Infinity;
+          let bestTotal = Infinity;
+          const candidates = [];
+          for (let i = 0; i < remaining.length; i++) {
+            const recent = rankingRecentOpponentOverlap(t, a, remaining[i]);
+            const total = rankingOpponentOverlap(t, a, remaining[i]);
+            if (recent < bestRecent || (recent === bestRecent && total < bestTotal)) {
+              bestRecent = recent;
+              bestTotal = total;
+              candidates.length = 0;
+              candidates.push(i);
+            } else if (recent === bestRecent && total === bestTotal) {
+              candidates.push(i);
+            }
+          }
+          const pick = candidates[Math.floor(Math.random() * candidates.length)];
+          pairs.push([a, remaining.splice(pick, 1)[0]]);
         }
-        const pick = candidates[Math.floor(Math.random() * candidates.length)];
-        const b = remaining.splice(pick, 1)[0];
-        matches.push({
-          id: uid(),
-          entityA: a,
-          entityB: b,
-          scoreA: null,
-          scoreB: null,
-          table: (matches.length % tableCount) + 1,
-          onDeck: matches.length >= tableCount,
-          status: 'pending'
-        });
       }
-      return matches;
+      return pairs.map(([a, b], index) => ({
+        id: uid(),
+        entityA: a,
+        entityB: b,
+        scoreA: null,
+        scoreB: null,
+        table: (index % tableCount) + 1,
+        onDeck: index >= tableCount,
+        status: 'pending'
+      }));
     }
 
     // ==================== GENERATE ROUND ====================
@@ -7873,6 +7952,7 @@ function flipRankingMatchCoin(roundNum, matchId) {
       const roundRecord = { number: t.currentRound, matches, sitOutIds, teams: roundTeams };
       if (t.type === 'monster' || t.type === 'dyp') roundRecord.eligiblePlayerIds = eligiblePlayerIds;
       t.rounds.push(roundRecord);
+      if (t.type === 'monster' || t.type === 'dyp') advanceSitOutQueue(t, eligiblePlayerIds, sitOutIds);
       t.currentSitOutIds = [];
       t.status = 'active';
       saveState();
