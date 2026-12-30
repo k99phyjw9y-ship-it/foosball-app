@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.81 | 2026-12-17 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.82 | 2026-12-17 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.81" />
+  <meta name="lcfc-build" content="7.82" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.81 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.82 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2129,7 +2129,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.81</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.82</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3110,10 +3110,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.81';
+    const APP_VERSION = '7.82';
     const APP_UPDATED = '2026-12-17';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16932;
+    const APP_LINES = 16928;
 
     let state = {
       players: [],
@@ -3358,12 +3358,8 @@
     }
 
     function clubSnapshotUrl() {
-      // Normalize slashless GitHub Pages project URLs so snapshots stay under that repo path.
       try {
-        const base = new URL(location.href);
-        const lastSegment = base.pathname.split('/').pop() || '';
-        if (!base.pathname.endsWith('/') && !/\.[^/]+$/.test(lastSegment)) base.pathname += '/';
-        const u = new URL(CLUB_SNAPSHOT_PATH, base);
+        const u = new URL(CLUB_SNAPSHOT_PATH, location.href);
         u.searchParams.set('v', String(Date.now())); // cache-bust
         return u.toString();
       } catch (e) {
