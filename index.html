@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.85 | 2026-12-17 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.86 | 2026-12-17 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.85" />
+  <meta name="lcfc-build" content="7.86" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.85 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.86 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2141,7 +2141,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.85</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.86</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3138,10 +3138,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.85';
+    const APP_VERSION = '7.86';
     const APP_UPDATED = '2026-12-17';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 17166;
+    const APP_LINES = 17181;
 
     let state = {
       players: [],
@@ -5768,16 +5768,34 @@
           });
         });
         const sitOuts = new Set((Array.isArray(round.sitOutIds) ? round.sitOutIds : []).filter(Boolean));
-        const participants = new Set([...playingIds, ...sitOuts]);
+        const recordedEligible = new Set((Array.isArray(round.eligiblePlayerIds) ? round.eligiblePlayerIds : []).filter(Boolean));
+        const participants = recordedEligible.size ? recordedEligible : new Set([...playingIds, ...sitOuts]);
         const roundNumber = Number(round.number) || index + 1;
         const overlaps = [...sitOuts].some(id => playingIds.has(id));
-        if (!matches.length || !participants.size || overlaps) {
-          excluded.push({ roundNumber, reason: !matches.length ? 'missing match records' : (overlaps ? 'player listed as both playing and sitting' : 'no player data') });
+        const missingRecordedPlayer = [...playingIds, ...sitOuts].some(id => !participants.has(id));
+        if (!matches.length || !participants.size || overlaps || missingRecordedPlayer) {
+          const reason = !matches.length ? 'missing match records' : (overlaps ? 'player listed as both playing and sitting' : (missingRecordedPlayer ? 'eligible-player record is incomplete' : 'no player data'));
+          excluded.push({ roundNumber, reason });
           return;
         }
         valid.push({ round, roundNumber, matches, playingIds, sitOuts, participants });
       });
       return { valid, excluded };
+    }
+
+    function getSitOutFairnessStats(roundData) {
+      const stats = new Map();
+      (roundData && Array.isArray(roundData.valid) ? roundData.valid : []).forEach(record => {
+        const sitRate = record.participants.size ? record.sitOuts.size / record.participants.size : 0;
+        record.participants.forEach(id => {
+          if (!stats.has(id)) stats.set(id, { attended: 0, actual: 0, expected: 0 });
+          const stat = stats.get(id);
+          stat.attended += 1;
+          stat.expected += sitRate;
+          if (record.sitOuts.has(id)) stat.actual += 1;
+        });
+      });
+      return stats;
     }
 
     function monsterDashboardStorageKey(panel) {
@@ -5802,20 +5820,9 @@
       const summary = document.getElementById('td-monster-fairness-summary');
       if (!body || !summary) return;
       const playerIds = new Set((Array.isArray(t.playerIds) ? t.playerIds : []).filter(Boolean));
-      const stats = new Map();
-      const ensureStat = id => {
+      const stats = getSitOutFairnessStats(roundData);
+      playerIds.forEach(id => {
         if (!stats.has(id)) stats.set(id, { attended: 0, actual: 0, expected: 0 });
-        return stats.get(id);
-      };
-      playerIds.forEach(ensureStat);
-      roundData.valid.forEach(record => {
-        const sitRate = record.participants.size ? record.sitOuts.size / record.participants.size : 0;
-        record.participants.forEach(id => {
-          const stat = ensureStat(id);
-          stat.attended += 1;
-          stat.expected += sitRate;
-          if (record.sitOuts.has(id)) stat.actual += 1;
-        });
       });
       const rows = [...stats.entries()].map(([id, stat]) => ({
         id,
@@ -5864,7 +5871,7 @@
         ? `<p class="mt-3 text-[11px] text-amber-200">Excluded incomplete round record${roundData.excluded.length === 1 ? '' : 's'}: ${roundData.excluded.map(item => 'R' + item.roundNumber).join(', ')}.</p>`
         : '';
       body.innerHTML = `${metricsHtml}
-        <p class="mt-3 text-[11px] leading-relaxed text-slate-300">Expected sits add each recorded round’s sit-out rate for every player present in that round. Spread is the range of actual-minus-expected sits. This attendance-adjusted view is descriptive; the picker uses stored sit totals, prior play and recent-sit tie-breaks.</p>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-300">Expected sits add each recorded round’s sit-out rate for every player present in that round. Spread is the range of actual-minus-expected sits. The picker uses this same attendance-adjusted sit debt, with a first-match newcomer grace when experienced players can fill the seats and recent-sit/queue tie-breaks.</p>
         ${rows.length ? `<div class="overflow-x-auto mt-3"><div class="min-w-[22rem]"><div class="grid grid-cols-[minmax(0,1fr)_5.5rem_5.5rem] gap-2 px-1 pb-1 text-[9px] font-extrabold uppercase tracking-wider text-slate-400"><span>Player</span><span>Actual / expected</span><span>Balance</span></div>${rowsHtml}</div></div>` : '<p class="mt-3 text-sm text-slate-300">No players are recorded for this event.</p>'}
         ${roundData.valid.length ? '' : '<p class="mt-3 text-sm text-slate-300">No rounds with recorded matchups are available yet, so no fairness comparison can be calculated.</p>'}
         ${excludedHtml}`;
@@ -6945,13 +6952,19 @@ function flipRankingMatchCoin(roundNum, matchId) {
         const activeN = activePlayerIds(t).length;
         const need = computeSitNeeded(t, activeN);
         if (need > 0 || activeN > 0) {
-          const counts = getSitOutCounts(t);
+          const roundData = getMonsterDashboardRoundData(t);
+          const fairness = getSitOutFairnessStats(roundData);
+          const played = getRankingPlayedCounts(t);
           const roster = activePlayerIds(t).map(id => {
             const p = state.players.find(x => x.id === id);
-            return { id, name: p?.name || '?', n: counts[id] || 0 };
+            const stat = fairness.get(id) || { expected: 0, actual: 0 };
+            return { id, name: p?.name || '?', debt: stat.expected - stat.actual, played: played[id] || 0 };
           });
-          const minSit = roster.length ? Math.min(...roster.map(r => r.n)) : 0;
-          const waiting = roster.filter(r => r.n === minSit);
+          const veterans = roster.filter(r => r.played > 0);
+          const sitCandidates = veterans.length ? veterans : roster;
+          const maxDebt = sitCandidates.length ? Math.max(...sitCandidates.map(r => r.debt)) : 0;
+          const waiting = sitCandidates.filter(r => Math.abs(r.debt - maxDebt) < 1e-9);
+          const debtLabel = maxDebt >= 0 ? `${maxDebt.toFixed(1)} due` : `${Math.abs(maxDebt).toFixed(1)} over target`;
           const current = (t.currentSitOutIds || []).map(id => {
             const p = state.players.find(x => x.id === id);
             return p?.name || '?';
@@ -6963,9 +6976,9 @@ function flipRankingMatchCoin(roundNum, matchId) {
             html += `<div class="surface-card rounded-xl px-4 py-3 mb-3 border border-amber-200 bg-amber-50/60">
               <div class="text-[11px] font-semibold text-amber-700 uppercase tracking-wider mb-1">Sit-out rotation</div>
               <p class="text-sm text-slate-700">${playing} play (${matchN} match${matchN === 1 ? '' : 'es'}) · <span class="font-semibold">${need} sit out</span> · ${tables} table${tables > 1 ? 's' : ''} rotate for extras (${activeN} active).</p>
-              <p class="text-xs text-slate-600 mt-1">Only remainder sit (field not a multiple of 4). No one sits twice until every active player has sat once.</p>
+              <p class="text-xs text-slate-600 mt-1">The picker balances attendance-adjusted sit debt. First-time players get a game before sitting when experienced players can fill the seats.</p>
               ${current.length ? `<p class="text-sm mt-1"><span class="font-semibold text-amber-700">This draw:</span> ${escapeHtml(current.join(', '))}</p>` : ''}
-              <p class="text-xs text-slate-500 mt-1">Next eligible (${minSit} sit${minSit === 1 ? '' : 's'} so far): ${escapeHtml(waiting.map(r => r.name).join(', ') || '—')}</p>
+              <p class="text-xs text-slate-500 mt-1">Top sit priority (${debtLabel}; recent sits and queue break ties): ${escapeHtml(waiting.map(r => r.name).join(', ') || '—')}</p>
             </div>`;
           }
         }
@@ -7061,19 +7074,22 @@ function flipRankingMatchCoin(roundNum, matchId) {
     }
 
     /**
-     * Fair sit-out picker.
-     * Strict: never take someone with more sits while anyone eligible has fewer.
-     * Avoid back-to-back when possible. Field-change history is preserved.
-     * Late joiners (0 ranking matches played) only sit if veterans cannot fill the sit slots.
+     * Attendance-adjusted sit-debt picker.
+     * Protect a player's first match when experienced players can fill the seats; avoid recent sits on ties.
      */
     function pickFairSitOuts(t, players, needed) {
       if (needed <= 0 || !players.length) return [];
       needed = Math.min(needed, players.length);
-      const counts = getSitOutCounts(t);
+      const roundData = getMonsterDashboardRoundData(t);
+      const sitFairness = getSitOutFairnessStats(roundData);
+      const sitDebt = player => {
+        const stat = sitFairness.get(player.id);
+        return stat ? stat.expected - stat.actual : 0;
+      };
       const played = getRankingPlayedCounts(t);
       const lastSit = new Set();
       const prevSit = new Set();
-      const roundsArr = t.rounds || [];
+      const roundsArr = roundData.valid.map(record => record.round);
       const lastRound = roundsArr[roundsArr.length - 1];
       const prevRound = roundsArr[roundsArr.length - 2];
       if (lastRound && lastRound.sitOutIds && lastRound.sitOutIds.length) {
@@ -7091,8 +7107,8 @@ function flipRankingMatchCoin(roundNum, matchId) {
         // Rebuild ring: fewest sits first, then prior queue order, then name
         const prevQ = t.sitOutQueue.filter(id => activeIds.has(id));
         const ordered = players.slice().sort((a, b) => {
-          const ca = counts[a.id] || 0, cb = counts[b.id] || 0;
-          if (ca !== cb) return ca - cb;
+          const debtA = sitDebt(a), debtB = sitDebt(b);
+          if (Math.abs(debtA - debtB) > 1e-9) return debtB - debtA;
           const ia = prevQ.indexOf(a.id), ib = prevQ.indexOf(b.id);
           const ra = ia < 0 ? 9999 : ia, rb = ib < 0 ? 9999 : ib;
           if (ra !== rb) return ra - rb;
@@ -7112,13 +7128,9 @@ function flipRankingMatchCoin(roundNum, matchId) {
 
       const pickOneFrom = (pool) => {
         if (!pool.length) return null;
-        const minC = Math.min.apply(null, pool.map(p => counts[p.id] || 0));
-        let tier = pool.filter(p => (counts[p.id] || 0) === minC);
-        // Among equal sits: prefer players who have played more ranking matches
-        const maxPlayed = Math.max.apply(null, tier.map(p => played[p.id] || 0));
-        const highPlayed = tier.filter(p => (played[p.id] || 0) === maxPlayed);
-        if (highPlayed.length) tier = highPlayed;
-        // HARD: no back-to-back sit if any min-tier player did not sit last round
+        const maxDebt = Math.max.apply(null, pool.map(sitDebt));
+        let tier = pool.filter(p => Math.abs(sitDebt(p) - maxDebt) < 1e-9);
+        // Avoid a back-to-back sit when an equally due candidate did not sit last round
         const notLast = tier.filter(p => !lastSit.has(p.id));
         if (notLast.length) tier = notLast;
         // Soft: avoid sitting in 2 of last 3 rounds
@@ -7734,6 +7746,7 @@ function flipRankingMatchCoin(roundNum, matchId) {
         toast('Need at least 2 active players', 'error');
         return;
       }
+      const eligiblePlayerIds = (t.type === 'monster' || t.type === 'dyp') ? activePlayerIds(t).slice() : [];
 
       // Monster / DYP: always new partners for each ranking round (force — no "same teams" reuse)
       if (t.type === 'monster' || t.type === 'dyp') {
@@ -7782,7 +7795,9 @@ function flipRankingMatchCoin(roundNum, matchId) {
             positions: team.positions ? { ...team.positions } : null
           }))
         : [];
-      t.rounds.push({ number: t.currentRound, matches, sitOutIds, teams: roundTeams });
+      const roundRecord = { number: t.currentRound, matches, sitOutIds, teams: roundTeams };
+      if (t.type === 'monster' || t.type === 'dyp') roundRecord.eligiblePlayerIds = eligiblePlayerIds;
+      t.rounds.push(roundRecord);
       t.currentSitOutIds = [];
       t.status = 'active';
       saveState();
