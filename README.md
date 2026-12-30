@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.83 (Dec 17, 2026)
+**Current version:** 7.84 (Dec 17, 2026)
 
 ## Downloads
 
@@ -57,6 +57,7 @@ Rules for `APP_LINES`:
 
 ## Changelog
 
+- **7.84** (Dec 17, 2026): Fixed an awards-list syntax error that prevented the app script from starting and loading the club backup.
 - **7.83** (Dec 17, 2026): Restored GitHub Pages project-path normalization so slashless project URLs fetch `data/latest.json` from within the repository path.
 - **7.82** (Dec 17, 2026): Reverted the v7.80 slashless GitHub Pages snapshot URL normalization and restored relative URL resolution.
 - **7.81** (Dec 17, 2026): Added Most/Least Playing Minutes Awards, aggregating completed timed matches across all events, including sandbox events.

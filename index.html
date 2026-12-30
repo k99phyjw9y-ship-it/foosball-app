@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.83 | 2026-12-17 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.84 | 2026-12-17 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.83" />
+  <meta name="lcfc-build" content="7.84" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.83 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.84 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -2129,7 +2129,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.83</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.84</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -3110,7 +3110,7 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.83';
+    const APP_VERSION = '7.84';
     const APP_UPDATED = '2026-12-17';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
     const APP_LINES = 16932;
@@ -12598,7 +12598,7 @@ function buildTieredPlayoffTeams(t, standings) {
         { emoji: '🐢', label: 'Tortoise', desc: 'Longest timed match', holder: speed.tortoise, detail: p => `${p.time} · ${p.eventName}`, isMatch: true },
         { emoji: '⌛', label: 'Most Playing Minutes', desc: 'Most total time in completed timed matches (all events)', holder: playingMinutes.most, detail: p => `${p.minutes.toFixed(1)} min · ${p.matches} timed match${p.matches === 1 ? '' : 'es'}`, isMatch: true },
         { emoji: '⏳', label: 'Least Playing Minutes', desc: 'Least total time in completed timed matches (1+ timed match)', holder: playingMinutes.least, detail: p => `${p.minutes.toFixed(1)} min · ${p.matches} timed match${p.matches === 1 ? '' : 'es'}`, isMatch: true },
-        { emoji: '⚡', label: 'Blitzes', desc: 'Fastest average match (3+ timed)', holder: extra.blitzer, detail: p => `${p.avgLabel} avg · ${p.n} timed`, isMatch: true }
+        { emoji: '⚡', label: 'Blitzes', desc: 'Fastest average match (3+ timed)', holder: extra.blitzer, detail: p => `${p.avgLabel} avg · ${p.n} timed`, isMatch: true },
         { emoji: '👻', label: 'Table Ghost', desc: 'Best win rate on one table (5+ there)', holder: extra.ghost, detail: p => `T${p.table} · ${(p.wr*100).toFixed(0)}% · ${p.wins}-${p.played - p.wins}`, isMatch: true },
         { emoji: '🗡️', label: 'Giant Killer', desc: 'Most underdog playoff wins', holder: extra.killer, detail: p => `${p.wins} lower-seed wins`, isMatch: true },
         { emoji: '🎲', label: 'Serve Luck', desc: 'Best win rate when serving (5+)', holder: extra.serveLuck, detail: p => `${(p.wr*100).toFixed(0)}% · ${p.wins}-${p.played - p.wins} on serve`, isMatch: true },
