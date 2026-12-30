@@ -3,7 +3,7 @@
 Tournament and club-ranking manager for the **Lake Champlain Foosball Club**.
 The whole app is a single static file: `index.html`.
 
-**Current version:** 7.84 (Dec 17, 2026)
+**Current version:** 7.85 (Dec 17, 2026)
 
 ## Downloads
 
@@ -12,6 +12,7 @@ The whole app is a single static file: `index.html`.
 ## What it does
 
 - **Events:** Singles, Doubles, DYP and Monster DYP, with single or double elimination playoffs.
+- **Monster DYP dashboards:** collapsible fairness compares actual sit-outs with attendance-adjusted expectations from saved rounds; draw transparency shows the latest verifiable round's eligible players, sit-outs and recorded matchups, while disclosing missing audit data. Incomplete rounds without match records are excluded from fairness totals.
 - **Players:** a club roster with a Singles and a Doubles ranking for each player.
 - **Club ranking:** points are applied from finished events. Singles events feed Singles points, and Doubles / DYP / Monster events feed Doubles points. Both start at 2,000.
 - **Bonus pool:** when playoffs are drawn, the pool is locked at 1% of the field's ranking points for the event's discipline (not the combined total). It is split among the top three finishers, 50/30/20 by default or 60/30/10 if you switch the split.
@@ -32,7 +33,7 @@ The page loads these from the internet, so it needs a connection:
 
 ## Data
 
-- Everything is saved in the browser's `localStorage` (main key: `foosmanager_v1`). Other `lcfc_*` keys hold UI settings such as operator mode, bonus split, folder open/closed state and TV options.
+- Everything is saved in the browser's `localStorage` (main key: `foosmanager_v1`). Other `lcfc_*` keys hold UI settings such as operator mode, bonus split, folder open/closed state, TV options and per-event Monster DYP dashboard collapse state.
 - Use **Export all** to download a full backup as JSON, and **Import** to load one.
 - **Member snapshot:** members can load shared data from `data/latest.json` next to the app. To publish it, export a full backup and upload it as `data/latest.json` (for example in the GitHub Pages repo). The **Reload** button on the home page fetches it.
 
@@ -57,6 +58,7 @@ Rules for `APP_LINES`:
 
 ## Changelog
 
+- **7.85** (Dec 17, 2026): Added independently collapsible Monster DYP fairness and draw-transparency dashboards to event details. Attendance-adjusted sit expectations exclude incomplete rounds; draw transparency shows saved eligible players, sit-outs and matchups while disclosing that seeds and operator-change history are not recorded.
 - **7.84** (Dec 17, 2026): Fixed an awards-list syntax error that prevented the app script from starting and loading the club backup.
 - **7.83** (Dec 17, 2026): Restored GitHub Pages project-path normalization so slashless project URLs fetch `data/latest.json` from within the repository path.
 - **7.82** (Dec 17, 2026): Reverted the v7.80 slashless GitHub Pages snapshot URL normalization and restored relative URL resolution.

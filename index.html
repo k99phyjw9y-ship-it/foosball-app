@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- LCFC_MANAGER_BUILD v7.84 | 2026-12-17 | if you see an older version, check the deployed file/cache -->
+<!-- LCFC_MANAGER_BUILD v7.85 | 2026-12-17 | if you see an older version, check the deployed file/cache -->
 <html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#f4f7f5" />
   <meta name="application-name" content="LCFC Manager" />
-  <meta name="lcfc-build" content="7.84" />
+  <meta name="lcfc-build" content="7.85" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>LCFC Manager v7.84 – Lake Champlain Foosball Club</title>
+  <title>LCFC Manager v7.85 – Lake Champlain Foosball Club</title>
   <script>
     /* ===== LCFC color themes — applied before first paint so there is no flash ===== */
     (function () {
@@ -1455,6 +1455,18 @@
     }
     #view-tournament .ops-back { background:#fff; border-color:#dbe4ef; }
     #view-tournament .ops-overview { border-radius:1.25rem; border:1px solid #1e293b; padding:1rem; color:#f8fafc; background:radial-gradient(ellipse at 100% 0%,rgba(16,185,129,.22),transparent 40%),linear-gradient(120deg,#0f172a,#172554 78%,#064e3b); box-shadow:0 18px 36px -28px rgba(15,23,42,.65); }
+    #view-tournament .ops-insight-panel { overflow:hidden; border:1px solid #1e293b; border-radius:1.15rem; color:#f8fafc; background:radial-gradient(ellipse at 100% 0%,rgba(16,185,129,.15),transparent 42%),linear-gradient(120deg,#0f172a,#172554 78%,#064e3b); box-shadow:0 14px 30px -28px rgba(15,23,42,.65); }
+    #view-tournament .ops-insight-summary { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:1rem; cursor:pointer; list-style:none; }
+    #view-tournament .ops-insight-summary::-webkit-details-marker { display:none; }
+    #view-tournament .ops-insight-chevron { flex:none; color:#a7f3d0; transition:transform .18s ease; }
+    #view-tournament .ops-insight-panel[open] .ops-insight-chevron { transform:rotate(180deg); }
+    #view-tournament .ops-insight-body { border-top:1px solid rgba(148,163,184,.18); padding:0 1rem 1rem; }
+    #view-tournament .ops-fairness-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(5.5rem,auto) minmax(5.5rem,auto); align-items:center; gap:.55rem; min-width:22rem; border-top:1px solid rgba(148,163,184,.14); padding:.6rem .25rem; }
+    #view-tournament .ops-draw-match { display:grid; grid-template-columns:4.5rem minmax(0,1fr) auto; align-items:center; gap:.65rem; border:1px solid rgba(148,163,184,.18); border-radius:.8rem; background:rgba(255,255,255,.045); padding:.7rem .75rem; }
+    #view-tournament .ops-draw-match + .ops-draw-match { margin-top:.5rem; }
+    @media (prefers-reduced-motion: reduce) {
+      #view-tournament .ops-insight-chevron { transition:none; }
+    }
     #view-tournament .ops-kpi { min-width:0; border:1px solid rgba(148,163,184,.2); border-radius:.9rem; background:rgba(255,255,255,.055); padding:.75rem; }
     #view-tournament .ops-kpi-label { font-size:.65rem; color:#cbd5e1; font-weight:750; text-transform:uppercase; letter-spacing:.09em; }
     #view-tournament .ops-kpi-value { margin-top:.35rem; font-size:1.45rem; font-weight:850; line-height:1.1; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
@@ -2129,7 +2141,7 @@
 
       <div id="home-meta" class="mt-6 sm:mt-0 sm:fixed sm:bottom-6 sm:right-6 sm:pointer-events-none z-10 flex flex-col items-end gap-0.5 text-right text-[11px] font-medium tracking-wide leading-tight select-none">
         <div class="home-wm-stack text-[10px] leading-snug text-slate-400/90 select-none" aria-hidden="true">
-          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.84</div>
+          <div id="home-version-watermark" class="font-semibold text-slate-500/90 tabular-nums">v7.85</div>
           <div class="home-wm-row mt-0.5">
             <span class="home-wm-label">Backup</span>
             <span id="home-backup-status" class="home-wm-value tabular-nums">—</span>
@@ -2829,6 +2841,22 @@
         </div>
       </section>
 
+      <details id="td-monster-fairness-panel" class="ops-insight-panel hidden" open ontoggle="persistMonsterDashboardPanelState(this)" aria-label="Monster DYP sit-out fairness dashboard">
+        <summary class="ops-insight-summary">
+          <span class="min-w-0"><span class="block text-[10px] font-extrabold uppercase tracking-[.17em] text-emerald-300">Monster DYP · Fairness</span><span class="block text-base font-bold text-white mt-1">Sit-out fairness</span><span id="td-monster-fairness-summary" class="block text-xs text-slate-300 mt-1">Attendance-adjusted view of saved ranking rounds</span></span>
+          <svg class="ops-insight-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div id="td-monster-fairness-body" class="ops-insight-body"></div>
+      </details>
+
+      <details id="td-monster-draw-panel" class="ops-insight-panel hidden" open ontoggle="persistMonsterDashboardPanelState(this)" aria-label="Monster DYP draw transparency dashboard">
+        <summary class="ops-insight-summary">
+          <span class="min-w-0"><span class="block text-[10px] font-extrabold uppercase tracking-[.17em] text-emerald-300">Monster DYP · Draw transparency</span><span class="block text-base font-bold text-white mt-1">How the draw was formed</span><span id="td-monster-draw-summary" class="block text-xs text-slate-300 mt-1">Saved pairings, eligible players and sit-outs</span></span>
+          <svg class="ops-insight-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div id="td-monster-draw-body" class="ops-insight-body"></div>
+      </details>
+
       <div class="ops-tabs flex gap-1 overflow-x-auto border-b border-slate-200 -mx-1 px-1">
         <button data-tab="players" onclick="switchTab(this)" class="tab-btn px-4 py-2.5 text-sm font-medium text-slate-500 hover:text-slate-800 whitespace-nowrap">Players</button>
         <button data-tab="matches" onclick="switchTab(this)" class="tab-btn px-4 py-2.5 text-sm font-medium text-slate-500 hover:text-slate-800 whitespace-nowrap">Matches</button>
@@ -3110,10 +3138,10 @@
   <script>
     // ==================== DATA LAYER ====================
     const STORAGE_KEY = 'foosmanager_v1';
-    const APP_VERSION = '7.84';
+    const APP_VERSION = '7.85';
     const APP_UPDATED = '2026-12-17';
     /* Lines of code in this file. Updated each release by: ./update_loc.sh index.html (edits in place, never changes line count). */
-    const APP_LINES = 16932;
+    const APP_LINES = 17166;
 
     let state = {
       players: [],
@@ -5710,10 +5738,216 @@
       }
     }
 
+    function monsterDashboardPlayerName(id) {
+      const player = (state.players || []).find(p => p && p.id === id);
+      return player ? (player.name || String(id)) : String(id || 'Unknown player');
+    }
+
+    function monsterDashboardEntityPlayerIds(entity) {
+      if (!entity) return [];
+      const ids = Array.isArray(entity.playerIds) && entity.playerIds.length
+        ? entity.playerIds
+        : (typeof entityPlayerIds === 'function' ? entityPlayerIds(entity) : []);
+      return (ids || []).filter(Boolean);
+    }
+
+    function getMonsterDashboardRoundData(t) {
+      const valid = [];
+      const excluded = [];
+      const rounds = Array.isArray(t.rounds) ? t.rounds : [];
+      rounds.forEach((round, index) => {
+        if (!round) return;
+        const matches = Array.isArray(round.matches) ? round.matches.filter(Boolean) : [];
+        const playingIds = new Set();
+        (Array.isArray(round.teams) ? round.teams : []).forEach(team => {
+          monsterDashboardEntityPlayerIds(team).forEach(id => playingIds.add(id));
+        });
+        matches.forEach(match => {
+          [match.entityA, match.entityB, match.a?.entity, match.b?.entity].forEach(entity => {
+            monsterDashboardEntityPlayerIds(entity).forEach(id => playingIds.add(id));
+          });
+        });
+        const sitOuts = new Set((Array.isArray(round.sitOutIds) ? round.sitOutIds : []).filter(Boolean));
+        const participants = new Set([...playingIds, ...sitOuts]);
+        const roundNumber = Number(round.number) || index + 1;
+        const overlaps = [...sitOuts].some(id => playingIds.has(id));
+        if (!matches.length || !participants.size || overlaps) {
+          excluded.push({ roundNumber, reason: !matches.length ? 'missing match records' : (overlaps ? 'player listed as both playing and sitting' : 'no player data') });
+          return;
+        }
+        valid.push({ round, roundNumber, matches, playingIds, sitOuts, participants });
+      });
+      return { valid, excluded };
+    }
+
+    function monsterDashboardStorageKey(panel) {
+      return 'lcfc_monster_dashboard_v1:' + panel.id + ':' + (panel.dataset.eventKey || 'event');
+    }
+
+    function persistMonsterDashboardPanelState(panel) {
+      if (!panel || !panel.dataset.eventKey) return;
+      try { localStorage.setItem(monsterDashboardStorageKey(panel), panel.open ? 'open' : 'closed'); } catch (e) {}
+    }
+
+    function restoreMonsterDashboardPanelState(panel) {
+      if (!panel) return;
+      let saved = null;
+      try { saved = localStorage.getItem(monsterDashboardStorageKey(panel)); } catch (e) {}
+      const shouldOpen = saved !== 'closed';
+      if (panel.open !== shouldOpen) panel.open = shouldOpen;
+    }
+
+    function renderMonsterFairnessDashboard(t, roundData) {
+      const body = document.getElementById('td-monster-fairness-body');
+      const summary = document.getElementById('td-monster-fairness-summary');
+      if (!body || !summary) return;
+      const playerIds = new Set((Array.isArray(t.playerIds) ? t.playerIds : []).filter(Boolean));
+      const stats = new Map();
+      const ensureStat = id => {
+        if (!stats.has(id)) stats.set(id, { attended: 0, actual: 0, expected: 0 });
+        return stats.get(id);
+      };
+      playerIds.forEach(ensureStat);
+      roundData.valid.forEach(record => {
+        const sitRate = record.participants.size ? record.sitOuts.size / record.participants.size : 0;
+        record.participants.forEach(id => {
+          const stat = ensureStat(id);
+          stat.attended += 1;
+          stat.expected += sitRate;
+          if (record.sitOuts.has(id)) stat.actual += 1;
+        });
+      });
+      const rows = [...stats.entries()].map(([id, stat]) => ({
+        id,
+        name: monsterDashboardPlayerName(id),
+        ...stat,
+        deviation: stat.attended ? stat.actual - stat.expected : null
+      }));
+      rows.sort((a, b) => {
+        const aDeviation = a.deviation == null ? Infinity : a.deviation;
+        const bDeviation = b.deviation == null ? Infinity : b.deviation;
+        return aDeviation - bDeviation || a.name.localeCompare(b.name);
+      });
+      const deviations = rows.map(row => row.deviation).filter(value => value != null);
+      const spread = deviations.length ? Math.max(...deviations) - Math.min(...deviations) : null;
+      const presentNow = typeof activePlayerIds === 'function' ? activePlayerIds(t).length : 0;
+      summary.textContent = `${roundData.valid.length} tracked round${roundData.valid.length === 1 ? '' : 's'} · ${presentNow} currently present`;
+
+      const metricsHtml = `<div class="grid grid-cols-3 gap-2 mt-3">
+        <div class="ops-kpi"><div class="ops-kpi-label">Tracked rounds</div><div class="ops-kpi-value">${roundData.valid.length}</div></div>
+        <div class="ops-kpi"><div class="ops-kpi-label">Present now</div><div class="ops-kpi-value">${presentNow}</div></div>
+        <div class="ops-kpi"><div class="ops-kpi-label">Fairness spread</div><div class="ops-kpi-value">${spread == null ? '—' : spread.toFixed(1)}</div></div>
+      </div>`;
+      const rowsHtml = rows.map(row => {
+        let label = 'No attendance data';
+        let badgeClass = 'border-slate-400/20 bg-white/5 text-slate-300';
+        if (row.deviation != null) {
+          if (row.deviation < -0.05) {
+            label = 'Below target';
+            badgeClass = 'border-amber-300/25 bg-amber-500/15 text-amber-100';
+          } else if (row.deviation > 0.05) {
+            label = 'Above target';
+            badgeClass = 'border-rose-300/25 bg-rose-500/15 text-rose-100';
+          } else {
+            label = 'Balanced';
+            badgeClass = 'border-emerald-300/25 bg-emerald-500/15 text-emerald-100';
+          }
+        }
+        const countText = row.attended ? `${row.actual} / ${row.expected.toFixed(1)}` : '— / —';
+        return `<div class="ops-fairness-row">
+          <div class="min-w-0"><div class="font-semibold text-slate-100 truncate">${escapeHtml(row.name)}</div><div class="text-[10px] text-slate-400 mt-0.5">${row.attended} attended round${row.attended === 1 ? '' : 's'}</div></div>
+          <div class="text-xs text-slate-200 tabular-nums">${countText}</div>
+          <span class="justify-self-start rounded-full border px-2 py-1 text-[10px] font-bold ${badgeClass}">${label}</span>
+        </div>`;
+      }).join('');
+      const excludedHtml = roundData.excluded.length
+        ? `<p class="mt-3 text-[11px] text-amber-200">Excluded incomplete round record${roundData.excluded.length === 1 ? '' : 's'}: ${roundData.excluded.map(item => 'R' + item.roundNumber).join(', ')}.</p>`
+        : '';
+      body.innerHTML = `${metricsHtml}
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-300">Expected sits add each recorded round’s sit-out rate for every player present in that round. Spread is the range of actual-minus-expected sits. This attendance-adjusted view is descriptive; the picker uses stored sit totals, prior play and recent-sit tie-breaks.</p>
+        ${rows.length ? `<div class="overflow-x-auto mt-3"><div class="min-w-[22rem]"><div class="grid grid-cols-[minmax(0,1fr)_5.5rem_5.5rem] gap-2 px-1 pb-1 text-[9px] font-extrabold uppercase tracking-wider text-slate-400"><span>Player</span><span>Actual / expected</span><span>Balance</span></div>${rowsHtml}</div></div>` : '<p class="mt-3 text-sm text-slate-300">No players are recorded for this event.</p>'}
+        ${roundData.valid.length ? '' : '<p class="mt-3 text-sm text-slate-300">No rounds with recorded matchups are available yet, so no fairness comparison can be calculated.</p>'}
+        ${excludedHtml}`;
+    }
+
+    function monsterDashboardMatchSideName(entity) {
+      const ids = monsterDashboardEntityPlayerIds(entity);
+      if (ids.length) return ids.map(monsterDashboardPlayerName).join(' + ');
+      return entity?.name || 'Unrecorded side';
+    }
+
+    function renderMonsterDrawTransparencyDashboard(t, roundData) {
+      const body = document.getElementById('td-monster-draw-body');
+      const summary = document.getElementById('td-monster-draw-summary');
+      if (!body || !summary) return;
+      const latest = roundData.valid[roundData.valid.length - 1] || null;
+      const eligibleIds = latest ? [...latest.participants].sort((a, b) => monsterDashboardPlayerName(a).localeCompare(monsterDashboardPlayerName(b))) : [];
+      const sitOutNames = latest ? [...latest.sitOuts].map(monsterDashboardPlayerName).sort((a, b) => a.localeCompare(b)) : [];
+      summary.textContent = latest
+        ? `Round ${latest.roundNumber} · ${eligibleIds.length} eligible · ${sitOutNames.length} sit-out${sitOutNames.length === 1 ? '' : 's'}`
+        : 'No verifiable saved draw yet';
+
+      const eligibleHtml = eligibleIds.length
+        ? eligibleIds.map(id => `<span class="inline-flex rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-200">${escapeHtml(monsterDashboardPlayerName(id))}</span>`).join('')
+        : '<span class="text-xs text-slate-400">No eligible-player list recorded.</span>';
+      const sitOutHtml = sitOutNames.length
+        ? sitOutNames.map(name => `<span class="inline-flex rounded-lg border border-amber-300/20 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-100">${escapeHtml(name)}</span>`).join('')
+        : '<span class="text-xs text-slate-400">No sit-outs recorded.</span>';
+      const matchesHtml = latest ? latest.matches.map((match, index) => {
+        const sideA = match.entityA || match.a?.entity;
+        const sideB = match.entityB || match.b?.entity;
+        const table = match.table != null ? `Table ${match.table}` : `Match ${index + 1}`;
+        const status = match.void ? 'Voided' : (match.status === 'done' ? 'Completed' : (match.onDeck ? 'On deck' : 'Recorded'));
+        return `<div class="ops-draw-match"><span class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-200">${escapeHtml(table)}</span><span class="min-w-0 text-xs font-semibold leading-relaxed text-slate-100">${escapeHtml(monsterDashboardMatchSideName(sideA))}<span class="px-1.5 text-slate-400">vs</span>${escapeHtml(monsterDashboardMatchSideName(sideB))}</span><span class="text-[10px] font-semibold text-slate-400">${status}</span></div>`;
+      }).join('') : '';
+      const partnerRule = t.drawStyle === 'highlow'
+        ? 'Skill high/low is attempted first; partner-history restrictions can fall back to fair rotation.'
+        : 'Fair rotation prefers new partners and avoids consecutive partners when alternatives exist.';
+      const excludedRoundText = roundData.excluded.map(item => `Round ${item.roundNumber} (${item.reason})`).join('; ');
+      const warningHtml = excludedRoundText
+        ? `<div class="mt-3 rounded-xl border border-amber-300/25 bg-amber-500/10 px-3 py-2.5 text-[11px] leading-relaxed text-amber-100">Unverifiable round records excluded from fairness totals: ${escapeHtml(excludedRoundText)}.</div>`
+        : '';
+      const drawHtml = latest ? `
+        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-white/10 bg-white/[.035] p-3"><div class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Eligible players · ${eligibleIds.length}</div><div class="mt-2 flex flex-wrap gap-1.5">${eligibleHtml}</div></div>
+          <div class="rounded-xl border border-amber-300/15 bg-amber-500/[.045] p-3"><div class="text-[9px] font-extrabold uppercase tracking-wider text-amber-200">Sit-outs · ${sitOutNames.length}</div><div class="mt-2 flex flex-wrap gap-1.5">${sitOutHtml}</div></div>
+        </div>
+        <div class="mt-4"><div class="mb-2 text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Recorded matchups · ${latest.matches.length}</div>${matchesHtml || '<p class="text-xs text-slate-400">No matchup entries are available.</p>'}</div>` : '<p class="mt-3 text-sm text-slate-300">No round with saved matchups and player data is available yet.</p>';
+      const rules = [
+        ['Sit-outs', 'Lowest stored sit count first; players with prior ranking play fill the slots before new players. Ties favor more prior play and avoid recent sits when possible.'],
+        ['Partners', partnerRule],
+        ['Opponents', 'Matchups minimize overlap with completed prior opponents; random choice breaks ties.'],
+        ['Audit limits', 'The app does not store a random seed or post-draw operator-change history, so it cannot certify whether a saved draw was edited.']
+      ];
+      body.innerHTML = `${warningHtml}${drawHtml}
+        <div class="mt-4 rounded-xl border border-white/10 bg-white/[.035] p-3"><div class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">Current draw logic · not a per-round audit</div><div class="mt-2 space-y-2">${rules.map(([label, text]) => `<div class="flex gap-2 text-[11px] leading-relaxed text-slate-300"><span class="shrink-0 font-black text-emerald-300">✓</span><span><strong class="text-slate-100">${label}:</strong> ${text}</span></div>`).join('')}</div></div>
+        <p class="mt-3 text-[10px] leading-relaxed text-slate-400">The selected round is the most recent saved round with match records. Pairings and sit-outs above come from its stored data; no draw ID or timestamp is available.</p>`;
+    }
+
+    function renderMonsterDypDashboards(t) {
+      const fairnessPanel = document.getElementById('td-monster-fairness-panel');
+      const drawPanel = document.getElementById('td-monster-draw-panel');
+      const visible = !!(t && t.type === 'monster');
+      [fairnessPanel, drawPanel].forEach(panel => {
+        if (panel) panel.classList.toggle('hidden', !visible);
+      });
+      if (!visible) return;
+      const eventKey = String(t.id || t.name || 'event');
+      [fairnessPanel, drawPanel].forEach(panel => {
+        if (!panel) return;
+        panel.dataset.eventKey = eventKey;
+        restoreMonsterDashboardPanelState(panel);
+      });
+      const roundData = getMonsterDashboardRoundData(t);
+      renderMonsterFairnessDashboard(t, roundData);
+      renderMonsterDrawTransparencyDashboard(t, roundData);
+    }
+
     function renderTournament() {
       const t = getCurrentTournament();
       if (!t) return;
       renderTournamentOperationsOverview(t);
+      renderMonsterDypDashboards(t);
 
       document.getElementById('td-name').value = t.name;
       const typeLabel = {singles:'Singles', doubles:'Doubles', dyp:'DYP', monster:'Monster DYP'};
